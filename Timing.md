@@ -1,5 +1,5 @@
 > [!NOTE]
-> This Wiki page is generated from [docs/TIMING.md](https://github.com/napolitano/eurorack-clock-firmware/blob/e91139297b8ea9a6b4ac5fd3d3c0e12b71b81432/docs/TIMING.md). Edit the repository source rather than the Wiki directly.
+> This Wiki page is generated from [docs/TIMING.md](https://github.com/napolitano/eurorack-clock-firmware/blob/0f0fde983d6e84edd292d178bbdb2140592d08b8/docs/TIMING.md). Edit the repository source rather than the Wiki directly.
 
 <!-- Author: Axel Napolitano | License: PolyForm-Noncommercial-1.0.0 -->
 
@@ -9,7 +9,7 @@ This document defines the firmware timing boundary. It distinguishes hard real-t
 
 ## Hard real-time layer
 
-CLOCK currently uses TIM3 as a **20 kHz scheduler interrupt**. One scheduler quantum is therefore **50 µs**. Gate scheduling, pulse termination, phase progression, external-sync consumption, and external-reset semantics execute from this scheduler path rather than from the Arduino foreground loop.
+CLOCK currently uses TIM3 as a **20 kHz scheduler interrupt**. One scheduler quantum is therefore **50 µs**. Gate scheduling, pulse termination, phase progression, external-sync consumption, and external-reset semantics execute from this scheduler path rather than from the foreground application loop.
 
 The target interrupt hierarchy is deliberately asymmetric:
 
@@ -44,7 +44,7 @@ SPI is the default PlatformIO/reference profile. `present()` transfers dirty pag
 
 ### I2C — procurement-compatible transport
 
-I2C is treated as a supported production option, not a legacy test path. STM32duino master transmissions can keep the foreground waiting for transfer completion, so CLOCK never sends a complete 1 KiB framebuffer from one runtime `present()` call.
+I2C is treated as a supported production option, not a legacy test path. blocking STM32Cube I2C master transmissions can keep the foreground waiting for transfer completion, so CLOCK never sends a complete 1 KiB framebuffer from one runtime `present()` call.
 
 Instead:
 

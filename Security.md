@@ -1,5 +1,5 @@
 > [!NOTE]
-> This Wiki page is generated from [.github/SECURITY.md](https://github.com/napolitano/eurorack-clock-firmware/blob/e91139297b8ea9a6b4ac5fd3d3c0e12b71b81432/.github/SECURITY.md). Edit the repository source rather than the Wiki directly.
+> This Wiki page is generated from [.github/SECURITY.md](https://github.com/napolitano/eurorack-clock-firmware/blob/0f0fde983d6e84edd292d178bbdb2140592d08b8/.github/SECURITY.md). Edit the repository source rather than the Wiki directly.
 
 <!-- Author: Axel Napolitano | License: PolyForm-Noncommercial-1.0.0 -->
 

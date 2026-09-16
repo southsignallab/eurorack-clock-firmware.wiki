@@ -1,5 +1,5 @@
 > [!NOTE]
-> This Wiki page is generated from [docs/CONFIGURATION.md](https://github.com/napolitano/eurorack-clock-firmware/blob/e91139297b8ea9a6b4ac5fd3d3c0e12b71b81432/docs/CONFIGURATION.md). Edit the repository source rather than the Wiki directly.
+> This Wiki page is generated from [docs/CONFIGURATION.md](https://github.com/napolitano/eurorack-clock-firmware/blob/0f0fde983d6e84edd292d178bbdb2140592d08b8/docs/CONFIGURATION.md). Edit the repository source rather than the Wiki directly.
 
 <!-- Author: Axel Napolitano -->
 <!-- License: PolyForm-Noncommercial-1.0.0 -->
@@ -60,9 +60,9 @@ The controller can also be selected directly with `CLOCK_DISPLAY_CONTROLLER=1306
 | `2` | Formula 1 | encoder steer; automatic speed/crash recovery; score + independent Top 100 |
 | `3` | Breakout | encoder paddle, TAP launch; variable angles/modifiers, three lives; score + independent Top 100 |
 | `4` | Egg Journey | auto-scrolling parallax terrain; encoder forward/backward, TAP jump/retry; three lives/progression; score + independent Top 100 |
-| `5` **(default)** | BEATKNECHT | TAP cycles rhythm styles; encoder changes BPM; eight curated 16-step gate patterns drive OUT 1–8; no leaderboard |
+| `5` **(default)** | BEATKNECHT | PLAY/PAUSE controls rhythm transport; STOP resets to step 1; TAP cycles styles; encoder changes BPM; eight curated 16-step gate patterns drive OUT 1–8; no leaderboard |
 
-The boot chord is unchanged: hold encoder push throughout the boot screen. Every selection opens with an individual retro intro that loops until TAP or encoder PUSH explicitly starts it; there is no automatic timeout into gameplay. Ranked arcade games route final scores through the shared initials/scrollable Top-100 flow; BACK from the ranking starts a new run and a long encoder hold exits. Existing single-score prerelease records are retained as migration fallbacks. All modes run before the normal clock scheduler starts. The arcade games keep the external gate-output stage disabled; BEATKNECHT intentionally enables it only after TAP or encoder PUSH leaves its intro for its eight rhythm gates and returns every output LOW before exiting.
+The boot chord is unchanged: hold encoder push throughout the boot screen. Every selection opens with an individual retro intro and there is no automatic timeout into gameplay. The four ranked games start with TAP or encoder PUSH; BEATKNECHT starts with PLAY so TAP remains exclusively its style control. Ranked arcade games route final scores through the shared initials/scrollable Top-100 flow; BACK from the ranking starts a new run and a long encoder hold exits. Existing single-score prerelease records are retained as migration fallbacks. All modes run before the normal clock scheduler starts. The arcade games keep the external gate-output stage disabled; BEATKNECHT intentionally enables it only after PLAY leaves its intro. PLAY/PAUSE then controls transport, STOP resets phase and disables the output stage, and every output is LOW before exiting.
 
 ## `src/defaults.h`
 
@@ -149,12 +149,12 @@ A board revision can therefore remap the OLED without editing source code, for e
 extends = env:blackpill_f401cc_spi_ssd1315
 build_flags =
     ${env:blackpill_f401cc_spi_ssd1315.build_flags}
-    -DCLOCK_DISPLAY_SPI_CS_PIN=PB0
-    -DCLOCK_DISPLAY_SPI_DC_PIN=PB1
-    -DCLOCK_DISPLAY_RESET_PIN=PB5
+    -DCLOCK_DISPLAY_SPI_CS_PIN=clockfw::mcu::PB0
+    -DCLOCK_DISPLAY_SPI_DC_PIN=clockfw::mcu::PB1
+    -DCLOCK_DISPLAY_RESET_PIN=clockfw::mcu::PB5
 ```
 
-Use Arduino **digital pin names** (`PA7`, not `PA_7`) for these macros. STM32duino's integer `SPIClass` constructor expects digital pin numbers and performs the `PinName` conversion internally.
+Use CLOCK's framework-independent encoded pin constants (`clockfw::mcu::PA7`, `clockfw::mcu::PB9`, etc.) for these macros. The STM32Cube HAL maps those identifiers to the selected GPIO/alternate-function configuration.
 
 The current prototype SPI bus is deliberately limited to **1 MHz** for breadboard/point-to-point bring-up margin. Both supported controller families permit substantially faster serial operation, but the prototype wiring is not treated as a controlled-impedance PCB interconnect.
 

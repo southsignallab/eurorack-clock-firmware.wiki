@@ -1,5 +1,5 @@
 > [!NOTE]
-> This Wiki page is generated from [docs/SIMULATOR.md](https://github.com/napolitano/eurorack-clock-firmware/blob/e91139297b8ea9a6b4ac5fd3d3c0e12b71b81432/docs/SIMULATOR.md). Edit the repository source rather than the Wiki directly.
+> This Wiki page is generated from [docs/SIMULATOR.md](https://github.com/napolitano/eurorack-clock-firmware/blob/0f0fde983d6e84edd292d178bbdb2140592d08b8/docs/SIMULATOR.md). Edit the repository source rather than the Wiki directly.
 
 <!-- Author: Axel Napolitano | License: PolyForm-Noncommercial-1.0.0 -->
 
@@ -26,9 +26,9 @@ flowchart TB
 
 This makes the simulator useful for UI work, timing regression checks, persistence workflows, long-duration virtual-time tests, and general firmware integration without a connected module.
 
-![CLOCK simulator developer scope](https://github.com/napolitano/eurorack-clock-firmware/raw/e91139297b8ea9a6b4ac5fd3d3c0e12b71b81432/docs/manual/assets/simulator-scope.svg)
+![CLOCK simulator developer scope](https://github.com/napolitano/eurorack-clock-firmware/raw/0f0fde983d6e84edd292d178bbdb2140592d08b8/docs/manual/assets/simulator-scope.svg)
 
-![CLOCK simulator power, sync and reset model](https://github.com/napolitano/eurorack-clock-firmware/raw/e91139297b8ea9a6b4ac5fd3d3c0e12b71b81432/docs/manual/assets/power-sync-reset.svg)
+![CLOCK simulator power, sync and reset model](https://github.com/napolitano/eurorack-clock-firmware/raw/0f0fde983d6e84edd292d178bbdb2140592d08b8/docs/manual/assets/power-sync-reset.svg)
 
 ## What is simulated today
 
@@ -327,7 +327,7 @@ The simulator does not replace hardware-in-the-loop validation. It cannot prove 
 
 SDL3 is a simulator-only build dependency and does not enter the STM32 firmware image. SDL 3.x is distributed under the zlib license. The source repository retains the upstream notice in `third_party/LICENSE-SDL-zlib.txt` and lists SDL in `THIRD_PARTY_NOTICES.md`.
 
-This does not change the firmware's PolyForm Noncommercial license or the separate STM32duino/STM32Cube/CMSIS licensing analysis documented in `docs/LICENSING.md`.
+This does not change the firmware's PolyForm Noncommercial license or the separate STM32CubeF4/CMSIS licensing analysis documented in `docs/LICENSING.md`.
 
 ## Configurable front-panel artwork and geometry
 
