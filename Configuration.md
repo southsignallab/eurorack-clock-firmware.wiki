@@ -1,5 +1,5 @@
 > [!NOTE]
-> This Wiki page is generated from [docs/CONFIGURATION.md](https://github.com/napolitano/eurorack-clock-firmware/blob/926a626ed5cd8ee649cd794908debff088d76a2d/docs/CONFIGURATION.md). Edit the repository source rather than the Wiki directly.
+> This Wiki page is generated from [docs/CONFIGURATION.md](https://github.com/napolitano/eurorack-clock-firmware/blob/c9bd2cbecc83ba3a8a18e2ecda4214c12229018b/docs/CONFIGURATION.md). Edit the repository source rather than the Wiki directly.
 
 <!-- Author: Axel Napolitano -->
 <!-- License: PolyForm-Noncommercial-1.0.0 -->

@@ -1,5 +1,5 @@
 > [!NOTE]
-> This Wiki page is generated from [docs/DEVELOPER_README.md](https://github.com/napolitano/eurorack-clock-firmware/blob/926a626ed5cd8ee649cd794908debff088d76a2d/docs/DEVELOPER_README.md). Edit the repository source rather than the Wiki directly.
+> This Wiki page is generated from [docs/DEVELOPER_README.md](https://github.com/napolitano/eurorack-clock-firmware/blob/c9bd2cbecc83ba3a8a18e2ecda4214c12229018b/docs/DEVELOPER_README.md). Edit the repository source rather than the Wiki directly.
 
 <!-- Author: Axel Napolitano | License: PolyForm-Noncommercial-1.0.0 -->
 
@@ -208,6 +208,9 @@ pio run -e blackpill_f401cc_spi_ssd1315
 SPI remains the reference transport because it minimizes display service time. The SSD1315 profile defaults to PA5=SCK, PA7=MOSI, PA4=CS, PB9=D/C and PB15=active-low OLED RESET; `blackpill_f401cc_spi_ssd1306` selects SSD1306. I2C is also a supported hardware target for procurement flexibility: `blackpill_f401cc_i2c_ssd1306` and `blackpill_f401cc_i2c_ssd1315` use deferred 24-byte-chunk refresh so display traffic cannot become the musical scheduler.
 
 ## 12. Windows: upload through DFU
+
+> [!CAUTION]
+> Before connecting the Black Pill USB port, switch the Eurorack system off and preferably unplug CLOCK's Eurorack ribbon cable. Do not power the module from USB and the Eurorack bus at the same time. The user-facing first-install/update/recovery procedure is maintained in [`FIRMWARE_UPDATE.md`](https://github.com/napolitano/eurorack-clock-firmware/blob/c9bd2cbecc83ba3a8a18e2ecda4214c12229018b/docs/FIRMWARE_UPDATE.md).
 
 The project uses a persistence-preserving custom DFU upload command. The ELF is split into the sector-0 boot/vector image and the sectors-3..5 application image; Flash sectors 1 and 2 are never included in either transfer. Do not replace this with PlatformIO's default contiguous `firmware.bin` upload, because that raw image would span and overwrite the persistent A/B sectors.
 
