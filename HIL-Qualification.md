@@ -1,5 +1,5 @@
 > [!NOTE]
-> This Wiki page is generated from [docs/HIL_TEST_PLAN.md](https://github.com/napolitano/eurorack-clock-firmware/blob/a0bcb466d5a62ded82885443c2cc952f8da89c33/docs/HIL_TEST_PLAN.md). Edit the repository source rather than the Wiki directly.
+> This Wiki page is generated from [docs/HIL_TEST_PLAN.md](https://github.com/napolitano/eurorack-clock-firmware/blob/0894e15a6ecfcc4c835b01e22aaa7b3ea2940584/docs/HIL_TEST_PLAN.md). Edit the repository source rather than the Wiki directly.
 
 <!-- Author: Axel Napolitano | License: PolyForm-Noncommercial-1.0.0 -->
 
@@ -28,7 +28,7 @@ On every firmware boot, PA4 must be driven HIGH before PB15 is pulsed high -> lo
 
 Host verification currently executes every project-owned production function, executable line, and non-throw decision branch. That proves software-path execution, but it cannot prove analog thresholds, electrical output levels, physical jitter, bus integrity, or boot behavior at the Eurorack jacks.
 
-HIL therefore complements host coverage rather than replacing it. The machine-readable qualification status lives in [`qualification/v1_qualification.json`](https://github.com/napolitano/eurorack-clock-firmware/blob/a0bcb466d5a62ded82885443c2cc952f8da89c33/docs/qualification/v1_qualification.json), and objective timing limits are defined in [`qualification/V1_ACCEPTANCE.md`](https://github.com/napolitano/eurorack-clock-firmware/blob/a0bcb466d5a62ded82885443c2cc952f8da89c33/docs/qualification/V1_ACCEPTANCE.md). Raw timing captures should be normalized to the repository CSV format in [`qualification/HIL_CAPTURE_FORMAT.md`](https://github.com/napolitano/eurorack-clock-firmware/blob/a0bcb466d5a62ded82885443c2cc952f8da89c33/docs/qualification/HIL_CAPTURE_FORMAT.md).
+HIL therefore complements host coverage rather than replacing it. The machine-readable qualification status lives in [`qualification/v1_qualification.json`](https://github.com/napolitano/eurorack-clock-firmware/blob/0894e15a6ecfcc4c835b01e22aaa7b3ea2940584/docs/qualification/v1_qualification.json), and objective timing limits are defined in [`qualification/V1_ACCEPTANCE.md`](https://github.com/napolitano/eurorack-clock-firmware/blob/0894e15a6ecfcc4c835b01e22aaa7b3ea2940584/docs/qualification/V1_ACCEPTANCE.md). Raw timing captures should be normalized to the repository CSV format in [`qualification/HIL_CAPTURE_FORMAT.md`](https://github.com/napolitano/eurorack-clock-firmware/blob/0894e15a6ecfcc4c835b01e22aaa7b3ea2940584/docs/qualification/HIL_CAPTURE_FORMAT.md).
 
 ## 2. Required test equipment
 
