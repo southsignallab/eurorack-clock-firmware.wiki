@@ -1,5 +1,5 @@
 > [!NOTE]
-> This Wiki page is generated from [docs/ARCHITECTURE.md](https://github.com/napolitano/eurorack-clock-firmware/blob/0894e15a6ecfcc4c835b01e22aaa7b3ea2940584/docs/ARCHITECTURE.md). Edit the repository source rather than the Wiki directly.
+> This Wiki page is generated from [docs/ARCHITECTURE.md](https://github.com/napolitano/eurorack-clock-firmware/blob/926a626ed5cd8ee649cd794908debff088d76a2d/docs/ARCHITECTURE.md). Edit the repository source rather than the Wiki directly.
 
 <!-- Author: Axel Napolitano | License: PolyForm-Noncommercial-1.0.0 -->
 
