@@ -1,5 +1,5 @@
 > [!NOTE]
-> This Wiki page is generated from [docs/SIMULATOR.md](https://github.com/napolitano/eurorack-clock-firmware/blob/0f0fde983d6e84edd292d178bbdb2140592d08b8/docs/SIMULATOR.md). Edit the repository source rather than the Wiki directly.
+> This Wiki page is generated from [docs/SIMULATOR.md](https://github.com/napolitano/eurorack-clock-firmware/blob/7922bebcb4b6e29b709a9b4e382bf81a1d0b47df/docs/SIMULATOR.md). Edit the repository source rather than the Wiki directly.
 
 <!-- Author: Axel Napolitano | License: PolyForm-Noncommercial-1.0.0 -->
 
@@ -26,9 +26,9 @@ flowchart TB
 
 This makes the simulator useful for UI work, timing regression checks, persistence workflows, long-duration virtual-time tests, and general firmware integration without a connected module.
 
-![CLOCK simulator developer scope](https://github.com/napolitano/eurorack-clock-firmware/raw/0f0fde983d6e84edd292d178bbdb2140592d08b8/docs/manual/assets/simulator-scope.svg)
+![CLOCK simulator developer scope](https://github.com/napolitano/eurorack-clock-firmware/raw/7922bebcb4b6e29b709a9b4e382bf81a1d0b47df/docs/manual/assets/simulator-scope.svg)
 
-![CLOCK simulator power, sync and reset model](https://github.com/napolitano/eurorack-clock-firmware/raw/0f0fde983d6e84edd292d178bbdb2140592d08b8/docs/manual/assets/power-sync-reset.svg)
+![CLOCK simulator power, sync and reset model](https://github.com/napolitano/eurorack-clock-firmware/raw/7922bebcb4b6e29b709a9b4e382bf81a1d0b47df/docs/manual/assets/power-sync-reset.svg)
 
 ## What is simulated today
 
