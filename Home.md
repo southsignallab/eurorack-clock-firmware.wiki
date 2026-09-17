@@ -1,8 +1,8 @@
 > [!NOTE]
-> This Wiki page is generated from [README.md](https://github.com/napolitano/eurorack-clock-firmware/blob/c9bd2cbecc83ba3a8a18e2ecda4214c12229018b/README.md). Edit the repository source rather than the Wiki directly.
+> This Wiki page is generated from [README.md](https://github.com/napolitano/eurorack-clock-firmware/blob/620d196e49e0b23eadd817ddf55a7e1d62785f83/README.md). Edit the repository source rather than the Wiki directly.
 
 > [!TIP]
-> **Download the current CLOCK 0.19.0-beta.14 ODT manual:** [clock-user-manual.0.19.0-beta.14.odt](https://github.com/napolitano/eurorack-clock-firmware/raw/c9bd2cbecc83ba3a8a18e2ecda4214c12229018b/docs/manual/releases/0.19.0-beta.14/clock-user-manual.0.19.0-beta.14.odt)
+> **Download the current CLOCK 0.19.0-beta.14 ODT manual:** [clock-user-manual.0.19.0-beta.14.odt](https://github.com/napolitano/eurorack-clock-firmware/raw/620d196e49e0b23eadd817ddf55a7e1d62785f83/docs/manual/releases/0.19.0-beta.14/clock-user-manual.0.19.0-beta.14.odt)
 
 <!-- Author: Axel Napolitano | License: PolyForm-Noncommercial-1.0.0 -->
 
@@ -12,10 +12,10 @@
 
 [![CI](https://github.com/napolitano/eurorack-clock-firmware/actions/workflows/ci.yml/badge.svg)](https://github.com/napolitano/eurorack-clock-firmware/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/napolitano/eurorack-clock-firmware?include_prereleases&sort=semver&label=release)](https://github.com/napolitano/eurorack-clock-firmware/releases)
-[![License](https://img.shields.io/badge/license-PolyForm%20Noncommercial%201.0.0-blue)](https://github.com/napolitano/eurorack-clock-firmware/blob/c9bd2cbecc83ba3a8a18e2ecda4214c12229018b/LICENSE.md)
+[![License](https://img.shields.io/badge/license-PolyForm%20Noncommercial%201.0.0-blue)](https://github.com/napolitano/eurorack-clock-firmware/blob/620d196e49e0b23eadd817ddf55a7e1d62785f83/LICENSE.md)
 
 <p align="center">
-  <img src="https://github.com/napolitano/eurorack-clock-firmware/raw/c9bd2cbecc83ba3a8a18e2ecda4214c12229018b/docs/manual/assets/front-panel-anatomy.svg" alt="Numbered South Signal Lab CLOCK front-panel illustration showing the OLED, encoder, PLAY, TAP, STOP/BACK, SYNC, RST, eight outputs and their activity LEDs" width="430">
+  <img src="https://github.com/napolitano/eurorack-clock-firmware/raw/620d196e49e0b23eadd817ddf55a7e1d62785f83/docs/manual/assets/front-panel-anatomy.svg" alt="Numbered South Signal Lab CLOCK front-panel illustration showing the OLED, encoder, PLAY, TAP, STOP/BACK, SYNC, RST, eight outputs and their activity LEDs" width="430">
 </p>
 
 CLOCK is the firmware and reference design for our own **10 HP, eight-output Eurorack clock module** built around the STM32F401CCU6 Black Pill. It combines a deterministic master timeline with three ways of using the outputs: eight independent rhythmic channels, one shared clock on all outputs, or an eight-output divider bank.
@@ -23,9 +23,9 @@ CLOCK is the firmware and reference design for our own **10 HP, eight-output Eur
 The project is deliberately DIY-oriented: commonly obtainable parts, a compact physical interface, reproducible builds, a native simulator, strong automated tests, and documentation that is meant to be useful at the workbench rather than merely satisfy a release checklist.
 
 > [!IMPORTANT]
-> **Current status: `0.19.0-beta.14`.** V1 is now feature-frozen. The implemented firmware model, UI, persistence, simulator, dual SPI/I2C display support and host-side timing tests form the release-qualification baseline. From this point to 1.0, changes are limited to defects, qualification gaps, reproducibility/documentation work, and compatibility work required to keep later 1.x upgrades safe. Final PCB/comparator validation and physical HIL timing sign-off remain tracked qualification work. Until firmware 1.5.0 they are advisory for automated release builds rather than a hard CI/release gate.
+> **Current status: `0.19.0-beta.14`.** V1 is now feature-frozen. The implemented firmware model, UI, persistence, simulator, SPI display support and host-side timing tests form the release-qualification baseline. From this point to 1.0, changes are limited to defects, qualification gaps, reproducibility/documentation work, and compatibility work required to keep later 1.x upgrades safe. Final PCB/comparator validation and physical HIL timing sign-off remain tracked qualification work. Until firmware 1.5.0 they are advisory for automated release builds rather than a hard CI/release gate.
 
-**HIL policy:** the physical HIL ledger remains fully visible and evidence-checked, but incomplete HIL status is advisory for release automation through `1.4.x`. The hard all-PASS release gate activates for release candidates and stable releases from `1.5.0` onward. The current ledger remains 20 `PENDING`, 4 `BLOCKED`, 0 `PASS`. See [`docs/qualification/`](https://github.com/napolitano/eurorack-clock-firmware/blob/c9bd2cbecc83ba3a8a18e2ecda4214c12229018b/docs/qualification/README.md).
+**HIL policy:** the physical HIL ledger remains fully visible and evidence-checked, but incomplete HIL status is advisory for release automation through `1.4.x`. The hard all-PASS release gate activates for release candidates and stable releases from `1.5.0` onward. The current ledger remains 20 `PENDING`, 4 `BLOCKED`, 0 `PASS`. See [`docs/qualification/`](https://github.com/napolitano/eurorack-clock-firmware/blob/620d196e49e0b23eadd817ddf55a7e1d62785f83/docs/qualification/README.md).
 
 ## Why another Eurorack Clock?
 
@@ -83,7 +83,7 @@ The hard physical-HIL release gate deliberately starts at **1.5.0**; before then
 | Outputs | 8 gate/clock outputs, target 0/+5 V, individual activity LEDs |
 | Inputs | Separate SYNC and RST inputs through the planned LM393 conditioning stage; no general parameter-CV inputs by design |
 | MCU | STM32F401CCU6 Black Pill, 84 MHz Cortex-M4 |
-| Display | 128×64 SSD1306/SSD1315; SPI reference path, bounded deferred I2C alternative |
+| Display | 128×64 SSD1306/SSD1315 over the final 4-wire SPI pin map |
 | Controls | Push encoder + PLAY/PAUSE + TAP + STOP/BACK |
 | Topologies | Independent, One Clock, Divider Bank |
 | Channel functions | Off, Clock, Euclid, Sequencer |
@@ -178,18 +178,20 @@ The normal interaction grammar is deliberately small:
 | Encoder short press | Open overview | Confirm selection | Enter/confirm/toggle step |
 | Encoder long press | Open current context settings | Open highlighted settings | Context dependent |
 | TAP + encoder press | Open Settings | - | - |
-
-`SETTINGS → GENERAL SETTINGS` also contains two persistent device-local installation preferences: **ENCODER DIR** (`NORMAL / REVERSED`) changes the semantic rotary direction without altering the quadrature decoder, and **ORIENTATION** (`0 DEG / 180 DEG`) rotates the OLED in controller hardware. These preferences belong to the module itself and are deliberately not changed by named presets or factory templates.
 | Hold TAP + encoder turn | - | Open six-function palette | - |
 | PLAY/PAUSE | Play/pause | - | Sequencer: next 16-step page |
 | TAP | Tap Tempo | Modifier | Sequencer: previous 16-step page |
 | STOP/BACK | Stop + reset global phase | Back/cancel | Back/cancel |
 
+`SETTINGS → GENERAL SETTINGS` also contains **DIAGNOSTICS**, plus two persistent device-local installation preferences: **ENCODER DIR** (`NORMAL / REVERSED`) changes the semantic rotary direction without altering the quadrature decoder, and **ORIENTATION** (`0 DEG / 180 DEG`) rotates the OLED transfer framebuffer. `DIAGNOSTICS → INPUTS` shows the live conditioned SYNC/RST digital levels; `DIAGNOSTICS → OUTPUTS` shows the eight gate source levels in a 4×2 indicator grid. These preferences belong to the module itself and are deliberately not changed by named presets or factory templates.
+
+The Settings root action is named **PHASE RESET** because it only re-anchors the global musical phase; it does not erase settings or presets. The destructive **FACTORY RESET** action is deliberately buried as the final `INFO` item and requires explicit `NO / YES` confirmation with `NO` selected by default.
+
 On Performance, the first TAP starts a tempo-measurement sequence without visual feedback. From the second TAP onward, each TAP restarts a compact **8×8 shrinking-dot animation** in a fixed right-aligned 8×8 slot at the display edge while the BPM numerals remain centered. The four non-blocking frames contract from a filled 8-pixel disc to a 2-pixel dot. If no new TAP arrives within one beat at the configured **MIN BPM**, both the Tap Tempo sequence and the visual sequence reset; the next TAP is again the silent first tap.
 
 The performance screen stays intentionally sparse: timing authority/lock, selected context, meter, transport, BPM and only the non-default timing modifiers that matter at that moment. Euclid and Sequencer add a live pattern strip at the bottom.
 
-![One Clock performance screen showing master mode, 4/4, PLAY, 124 BPM, 9% Swing and x1 rate.](https://github.com/napolitano/eurorack-clock-firmware/raw/c9bd2cbecc83ba3a8a18e2ecda4214c12229018b/docs/manual/assets/performance-one-clock-play.png)
+![One Clock performance screen showing master mode, 4/4, PLAY, 124 BPM, 9% Swing and x1 rate.](https://github.com/napolitano/eurorack-clock-firmware/raw/620d196e49e0b23eadd817ddf55a7e1d62785f83/docs/manual/assets/performance-one-clock-play.png)
 
 For the complete interaction flow, mode-selection confirmation, presets, settings and screen reference, use the [User Manual](Manual-and-Downloads).
 
@@ -201,7 +203,7 @@ Factory templates provide useful starting states including a conventional clock 
 
 ## Display transport
 
-SPI remains the preferred/reference display transport. I2C is also supported for easier module sourcing, but it is deliberately isolated from musical timing:
+SPI is the final hardware display transport. The older I2C transport remains host-covered for regression/reference purposes only and is not exposed as a production Blackpill profile:
 
 - `present()` publishes a framebuffer; it does not perform an immediate I2C transfer;
 - at most one I2C transaction is serviced per foreground pass;
@@ -210,7 +212,7 @@ SPI remains the preferred/reference display transport. I2C is also supported for
 - stale UI frames may be discarded - latest frame wins;
 - NACKs are retried without pretending the physical display was updated.
 
-A slower I2C frame rate is acceptable. Additional gate jitter, missed edges, SYNC/RST faults or encoder loss are not. SPI-vs-I2C HIL under maximum display activity therefore remains an important qualification test. Its result is advisory to release automation through 1.4.x and becomes a hard gate from 1.5.0.
+Display work may never add gate jitter, missed edges, SYNC/RST faults or encoder loss. Final-board HIL therefore stresses the SPI path at maximum display activity.
 
 ## Native simulator
 
@@ -236,7 +238,7 @@ The reference hardware profile is SPI SSD1306:
 pio run -e blackpill_f401cc_spi_ssd1306
 ```
 
-Additional profiles cover SPI SSD1315 and I2C SSD1306/SSD1315. The custom linker/upload path protects the Flash sectors reserved for A/B persistence.
+An additional production profile covers SPI SSD1315. The custom linker/upload path protects the Flash sectors reserved for A/B persistence.
 
 ### Native tests
 
@@ -246,7 +248,7 @@ The public PlatformIO command exposes the complete native suite rather than a sm
 pio test -e native
 ```
 
-Current inventory: **392 explicitly named Native test cases**. PlatformIO exposes eleven behavioral suites rather than leaving the 44-case mathematical core as the dominant visible result:
+Current inventory: **398 explicitly named Native test cases**. PlatformIO exposes eleven behavioral suites rather than leaving the 44-case mathematical core as the dominant visible result:
 
 | Native suite | Cases | Primary purpose |
 | --- | ---: | --- |
@@ -256,10 +258,10 @@ Current inventory: **392 explicitly named Native test cases**. PlatformIO expose
 | `test_swing` | 22 | atomic swing mathematics plus observed engine edge spacing and pair-duration conservation |
 | `test_humanize` | 12 | One Clock humanize bounds, deterministic repeatability, channel spread, swing interaction and mode isolation |
 | `test_tap_tempo` | 24 | tap acquisition, averaging, clamps, invalid intervals, reset behavior, jitter and timestamp wrap |
-| `test_controls` | 49 | TIM2 quadrature counting, detent-phase resynchronization after missed/coalesced edges, first-detent and direction-reversal recovery, counter wraparound, NORMAL/REVERSED recovery, alternating single-detent stress, fast-turn backlog/drain and saturation, button debounce/bounce/hold and simultaneous controls |
+| `test_controls` | 51 | TIM4 quadrature counting on PB6/PB7, detent-phase resynchronization after missed/coalesced edges and encoder-push phase shifts, first-detent and direction-reversal recovery, counter wraparound, NORMAL/REVERSED recovery, alternating single-detent stress, fast-turn backlog/drain and saturation, button debounce/bounce/hold and simultaneous controls |
 | `test_settings` | 56 | settings limits, device-local encoder/display preferences, enum transitions, timing invariants, channel/Euclid/Sequencer edits and invalid-input behavior |
-| `test_screensavers` | 15 | all screensaver renderers, deterministic frames, rewind behavior and long frame sweeps |
-| `test_easter_eggs` | 34 | launch gating, reset state, host-safe output behavior and game-specific control/state contracts |
+| `test_screensavers` | 19 | all screensaver renderers, deterministic frames, rewind behavior and long frame sweeps |
+| `test_easter_eggs` | 36 | launch gating, reset state, host-safe output behavior and game-specific control/state contracts |
 | `test_host_firmware` | 27 | complete firmware/UI/HAL/persistence scenarios against deterministic framework fakes |
 
 The default Native run executes more than **223,000 assertions**. Exhaustive loops remain useful for mathematical invariants, but user-visible musical and control contracts now also have independently reported cases. The nominal front-end tests exercise 2.5 V, 3 V and 4 V clock amplitudes through the documented resistor/hysteresis model; they do **not** replace physical comparator HIL.
@@ -295,9 +297,10 @@ The project enforces a 90% decision-branch gate. Production-source architecture 
 | [GitHub Wiki publication](Wiki-Publication) | Generated Wiki structure, automatic sync and ODT manual download |
 | [V1 Forward-Compatibility Audit](V1-Forward-Compatibility) | Persistence/event-architecture constraints that protect later 1.x migration |
 | [Development](Development-Workflow) | Developer workflow and quality gates |
-| [Doxygen](https://github.com/napolitano/eurorack-clock-firmware/blob/c9bd2cbecc83ba3a8a18e2ecda4214c12229018b/Doxyfile) | Source-level API documentation |
+| [Release Process](https://github.com/napolitano/eurorack-clock-firmware/blob/620d196e49e0b23eadd817ddf55a7e1d62785f83/docs/RELEASE_PROCESS.md) | Firmware flavor matrix, manual/licensing payload, provenance and GitHub publication contract |
+| [Doxygen](https://github.com/napolitano/eurorack-clock-firmware/blob/620d196e49e0b23eadd817ddf55a7e1d62785f83/Doxyfile) | Source-level API documentation |
 
-The curated manual screenshots are generated from the **real production framebuffer**, not redrawn mockups. Their catalog and human-readable descriptions live in [`docs/manual/assets/manual-screenshots.tsv`](https://github.com/napolitano/eurorack-clock-firmware/blob/c9bd2cbecc83ba3a8a18e2ecda4214c12229018b/docs/manual/assets/manual-screenshots.tsv).
+The curated manual screenshots are generated from the **real production framebuffer**, not redrawn mockups. Their catalog and human-readable descriptions live in [`docs/manual/assets/manual-screenshots.tsv`](https://github.com/napolitano/eurorack-clock-firmware/blob/620d196e49e0b23eadd817ddf55a7e1d62785f83/docs/manual/assets/manual-screenshots.tsv).
 
 ## Hardware target
 
@@ -313,20 +316,20 @@ The current reference design uses:
 - 74HCT244-class 5 V output buffer;
 - local +12 V to +5 V conversion.
 
-The simulator panel dimensions and control coordinates are maintained in [`sim/panel_layout.ini`](https://github.com/napolitano/eurorack-clock-firmware/blob/c9bd2cbecc83ba3a8a18e2ecda4214c12229018b/sim/panel_layout.ini). The documentation front-panel SVG is generated directly from that file, so the illustration cannot silently drift away from the simulator layout.
+The simulator panel dimensions and control coordinates are maintained in [`sim/panel_layout.ini`](https://github.com/napolitano/eurorack-clock-firmware/blob/620d196e49e0b23eadd817ddf55a7e1d62785f83/sim/panel_layout.ini). The documentation front-panel SVG is generated directly from that file, so the illustration cannot silently drift away from the simulator layout.
 
 ## Supporting the project
 
-CLOCK is developed independently by South Signal Lab. If the firmware, documentation or engineering work is useful to you, the repository exposes **GitHub Sponsors** and **Patreon** through GitHub's standard Sponsor panel via [`.github/FUNDING.yml`](https://github.com/napolitano/eurorack-clock-firmware/blob/c9bd2cbecc83ba3a8a18e2ecda4214c12229018b/.github/FUNDING.yml).
+CLOCK is developed independently by South Signal Lab. If the firmware, documentation or engineering work is useful to you, the repository exposes **GitHub Sponsors** and **Patreon** through GitHub's standard Sponsor panel via [`.github/FUNDING.yml`](https://github.com/napolitano/eurorack-clock-firmware/blob/620d196e49e0b23eadd817ddf55a7e1d62785f83/.github/FUNDING.yml).
 
 - [GitHub Sponsors](https://github.com/sponsors/napolitano)
 - [Patreon - South Signal Lab](https://www.patreon.com/southsignallab)
 
 ## Project identity, citation and license
 
-The canonical software identity is **South Signal Lab CLOCK**. Citation metadata is provided in [`CITATION.cff`](https://github.com/napolitano/eurorack-clock-firmware/blob/c9bd2cbecc83ba3a8a18e2ecda4214c12229018b/CITATION.cff) and [`codemeta.json`](https://github.com/napolitano/eurorack-clock-firmware/blob/c9bd2cbecc83ba3a8a18e2ecda4214c12229018b/codemeta.json).
+The canonical software identity is **South Signal Lab CLOCK**. Citation metadata is provided in [`CITATION.cff`](https://github.com/napolitano/eurorack-clock-firmware/blob/620d196e49e0b23eadd817ddf55a7e1d62785f83/CITATION.cff) and [`codemeta.json`](https://github.com/napolitano/eurorack-clock-firmware/blob/620d196e49e0b23eadd817ddf55a7e1d62785f83/codemeta.json).
 
-Firmware source is licensed under the **PolyForm Noncommercial License 1.0.0**; see [`LICENSE.md`](https://github.com/napolitano/eurorack-clock-firmware/blob/c9bd2cbecc83ba3a8a18e2ecda4214c12229018b/LICENSE.md). The manual and its publication assets have their own documentation license described under [`docs/manual/LICENSE.md`](https://github.com/napolitano/eurorack-clock-firmware/blob/c9bd2cbecc83ba3a8a18e2ecda4214c12229018b/docs/manual/LICENSE.md). Third-party components retain their respective upstream licenses.
+Firmware source is licensed under the **PolyForm Noncommercial License 1.0.0**; see [`LICENSE.md`](https://github.com/napolitano/eurorack-clock-firmware/blob/620d196e49e0b23eadd817ddf55a7e1d62785f83/LICENSE.md). The manual and its publication assets have their own documentation license described under [`docs/manual/LICENSE.md`](https://github.com/napolitano/eurorack-clock-firmware/blob/620d196e49e0b23eadd817ddf55a7e1d62785f83/docs/manual/LICENSE.md). Third-party components retain their respective upstream licenses.
 
 Because PolyForm Noncommercial restricts commercial use, this repository is **source-available**, not OSI open-source. That distinction is intentional and documented rather than hidden behind a generic "open source" label.
 
