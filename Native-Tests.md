@@ -1,5 +1,5 @@
 > [!NOTE]
-> This Wiki page is generated from [test/README.md](https://github.com/napolitano/eurorack-clock-firmware/blob/620d196e49e0b23eadd817ddf55a7e1d62785f83/test/README.md). Edit the repository source rather than the Wiki directly.
+> This Wiki page is generated from [test/README.md](https://github.com/napolitano/eurorack-clock-firmware/blob/22bdec2ebb598b37770ffe820ffc3708d78b8655/test/README.md). Edit the repository source rather than the Wiki directly.
 
 <!-- Author: Axel Napolitano | License: PolyForm-Noncommercial-1.0.0 -->
 

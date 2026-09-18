@@ -1,5 +1,5 @@
 > [!NOTE]
-> This Wiki page is generated from [docs/ROADMAP.md](https://github.com/napolitano/eurorack-clock-firmware/blob/620d196e49e0b23eadd817ddf55a7e1d62785f83/docs/ROADMAP.md). Edit the repository source rather than the Wiki directly.
+> This Wiki page is generated from [docs/ROADMAP.md](https://github.com/napolitano/eurorack-clock-firmware/blob/22bdec2ebb598b37770ffe820ffc3708d78b8655/docs/ROADMAP.md). Edit the repository source rather than the Wiki directly.
 
 <!-- Author: Axel Napolitano | License: PolyForm-Noncommercial-1.0.0 -->
 
@@ -11,8 +11,7 @@ This roadmap separates the first stable DIY release from later musical expansion
 
 ```mermaid
 flowchart LR
-    B["NOW<br/>0.19.0-beta.x<br/>V1 qualification"] --> RC["1.0.0-rc.x<br/>Release candidate"] --> V1["1.0.0<br/>Stable V1"]
-    V1 --> G["1.1.x<br/>Swing 2.0<br/>Groove Engine"]
+    V1["NOW<br/>1.0.0<br/>Stable V1"] --> G["1.1.x<br/>Swing 2.0<br/>Groove Engine"]
     G --> S["1.2.x<br/>Sequencer 2.0"]
     S --> E["1.3.x<br/>Euclid Auto-Fill<br/>Conditions"]
     E --> R["1.4.x<br/>Ratchet / Burst"]
@@ -29,9 +28,8 @@ flowchart LR
     classDef virtual fill:#EEE7F7,color:#221832,stroke:#74509A,stroke-width:1.5px;
     classDef research fill:#F2F2F2,color:#222222,stroke:#777777,stroke-dasharray: 4 3;
 
-    class B current;
-    class V1 stable;
-    class RC,G,S,E,R,I,P music;
+    class V1 current;
+    class G,S,E,R,I,P music;
     class N gate;
     class VCV virtual;
     class X research;
@@ -54,7 +52,7 @@ General CV parameter inputs would likewise add analog front ends, routing, jacks
 | Historical baseline | `0.19.0-alpha.63` | Implemented V1 feature set before freeze | Superseded by beta freeze |
 | **V1 feature freeze** | **`0.19.0-beta.1`** | Freeze product scope; audit persistence and event architecture for later 1.x migration; align docs and release semantics | Existing behavior unchanged; forward-compatibility risks documented and guarded by tests |
 | **Qualification infrastructure** | **`0.19.0-beta.2`** | Machine-readable HIL ledger, reproducible capture format, objective scheduler-derived timing limits | Qualification workflow is auditable and cannot claim PASS without evidence |
-| **Current qualification line** | **`0.19.0-beta.14+`** | PCB bring-up, electrical measurements, SYNC/RST comparator validation, SPI display stress, timing HIL, defect correction, build/manual refinement | Software/release gates stay green; physical qualification accumulates without blocking release automation before 1.5 |
+| **Current qualification line** | **`1.0.0+`** | PCB bring-up, electrical measurements, SYNC/RST comparator validation, SPI display stress, timing HIL, defect correction, build/manual refinement | Software/release gates stay green; physical qualification accumulates without blocking release automation before 1.5 |
 | Release candidate | `1.0.0-rc.x` | Externally buildable candidate; release blockers only | Firmware, simulator, docs, packaging and upgrade path agree; no known release-blocking software defects |
 | Stable | **`1.0.0`** | First supported CLOCK DIY release | A third party can build, flash, configure and use the V1 design from published material; open HIL items are explicitly disclosed |
 
@@ -71,7 +69,7 @@ The beta/RC line is therefore not empty. It has five concrete workstreams:
 | Hardware bring-up | complete P1 prototype, verify power path, 5 V logic, gate buffer, SYNC/RST comparator behavior and front-panel wiring | bench notes, measurements, schematic/PCB updates |
 | Timing | verify internal period accuracy, gate width, phase behavior, eight-output skew and external-SYNC behavior under representative loads | HIL captures and qualification ledger |
 | Display isolation | stress SPI while all timing engines are active; display may lose frame rate but must not own musical timing | comparative timing captures |
-| Persistence/update safety | validate CURRENT/presets, power-cycle behavior, schema-v7 persistence, schema-v6 recovery and the migration contract for later schemas | host tests plus representative-device tests |
+| Persistence/update safety | validate CURRENT/presets, power-cycle behavior, schema-v8 persistence, schema-v7/v6 recovery and the migration contract for later schemas | host tests plus representative-device tests |
 | Publication quality | build/flash instructions, BOM, troubleshooting, release artifacts, manual and repository docs describe the same product | CI, release checklist and manual review |
 
 ## HIL enforcement policy
@@ -98,7 +96,7 @@ Planned scope:
 Dependencies and constraints:
 
 - event timestamps must remain monotonic and bounded by the scheduler contract;
-- custom groove persistence must use a migration-safe schema rather than silently enlarging schema v7;
+- custom groove persistence must use a migration-safe schema rather than silently enlarging schema v8;
 - the UI must remain usable on the 128×64 display without turning the performance surface into a DAW-style editor.
 
 Definition of done:
