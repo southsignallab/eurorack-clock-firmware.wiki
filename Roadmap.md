@@ -1,5 +1,5 @@
 > [!NOTE]
-> This Wiki page is generated from [docs/ROADMAP.md](https://github.com/napolitano/eurorack-clock-firmware/blob/22bdec2ebb598b37770ffe820ffc3708d78b8655/docs/ROADMAP.md). Edit the repository source rather than the Wiki directly.
+> This Wiki page is generated from [docs/ROADMAP.md](https://github.com/napolitano/eurorack-clock-firmware/blob/476b5dcea5112ce89e98212f7df6c29b309fdc85/docs/ROADMAP.md). Edit the repository source rather than the Wiki directly.
 
 <!-- Author: Axel Napolitano | License: PolyForm-Noncommercial-1.0.0 -->
 
@@ -11,7 +11,7 @@ This roadmap separates the first stable DIY release from later musical expansion
 
 ```mermaid
 flowchart LR
-    V1["NOW<br/>1.0.0<br/>Stable V1"] --> G["1.1.x<br/>Swing 2.0<br/>Groove Engine"]
+    V1["NOW<br/>1.0.1<br/>Stable V1"] --> G["1.1.x<br/>Swing 2.0<br/>Groove Engine"]
     G --> S["1.2.x<br/>Sequencer 2.0"]
     S --> E["1.3.x<br/>Euclid Auto-Fill<br/>Conditions"]
     E --> R["1.4.x<br/>Ratchet / Burst"]
