@@ -1,5 +1,5 @@
 > [!NOTE]
-> This Wiki page is generated from [docs/DEPENDENCIES.md](https://github.com/napolitano/eurorack-clock-firmware/blob/6135c19556147161aef70c963aa7fd8d98a111b3/docs/DEPENDENCIES.md). Edit the repository source rather than the Wiki directly.
+> This Wiki page is generated from [docs/DEPENDENCIES.md](https://github.com/napolitano/eurorack-clock-firmware/blob/d2ff05e8f33dc2f465d982673eb476d96235b33a/docs/DEPENDENCIES.md). Edit the repository source rather than the Wiki directly.
 
 <!-- Author: Axel Napolitano -->
 <!-- License: PolyForm-Noncommercial-1.0.0 -->
