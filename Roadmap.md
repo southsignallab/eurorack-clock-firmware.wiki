@@ -1,5 +1,5 @@
 > [!NOTE]
-> This Wiki page is generated from [docs/ROADMAP.md](https://github.com/napolitano/eurorack-clock-firmware/blob/f5521829302692017dfb300fd45431f8ae9c41d8/docs/ROADMAP.md). Edit the repository source rather than the Wiki directly.
+> This Wiki page is generated from [docs/ROADMAP.md](https://github.com/napolitano/eurorack-clock-firmware/blob/81d57e47c03d438044ed57b0917484862e8303f1/docs/ROADMAP.md). Edit the repository source rather than the Wiki directly.
 
 <!-- Author: Axel Napolitano | License: PolyForm-Noncommercial-1.0.0 -->
 
@@ -87,7 +87,8 @@ The hard all-PASS HIL gate starts with **1.5.0**. Release candidates and stable 
 Planned scope and implementation sequence:
 
 - configurable 1–64-beat Pre-Count with silent gate suppression and a centered static popover that shows the remaining count plus meter-step progress; external Pre-Count uses the configured master-meter beat unit, not a hard-coded quarter note;
-- **Stage 1 — preset-based Groove Engine:** start with a curated factory groove library and no custom editor. In **One Clock** the selected groove is global; in channel-oriented operation the groove is selected per channel. Every groove assignment can be disabled explicitly with `OFF`;
+- **Stage 1 — preset-based Groove Engine (implemented in current 1.1 development):** read-only factory groove library with explicit `OFF`; in **One Clock** the selected groove is global, while **Independent** owns it per channel. Divider Bank remains groove-free;
+- **Stage-1 UI contract:** active Groove is surfaced on Performance as `G:<preset>` (lower-left for Clock/One Clock, above the step strip for Euclid/Sequencer). Channel settings are flattened into non-selectable visual sections ordered by musical relevance: Timing first for Clock/One Clock; mode controls first for Euclid/Sequencer; Output last. Rate and Clock meter values are edited in place; `GROOVE >` and Sequencer `PATTERN >` remain focused submenus;
 - grid-aware classic drum-machine-style swing with a musically familiar straight-to-deep range;
 - Groove Amount to scale a stored pattern from straight through exaggerated timing;
 - pattern rotation/phase so related channels can share one groove with different starting positions;

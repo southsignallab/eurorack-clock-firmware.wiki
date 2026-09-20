@@ -1,5 +1,5 @@
 > [!NOTE]
-> This Wiki page is generated from [docs/V1_FORWARD_COMPATIBILITY.md](https://github.com/napolitano/eurorack-clock-firmware/blob/f5521829302692017dfb300fd45431f8ae9c41d8/docs/V1_FORWARD_COMPATIBILITY.md). Edit the repository source rather than the Wiki directly.
+> This Wiki page is generated from [docs/V1_FORWARD_COMPATIBILITY.md](https://github.com/napolitano/eurorack-clock-firmware/blob/81d57e47c03d438044ed57b0917484862e8303f1/docs/V1_FORWARD_COMPATIBILITY.md). Edit the repository source rather than the Wiki directly.
 
 <!-- Author: Axel Napolitano | License: PolyForm-Noncommercial-1.0.0 -->
 
@@ -12,7 +12,7 @@ This audit does **not** implement post-1.0 features. It records the constraints 
 
 ## Result
 
-The current V1 runtime is suitable for release qualification, with one important persistence constraint: **post-1.0 per-step metadata must not be added by simply expanding the repeated ClockState record.** The 1.1 development line uses schema v9 for the small persistent Pre-Count field, but this does not change the constraint. There is a clean migration path, but the V1 logical layout does not contain enough repeated-record headroom for that approach.
+The current V1 runtime is suitable for release qualification, with one important persistence constraint: **post-1.0 per-step metadata must not be added by simply expanding the repeated ClockState record.** The 1.1 development line uses schema v10 for Pre-Count plus the small Stage-1 Groove assignments, but this does not change the constraint. There is a clean migration path, but the V1 logical layout does not contain enough repeated-record headroom for that approach.
 
 No V1 feature must be added to solve this now. The correct action before 1.0 is to freeze and test the current layout, document the migration boundary, and require a new schema/layout design when the first storage-heavy 1.x feature is implemented.
 
@@ -32,26 +32,26 @@ The boundaries are now centralized in `src/hal/persistent_layout.h` and guarded 
 
 ## Exact V1 state budget
 
-Current development schema v9 uses:
+Current development schema v10 uses:
 
-- serialized `ClockState` payload: **256 bytes**;
-- CURRENT record: **268 bytes**;
-- one named preset record: **284 bytes**;
-- CURRENT + eight presets: **2,540 bytes**.
+- serialized `ClockState` payload: **283 bytes**;
+- CURRENT record: **295 bytes**;
+- one named preset record: **311 bytes**;
+- CURRENT + eight presets: **2,783 bytes**.
 
-The next fixed region begins at byte 3,072, so only **532 bytes** remain between the current preset area and the legacy-score compatibility region.
+The next fixed region begins at byte 3,072, so only **289 bytes** remain between the current preset area and the legacy-score compatibility region.
 
 Every byte added naively to the serialized ClockState payload is repeated once in CURRENT and once in each of eight presets. It therefore consumes **9 logical-image bytes**. The maximum safe in-place payload growth before colliding with the next region is only:
 
 ```text
-floor(532 / 9) = 59 bytes
+floor(289 / 9) = 32 bytes
 ```
 
-This is now a tested V1 contract (`kMaximumInPlaceStatePayloadGrowthBytes == 59`). It corrects the misleading assumption that all unused bytes in the 8-KiB image are available to grow the state record.
+This is now a tested V1 contract (`kMaximumInPlaceStatePayloadGrowthBytes == 32`). It corrects the misleading assumption that all unused bytes in the 8-KiB image are available to grow the state record.
 
 ## Consequence for post-1.0 Sequencer/Groove work
 
-Eight channels × 64 Sequencer steps = **512 steps**. Even one extra byte of metadata per step would require 512 bytes for one state and 4,608 bytes when repeated across CURRENT + eight presets. Step Probability, gate length/tie, trigger conditions, and custom Groove data therefore require extension records or another explicit layout redesign - not incremental growth of the repeated schema-v9 ClockState payload.
+Eight channels × 64 Sequencer steps = **512 steps**. Even one extra byte of metadata per step would require 512 bytes for one state and 4,608 bytes when repeated across CURRENT + eight presets. Step Probability, gate length/tie, trigger conditions, and custom Groove data therefore require extension records or another explicit layout redesign - not incremental growth of the repeated schema-v10 ClockState payload.
 
 Accepted future approaches include:
 
@@ -72,7 +72,7 @@ Accordingly, 99 slots are **architecturally plausible but not yet release-proven
 
 - define the bounded Custom-groove representation and exact serialized byte count;
 - keep groove payloads outside the repeated CURRENT/eight-preset `ClockState` records;
-- preserve migration from schema v9 and supported 1.0.x records;
+- preserve migration from schema v10, schema v9 and supported 1.0.x records;
 - prove the enlarged logical-image/BSS cost with a real STM32F401 ELF and the existing memory gate;
 - keep overwrite/delete power-loss-safe under the A/B commit contract;
 - add explicit persistence tests for create/load/rename/overwrite/delete, `NO` cancellation and interrupted commits.
@@ -96,7 +96,7 @@ Post-1.0 storage-heavy rhythm data must therefore remain outside the small hot-p
 ## Public-contract decisions frozen for V1
 
 - Hardware Rev 1 remains gate/trigger focused; no analog CV subsystem is required for 1.0.
-- Persistent schema v9 is the current development write format. Stable 1.0.x schema v8, schema v7, and the earlier supported formats remain explicit migration sources for upgrades.
+- Persistent schema v10 is the current 1.1 development write format. Schema v9, stable 1.0.x schema v8, schema v7, and the earlier supported formats remain explicit migration sources for upgrades.
 - Boot always enters STOP regardless of stored transport history.
 - CURRENT and eight named presets remain the user-facing persistence model.
 - No future 1.x feature may silently invalidate V1 presets; migration or explicit compatibility handling is required.
@@ -107,7 +107,7 @@ Post-1.0 storage-heavy rhythm data must therefore remain outside the small hot-p
 - one centralized persistent logical-layout header;
 - compile-time region-order and non-overlap checks;
 - explicit tested constants for V1 state/preset footprint and in-place growth ceiling;
-- documentation that distinguishes physical Flash headroom from actually usable schema-v9 repeated-record headroom;
+- documentation that distinguishes physical Flash headroom from actually usable schema-v10 repeated-record headroom;
 - a release roadmap that forbids new musical features during V1 qualification.
 
 ## Open qualification work - not architecture blockers

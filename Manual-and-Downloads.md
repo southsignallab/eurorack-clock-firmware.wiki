@@ -1,8 +1,8 @@
 > [!NOTE]
-> This Wiki page is generated from [docs/manual-source/README.md](https://github.com/napolitano/eurorack-clock-firmware/blob/f5521829302692017dfb300fd45431f8ae9c41d8/docs/manual-source/README.md). Edit the repository source rather than the Wiki directly.
+> This Wiki page is generated from [docs/manual-source/README.md](https://github.com/napolitano/eurorack-clock-firmware/blob/81d57e47c03d438044ed57b0917484862e8303f1/docs/manual-source/README.md). Edit the repository source rather than the Wiki directly.
 
 > [!TIP]
-> **Download the current CLOCK 1.0.1 ODT manual:** [clock-user-manual.1.0.1.odt](https://github.com/napolitano/eurorack-clock-firmware/raw/f5521829302692017dfb300fd45431f8ae9c41d8/docs/manual/clock-user-manual.1.0.1.odt)
+> **Download the current CLOCK 1.0.1 ODT manual:** [clock-user-manual.1.0.1.odt](https://github.com/napolitano/eurorack-clock-firmware/raw/81d57e47c03d438044ed57b0917484862e8303f1/docs/manual/clock-user-manual.1.0.1.odt)
 
 <!-- Author: Axel Napolitano | License: PolyForm-Noncommercial-1.0.0 -->
 
@@ -13,7 +13,7 @@ This directory contains the maintained, publication-layout CLOCK end-user manual
 
 ## Maintained user manual source
 
-The editable end-user manual is maintained as [`clock-user-manual.odt`](https://github.com/napolitano/eurorack-clock-firmware/raw/f5521829302692017dfb300fd45431f8ae9c41d8/docs/manual-source/clock-user-manual.odt). The browser-readable content baseline is [`../USER_GUIDE.md`](User-Guide); user-visible facts must remain synchronized between both forms. Its manual-specific license is documented in [`LICENSE.md`](https://github.com/napolitano/eurorack-clock-firmware/blob/f5521829302692017dfb300fd45431f8ae9c41d8/docs/manual-source/LICENSE.md). The ODT represents the maintained working source. Final-release preparation freezes a version-matched copy as `../manual/clock-user-manual.<firmware-version>.odt`. The sibling `docs/manual/` directory is reserved exclusively for manuals of final stable releases (`X.Y.Z`); Alpha, Beta and RC manuals are publication artifacts and are not retained in that archive.
+The editable end-user manual is maintained as [`clock-user-manual.odt`](https://github.com/napolitano/eurorack-clock-firmware/raw/81d57e47c03d438044ed57b0917484862e8303f1/docs/manual-source/clock-user-manual.odt). The browser-readable content baseline is [`../USER_GUIDE.md`](User-Guide); user-visible facts must remain synchronized between both forms. Its manual-specific license is documented in [`LICENSE.md`](https://github.com/napolitano/eurorack-clock-firmware/blob/81d57e47c03d438044ed57b0917484862e8303f1/docs/manual-source/LICENSE.md). The ODT represents the maintained working source. Final-release preparation freezes a version-matched copy as `../manual/clock-user-manual.<firmware-version>.odt`. The sibling `docs/manual/` directory is reserved exclusively for manuals of final stable releases (`X.Y.Z`); Alpha, Beta and RC manuals are publication artifacts and are not retained in that archive.
 
 The release artifact naming contract follows the Quantizer/Drift convention:
 
@@ -32,7 +32,7 @@ This stamps the current `CLOCK_FIRMWARE_VERSION` into firmware-bearing ODT body 
 
 The release workflow converts the frozen ODT with LibreOffice and publishes **both ODT and PDF** as GitHub Release assets. The release PDF is checked for a non-zero page count, the expected firmware version, and Ubuntu-family font embedding. A separate `Manual publication smoke test` workflow exercises the same publication path for documentation changes.
 
-Before the Colophon, the release manual contains a dedicated **Licenses and source** section with the PolyForm firmware license notice, third-party runtime notices, and the canonical repository QR code from [`assets/repository-qr.png`](https://github.com/napolitano/eurorack-clock-firmware/raw/f5521829302692017dfb300fd45431f8ae9c41d8/docs/manual-source/assets/repository-qr.png). `scripts/check_user_manual.py` verifies that the embedded QR payload exactly matches the canonical asset and points readers to `https://github.com/napolitano/eurorack-clock-firmware`.
+Before the Colophon, the release manual contains a dedicated **Licenses and source** section with the PolyForm firmware license notice, third-party runtime notices, and the canonical repository QR code from [`assets/repository-qr.png`](https://github.com/napolitano/eurorack-clock-firmware/raw/81d57e47c03d438044ed57b0917484862e8303f1/docs/manual-source/assets/repository-qr.png). `scripts/check_user_manual.py` verifies that the embedded QR payload exactly matches the canonical asset and points readers to `https://github.com/napolitano/eurorack-clock-firmware`.
 
 The generated GitHub Wiki also exposes the matching version-frozen ODT directly from its Home and **Manual & Downloads** pages. `scripts/build_wiki.py` refuses to generate a Wiki for a firmware version whose frozen ODT is missing.
 
@@ -47,7 +47,7 @@ python scripts/build_user_manual.py
 
 ## Asset policy
 
-[`assets/`](https://github.com/napolitano/eurorack-clock-firmware/blob/f5521829302692017dfb300fd45431f8ae9c41d8/docs/manual-source/assets) contains both explanatory SVG diagrams and deterministic simulator screenshots.
+[`assets/`](https://github.com/napolitano/eurorack-clock-firmware/blob/81d57e47c03d438044ed57b0917484862e8303f1/docs/manual-source/assets) contains both explanatory SVG diagrams and deterministic simulator screenshots.
 
 The SVG files use explicit `viewBox` dimensions, no embedded fonts, no external links, and no manufacturing tolerances unless a drawing explicitly says otherwise. `front-panel-anatomy.svg` is generated by `scripts/generate_front_panel_illustration.py` from `sim/panel_layout.ini`, so the manual and simulator share the same physical layout source. OLED screenshots are generated from the production firmware renderer and real 128×64 framebuffer, then enlarged with integer-only nearest-neighbour scaling. They are not hand-drawn UI mockups.
 
@@ -55,18 +55,18 @@ The boot logo is no longer reconstructed from Bézier/line primitives at runtime
 
 | Asset | Intended manual use |
 | --- | --- |
-| [`front-panel-anatomy.svg`](https://github.com/napolitano/eurorack-clock-firmware/raw/f5521829302692017dfb300fd45431f8ae9c41d8/docs/manual-source/assets/front-panel-anatomy.svg) | numbered front-panel key generated from `sim/panel_layout.ini`; identify display, encoder, transport, SYNC/RST, outputs, and LEDs |
-| [`operating-modes.svg`](https://github.com/napolitano/eurorack-clock-firmware/raw/f5521829302692017dfb300fd45431f8ae9c41d8/docs/manual-source/assets/operating-modes.svg) | explain Independent, One Clock, and Divider Bank |
-| [`timing-swing-phase.svg`](https://github.com/napolitano/eurorack-clock-firmware/raw/f5521829302692017dfb300fd45431f8ae9c41d8/docs/manual-source/assets/timing-swing-phase.svg) | explain ideal grid, Swing, phase, and One Clock Humanize |
-| [`external-sync-flow.svg`](https://github.com/napolitano/eurorack-clock-firmware/raw/f5521829302692017dfb300fd45431f8ae9c41d8/docs/manual-source/assets/external-sync-flow.svg) | separate the implemented GPIO EXTI capture path from pending analog input HIL |
-| [`persistence-ab.svg`](https://github.com/napolitano/eurorack-clock-firmware/raw/f5521829302692017dfb300fd45431f8ae9c41d8/docs/manual-source/assets/persistence-ab.svg) | explain the two-slot internal-Flash commit strategy |
-| [`simulator-scope.svg`](https://github.com/napolitano/eurorack-clock-firmware/raw/f5521829302692017dfb300fd45431f8ae9c41d8/docs/manual-source/assets/simulator-scope.svg) | explain the developer oscilloscope and musical ruler |
-| [`clock-logo.svg`](https://github.com/napolitano/eurorack-clock-firmware/raw/f5521829302692017dfb300fd45431f8ae9c41d8/docs/manual-source/assets/clock-logo.svg) | canonical CLOCK vector wordmark used as the logo source |
-| [`clock-logo-1bit.png`](https://github.com/napolitano/eurorack-clock-firmware/raw/f5521829302692017dfb300fd45431f8ae9c41d8/docs/manual-source/assets/clock-logo-1bit.png) | exact 128×41 monochrome raster used to derive the firmware boot-logo bitmap |
-| [`clock-logo.png`](https://github.com/napolitano/eurorack-clock-firmware/raw/f5521829302692017dfb300fd45431f8ae9c41d8/docs/manual-source/assets/clock-logo.png) | transparent raster export of the CLOCK logo for documents that need PNG assets |
-| [`manual-screenshots.tsv`](https://github.com/napolitano/eurorack-clock-firmware/blob/f5521829302692017dfb300fd45431f8ae9c41d8/docs/manual-source/assets/manual-screenshots.tsv) | generated screenshot catalog and human-readable state descriptions |
-| [`boot-1000-1x.png`](https://github.com/napolitano/eurorack-clock-firmware/raw/f5521829302692017dfb300fd45431f8ae9c41d8/docs/manual-source/assets/boot-1000-1x.png) | exact 1:1 pixel export of the fully rendered OLED boot screen |
-| [`repository-qr.png`](https://github.com/napolitano/eurorack-clock-firmware/raw/f5521829302692017dfb300fd45431f8ae9c41d8/docs/manual-source/assets/repository-qr.png) | canonical QR code for the firmware source repository, embedded in the Licenses and source section |
+| [`front-panel-anatomy.svg`](https://github.com/napolitano/eurorack-clock-firmware/raw/81d57e47c03d438044ed57b0917484862e8303f1/docs/manual-source/assets/front-panel-anatomy.svg) | numbered front-panel key generated from `sim/panel_layout.ini`; identify display, encoder, transport, SYNC/RST, outputs, and LEDs |
+| [`operating-modes.svg`](https://github.com/napolitano/eurorack-clock-firmware/raw/81d57e47c03d438044ed57b0917484862e8303f1/docs/manual-source/assets/operating-modes.svg) | explain Independent, One Clock, and Divider Bank |
+| [`timing-swing-phase.svg`](https://github.com/napolitano/eurorack-clock-firmware/raw/81d57e47c03d438044ed57b0917484862e8303f1/docs/manual-source/assets/timing-swing-phase.svg) | explain ideal grid, Swing, phase, and One Clock Humanize |
+| [`external-sync-flow.svg`](https://github.com/napolitano/eurorack-clock-firmware/raw/81d57e47c03d438044ed57b0917484862e8303f1/docs/manual-source/assets/external-sync-flow.svg) | separate the implemented GPIO EXTI capture path from pending analog input HIL |
+| [`persistence-ab.svg`](https://github.com/napolitano/eurorack-clock-firmware/raw/81d57e47c03d438044ed57b0917484862e8303f1/docs/manual-source/assets/persistence-ab.svg) | explain the two-slot internal-Flash commit strategy |
+| [`simulator-scope.svg`](https://github.com/napolitano/eurorack-clock-firmware/raw/81d57e47c03d438044ed57b0917484862e8303f1/docs/manual-source/assets/simulator-scope.svg) | explain the developer oscilloscope and musical ruler |
+| [`clock-logo.svg`](https://github.com/napolitano/eurorack-clock-firmware/raw/81d57e47c03d438044ed57b0917484862e8303f1/docs/manual-source/assets/clock-logo.svg) | canonical CLOCK vector wordmark used as the logo source |
+| [`clock-logo-1bit.png`](https://github.com/napolitano/eurorack-clock-firmware/raw/81d57e47c03d438044ed57b0917484862e8303f1/docs/manual-source/assets/clock-logo-1bit.png) | exact 128×41 monochrome raster used to derive the firmware boot-logo bitmap |
+| [`clock-logo.png`](https://github.com/napolitano/eurorack-clock-firmware/raw/81d57e47c03d438044ed57b0917484862e8303f1/docs/manual-source/assets/clock-logo.png) | transparent raster export of the CLOCK logo for documents that need PNG assets |
+| [`manual-screenshots.tsv`](https://github.com/napolitano/eurorack-clock-firmware/blob/81d57e47c03d438044ed57b0917484862e8303f1/docs/manual-source/assets/manual-screenshots.tsv) | generated screenshot catalog and human-readable state descriptions |
+| [`boot-1000-1x.png`](https://github.com/napolitano/eurorack-clock-firmware/raw/81d57e47c03d438044ed57b0917484862e8303f1/docs/manual-source/assets/boot-1000-1x.png) | exact 1:1 pixel export of the fully rendered OLED boot screen |
+| [`repository-qr.png`](https://github.com/napolitano/eurorack-clock-firmware/raw/81d57e47c03d438044ed57b0917484862e8303f1/docs/manual-source/assets/repository-qr.png) | canonical QR code for the firmware source repository, embedded in the Licenses and source section |
 
 > [!NOTE]
 > These are explanatory illustrations. `front-panel-anatomy.svg` is **not** a drill template, PCB drawing, or dimensional manufacturing source. Final mechanical drawings belong with the hardware CAD/KiCad deliverables.

@@ -1,5 +1,5 @@
 > [!NOTE]
-> This Wiki page is generated from [docs/PROJECT_IDENTITY.md](https://github.com/napolitano/eurorack-clock-firmware/blob/f5521829302692017dfb300fd45431f8ae9c41d8/docs/PROJECT_IDENTITY.md). Edit the repository source rather than the Wiki directly.
+> This Wiki page is generated from [docs/PROJECT_IDENTITY.md](https://github.com/napolitano/eurorack-clock-firmware/blob/81d57e47c03d438044ed57b0917484862e8303f1/docs/PROJECT_IDENTITY.md). Edit the repository source rather than the Wiki directly.
 
 <!-- Author: Axel Napolitano | License: PolyForm-Noncommercial-1.0.0 -->
 
@@ -32,8 +32,8 @@ This distinction should remain explicit in README, manual, release notes, and co
 
 Two root-level files are authoritative companions to `src/version.h`:
 
-- [`../CITATION.cff`](https://github.com/napolitano/eurorack-clock-firmware/blob/f5521829302692017dfb300fd45431f8ae9c41d8/CITATION.cff) supplies Citation File Format 1.2 metadata. GitHub recognizes it and exposes **Cite this repository** on the repository page. Zenodo can also consume supported CFF metadata when archiving GitHub releases.
-- [`../codemeta.json`](https://github.com/napolitano/eurorack-clock-firmware/blob/f5521829302692017dfb300fd45431f8ae9c41d8/codemeta.json) supplies CodeMeta 3.0 JSON-LD as `SoftwareSourceCode`, including author, publisher/brand, development status, target platform, programming languages, license, and discovery keywords.
+- [`../CITATION.cff`](https://github.com/napolitano/eurorack-clock-firmware/blob/81d57e47c03d438044ed57b0917484862e8303f1/CITATION.cff) supplies Citation File Format 1.2 metadata. GitHub recognizes it and exposes **Cite this repository** on the repository page. Zenodo can also consume supported CFF metadata when archiving GitHub releases.
+- [`../codemeta.json`](https://github.com/napolitano/eurorack-clock-firmware/blob/81d57e47c03d438044ed57b0917484862e8303f1/codemeta.json) supplies CodeMeta 3.0 JSON-LD as `SoftwareSourceCode`, including author, publisher/brand, development status, target platform, programming languages, license, and discovery keywords.
 
 CI documentation validation requires both files to carry the same current firmware version and canonical identity as the repository. This prevents release metadata from silently lagging behind firmware versioning.
 
