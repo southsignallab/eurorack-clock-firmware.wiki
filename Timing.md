@@ -1,5 +1,5 @@
 > [!NOTE]
-> This Wiki page is generated from [docs/TIMING.md](https://github.com/napolitano/eurorack-clock-firmware/blob/41865fa9cc77e1450068afa453e16b44b322161d/docs/TIMING.md). Edit the repository source rather than the Wiki directly.
+> This Wiki page is generated from [docs/TIMING.md](https://github.com/napolitano/eurorack-clock-firmware/blob/f5521829302692017dfb300fd45431f8ae9c41d8/docs/TIMING.md). Edit the repository source rather than the Wiki directly.
 
 <!-- Author: Axel Napolitano | License: PolyForm-Noncommercial-1.0.0 -->
 
