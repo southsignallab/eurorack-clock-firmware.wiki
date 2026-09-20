@@ -1,11 +1,11 @@
 > [!NOTE]
-> This Wiki page is generated from [docs/WIKI.md](https://github.com/napolitano/eurorack-clock-firmware/blob/6447ed05e2582786b0f09c93e68b71d9d0738c31/docs/WIKI.md). Edit the repository source rather than the Wiki directly.
+> This Wiki page is generated from [docs/WIKI.md](https://github.com/napolitano/eurorack-clock-firmware/blob/41865fa9cc77e1450068afa453e16b44b322161d/docs/WIKI.md). Edit the repository source rather than the Wiki directly.
 
 <!-- Author: Axel Napolitano | License: PolyForm-Noncommercial-1.0.0 -->
 
 # GitHub Wiki Publication
 
-The GitHub Wiki is a **generated publication surface**, not a second documentation source. Canonical content stays in the repository and is transformed by [`scripts/build_wiki.py`](https://github.com/napolitano/eurorack-clock-firmware/blob/6447ed05e2582786b0f09c93e68b71d9d0738c31/scripts/build_wiki.py). The [`Publish Wiki`](https://github.com/napolitano/eurorack-clock-firmware/blob/6447ed05e2582786b0f09c93e68b71d9d0738c31/.github/workflows/wiki.yml) workflow rebuilds the Wiki after every push that reaches the repository default branch and can also be run manually.
+The GitHub Wiki is a **generated publication surface**, not a second documentation source. Canonical content stays in the repository and is transformed by [`scripts/build_wiki.py`](https://github.com/napolitano/eurorack-clock-firmware/blob/41865fa9cc77e1450068afa453e16b44b322161d/scripts/build_wiki.py). The [`Publish Wiki`](https://github.com/napolitano/eurorack-clock-firmware/blob/41865fa9cc77e1450068afa453e16b44b322161d/.github/workflows/wiki.yml) workflow rebuilds the Wiki after every push that reaches the repository default branch and can also be run manually.
 
 ## Generated structure
 
@@ -26,7 +26,7 @@ Every generated content page ends with the canonical centered **From Munich with
 The generated **User Manual** Wiki page contains a prominent download link to the version-frozen ODT manual for the exact source commit being published:
 
 ```text
-docs/manual/releases/<version>/clock-user-manual.<version>.odt
+docs/manual/clock-user-manual.<version>.odt  # final stable releases only
 ```
 
 Wiki generation fails when that frozen ODT is missing. This prevents the Wiki from advertising a manual whose version does not match the firmware/documentation baseline.

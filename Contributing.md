@@ -1,5 +1,5 @@
 > [!NOTE]
-> This Wiki page is generated from [CONTRIBUTING.md](https://github.com/napolitano/eurorack-clock-firmware/blob/6447ed05e2582786b0f09c93e68b71d9d0738c31/CONTRIBUTING.md). Edit the repository source rather than the Wiki directly.
+> This Wiki page is generated from [CONTRIBUTING.md](https://github.com/napolitano/eurorack-clock-firmware/blob/41865fa9cc77e1450068afa453e16b44b322161d/CONTRIBUTING.md). Edit the repository source rather than the Wiki directly.
 
 <!-- Author: Axel Napolitano | License: PolyForm-Noncommercial-1.0.0 -->
 
@@ -50,7 +50,7 @@ pio run -e blackpill_f401cc_spi
 
 ## Documentation changes
 
-Update the documentation in the same change when behavior, wiring, settings, persistence schema, simulator controls, architecture, or build procedure changes. Mermaid diagrams belong in Markdown; reusable publication artwork belongs in `docs/manual/assets/` as plain SVG.
+Update the documentation in the same change when behavior, wiring, settings, persistence schema, simulator controls, architecture, or build procedure changes. Mermaid diagrams belong in Markdown; reusable publication artwork belongs in `docs/manual-source/assets/` as plain SVG.
 
 ## Commit hygiene
 

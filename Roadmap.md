@@ -1,5 +1,5 @@
 > [!NOTE]
-> This Wiki page is generated from [docs/ROADMAP.md](https://github.com/napolitano/eurorack-clock-firmware/blob/6447ed05e2582786b0f09c93e68b71d9d0738c31/docs/ROADMAP.md). Edit the repository source rather than the Wiki directly.
+> This Wiki page is generated from [docs/ROADMAP.md](https://github.com/napolitano/eurorack-clock-firmware/blob/41865fa9cc77e1450068afa453e16b44b322161d/docs/ROADMAP.md). Edit the repository source rather than the Wiki directly.
 
 <!-- Author: Axel Napolitano | License: PolyForm-Noncommercial-1.0.0 -->
 
@@ -86,7 +86,7 @@ The hard all-PASS HIL gate starts with **1.5.0**. Release candidates and stable 
 
 Planned scope:
 
-- configurable 1–64-beat Pre-Count with silent gate suppression and centered shrinking-circle performance overlay;
+- configurable 1–64-beat Pre-Count with silent gate suppression and a centered static popover that shows the remaining count plus meter-step progress;
 - grid-aware classic drum-machine-style swing with a musically familiar straight-to-deep range;
 - a substantial curated factory groove library rather than a handful of renamed swing values;
 - editable custom groove patterns with deterministic per-step microtiming;

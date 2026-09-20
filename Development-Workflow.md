@@ -1,5 +1,5 @@
 > [!NOTE]
-> This Wiki page is generated from [docs/DEVELOPMENT.md](https://github.com/napolitano/eurorack-clock-firmware/blob/6447ed05e2582786b0f09c93e68b71d9d0738c31/docs/DEVELOPMENT.md). Edit the repository source rather than the Wiki directly.
+> This Wiki page is generated from [docs/DEVELOPMENT.md](https://github.com/napolitano/eurorack-clock-firmware/blob/41865fa9cc77e1450068afa453e16b44b322161d/docs/DEVELOPMENT.md). Edit the repository source rather than the Wiki directly.
 
 <!-- Author: Axel Napolitano | License: PolyForm-Noncommercial-1.0.0 -->
 
@@ -244,7 +244,7 @@ python scripts/check_release_summary.py docs/releases/<version>/RELEASE_SUMMARY.
 python scripts/prepare_release_manual.py
 ```
 
-The summary explains what CLOCK is and the important changes from a user perspective; the detailed engineering history remains in `CHANGELOG.md`. Manual preparation creates `docs/manual/releases/<version>/clock-user-manual.<version>.odt`. The tag workflow requires both version-matched sources and blocks publication when either is missing or stale.
+The summary explains what CLOCK is and the important changes from a user perspective; the detailed engineering history remains in `CHANGELOG.md`. For a final stable release, manual preparation creates and commits `docs/manual/clock-user-manual.<version>.odt`; Alpha, Beta and RC manuals are generated transiently and are not archived there. The tag workflow requires the stable frozen ODT when publishing a final release and always requires the version-matched release summary.
 
 For a tag build the workflow:
 
