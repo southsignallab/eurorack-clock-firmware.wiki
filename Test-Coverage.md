@@ -1,11 +1,11 @@
 > [!NOTE]
-> This Wiki page is generated from [docs/TEST_COVERAGE.md](https://github.com/napolitano/eurorack-clock-firmware/blob/81d57e47c03d438044ed57b0917484862e8303f1/docs/TEST_COVERAGE.md). Edit the repository source rather than the Wiki directly.
+> This Wiki page is generated from [docs/TEST_COVERAGE.md](https://github.com/napolitano/eurorack-clock-firmware/blob/2c48f27a8cb5866e5bb1154b5559e3a023600dca/docs/TEST_COVERAGE.md). Edit the repository source rather than the Wiki directly.
 
 <!-- Author: Axel Napolitano | License: PolyForm-Noncommercial-1.0.0 -->
 
 # South Signal Lab CLOCK Test Coverage — v1.0.1
 
-The stable-release test policy is repository-wide rather than limited to `clock_core`. `pio test -e native` exposes all 425 named Native cases, while `run_host_tests.py` remains the authoritative variant/sanitizer/coverage matrix.
+The stable-release test policy is repository-wide rather than limited to `clock_core`. `pio test -e native` exposes all 443 named Native cases, while `run_host_tests.py` remains the authoritative variant/sanitizer/coverage matrix.
 
 ## Hard CI gates
 
