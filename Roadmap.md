@@ -1,5 +1,5 @@
 > [!NOTE]
-> This Wiki page is generated from [docs/ROADMAP.md](https://github.com/napolitano/eurorack-clock-firmware/blob/2c48f27a8cb5866e5bb1154b5559e3a023600dca/docs/ROADMAP.md). Edit the repository source rather than the Wiki directly.
+> This Wiki page is generated from [docs/ROADMAP.md](https://github.com/napolitano/eurorack-clock-firmware/blob/76fabb7c1dae1a7862556e2c4591b839be1b8620/docs/ROADMAP.md). Edit the repository source rather than the Wiki directly.
 
 <!-- Author: Axel Napolitano | License: PolyForm-Noncommercial-1.0.0 -->
 
@@ -88,18 +88,20 @@ Planned scope and implementation sequence:
 
 - configurable 1–64-beat Pre-Count with silent gate suppression and a centered static popover that shows the remaining count plus meter-step progress; external Pre-Count uses the configured master-meter beat unit, not a hard-coded quarter note;
 - **Stage 1 — preset-based Groove Engine (implemented in current 1.1 development):** read-only factory groove library with explicit `OFF`; in **One Clock** the selected groove is global, while **Independent** owns it per channel. Divider Bank remains groove-free;
-- **Stage-1 UI contract:** active Groove is surfaced on Performance as `G:<preset>` (lower-left for Clock/One Clock, above the step strip for Euclid/Sequencer). Channel settings are flattened into non-selectable visual sections ordered by musical relevance: Timing first for Clock/One Clock; mode controls first for Euclid/Sequencer; Output last. Rate and Clock meter values are edited in place; `GROOVE >` and Sequencer `PATTERN >` remain focused submenus;
+- **Configurable digital inputs (implemented in current 1.1 development):** the two Rev-1 comparator paths keep their physical SYNC/PA8 and RST/PA9 net identities, while `GENERAL SETTINGS → INPUTS` assigns global roles `OFF / SYNC / RESET / RUN / START / STOP / RESTART / TAP`; active roles are exclusive and `FILL` is reserved for the later Fill milestone. Factory assignment remains SYNC/RESET;
+- **Hardware/UI organization (implemented in current 1.1 development):** encoder direction and display orientation live under `GENERAL SETTINGS → HARDWARE`; Settings selection uses full-row inversion instead of a left cursor to reclaim horizontal pixels;
+- **Stage-1 UI contract:** active Groove is surfaced on Performance as `G:<preset>` (lower-left for Clock/One Clock, above the step strip for Euclid/Sequencer). Channel settings use one explicit hierarchy level per musical group, ordered by relevance: Clock/One Clock lead with `TIMING >`; Euclid/Sequencer lead with their mode-specific page; `OUTPUT >` remains last. `TIMING >` contains rate/polyrhythm/Swing and `GROOVE >`; Sequencer keeps `PATTERN >` inside `SEQUENCER >`;
 - grid-aware classic drum-machine-style swing with a musically familiar straight-to-deep range;
 - Groove Amount to scale a stored pattern from straight through exaggerated timing;
 - pattern rotation/phase so related channels can share one groove with different starting positions;
-- **Stage 2 — Preset / Custom split:** keep factory presets read-only and add user-defined Custom grooves. Custom editing uses a graphical grid with movable timing markers rather than a text/number list;
-- Custom groove storage targets **99 user slots** if the packed persistence record and real target memory budget permit it. Custom slots must support save, load, rename, overwrite and delete. Overwrite and delete require an explicit `YES / NO` confirmation before the durable record is changed;
+- **Stage 2 — Preset / Custom split (implemented in current 1.1 development):** keep factory presets read-only and add user-defined signed Custom grooves. Editing uses a 128x64 graphical beat/step grid with movable diamond timing markers, bounded zoom and live runtime preview;
+- The current 8-KiB persistence revision provides **10 named Custom Groove slots** using fixed records in bytes 3136-4095 without moving legacy score or Top-100 data. The accepted **99-slot** target remains conditional on a later compact/expanded persistence design and real target memory proof. Current Stage 2 implements save/load/overwrite/name-on-create; rename/delete remain follow-up work;
 - Humanize remains a separate stochastic layer and is never conflated with deterministic groove timing.
 
 Dependencies and constraints:
 
 - event timestamps must remain monotonic and bounded by the scheduler contract;
-- custom groove persistence must use extension records or another migration-safe layout rather than silently enlarging the repeated schema-v9 ClockState payload;
+- custom groove persistence must use extension records or another migration-safe layout rather than silently enlarging the repeated schema-v12 ClockState payload;
 - the 99-slot target is conditional on a compact bounded record format and a real STM32F401 ELF/RAM check. The existing 8-KiB logical image may grow only through an explicit layout revision and no further than the documented 12-KiB policy ceiling;
 - the UI must remain usable on the 128×64 display. The Stage-2 custom editor may use a graphical grid/marker view, but must remain bounded and purpose-built rather than becoming a general DAW-style editor;
 - destructive custom-groove operations must remain transactional: `NO` leaves persistent data untouched, while `YES` performs exactly one requested overwrite/delete operation.

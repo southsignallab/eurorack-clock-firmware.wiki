@@ -1,5 +1,5 @@
 > [!NOTE]
-> This Wiki page is generated from [docs/DEVELOPMENT.md](https://github.com/napolitano/eurorack-clock-firmware/blob/2c48f27a8cb5866e5bb1154b5559e3a023600dca/docs/DEVELOPMENT.md). Edit the repository source rather than the Wiki directly.
+> This Wiki page is generated from [docs/DEVELOPMENT.md](https://github.com/napolitano/eurorack-clock-firmware/blob/76fabb7c1dae1a7862556e2c4591b839be1b8620/docs/DEVELOPMENT.md). Edit the repository source rather than the Wiki directly.
 
 <!-- Author: Axel Napolitano | License: PolyForm-Noncommercial-1.0.0 -->
 
@@ -58,6 +58,20 @@ Good comments explain:
 
 Inline comments should explain **why**, not narrate obvious code. For example, documenting why output enable stays disabled through boot is useful; commenting `++channelIndex` as “increment channel” is not.
 
+### Readability and structure
+
+Source code is maintained for human review first, not merely for compiler acceptance. Prefer code that makes the control flow, ownership, units, and invariants obvious without requiring the reader to reconstruct intent from tests.
+
+- Keep one function at one conceptual level. Extract helpers when they name a real domain step, state-machine action, validation rule, or serialization operation; do not split code only to reduce line count.
+- Prefer `switch` dispatch for explicit state machines and enums when it makes supported states visible. Avoid long chains of unrelated `if`/`else if` conditions.
+- Use names that include units or representation when ambiguity is possible, for example `periodUs`, `filteredBpmMilli`, or `phaseQ32`.
+- Replace sentinel literals and repeated protocol/layout constants with named constants.
+- Keep persistence migrations auditable: probe schemas newest-to-oldest, state what a migration injects, and preserve byte-layout reasoning close to the code that depends on it.
+- Keep safety defaults visible at the decision point, especially confirmation defaults, boot transport behavior, role reassignment, and Flash-write restrictions.
+- Comments document intent, invariants, compatibility constraints, and surprising implementation choices. They must not paraphrase self-explanatory assignments or loops.
+- Real-time code is not refactored solely for aesthetics. Readability changes in scheduler/ISR paths must preserve bounded execution, allocation-free behavior, and the existing timing model.
+
+A readability refactor is still a behavioral change risk: run the same regression, coverage, sanitizer, architecture, and simulator gates as for functional work.
 
 ### Project configuration layout
 
@@ -117,7 +131,7 @@ The STM32 target remains pinned to `ststm32@19.7.1` and the project explicitly b
 pio test -e native
 ```
 
-The Native entry point contains **443 named test cases** in eleven separately reported PlatformIO suites: 44 `test_clock_core`, 28 `test_realtime`, 96 `test_sync_behavior`, 28 `test_swing`, 12 `test_humanize`, 24 `test_tap_tempo`, 51 `test_controls`, 72 `test_settings`, 19 `test_screensavers`, 36 `test_easter_eggs`, and 33 `test_host_firmware`. Exhaustive mathematical loops remain in the core, while musical timing, humanization, tap estimation, physical controls, settings and non-performance UI state machines are independently visible by name. The control suite locks down immediate first-detent response from every electrical phase, immediate response after direction changes, counter wraparound, missed/extra-transition recovery, menu-entry encoder-push phase re-anchoring, long alternating single-detent sequences, fast-turn backlog handling, and device-level encoder inversion after detent decoding. Production STM32F401 builds use TIM4 encoder mode on PB6/PB7 so quadrature transitions are counted by hardware rather than by EXTI delivery. The Settings/host suites additionally cover deterministic OLED 0°/180° transfer rotation, Pre-Count settings/rendering, schema-v9 to schema-v10 migration for Stage-1 Groove assignments, schema-v8 to schema-v9 migration for persistent Pre-Count, schema-v7 smoothing migration, and the earlier schema migration chain.
+The Native entry point contains **488 named test cases** in eleven separately reported PlatformIO suites: 44 `test_clock_core`, 28 `test_realtime`, 116 `test_sync_behavior`, 33 `test_swing`, 12 `test_humanize`, 24 `test_tap_tempo`, 51 `test_controls`, 88 `test_settings`, 19 `test_screensavers`, 36 `test_easter_eggs`, and 37 `test_host_firmware`. Exhaustive mathematical loops remain in the core, while musical timing, configurable external-input roles, humanization, tap estimation, physical controls, settings and non-performance UI state machines are independently visible by name. The control suite locks down immediate first-detent response, direction changes, counter wraparound, missed/coalesced-transition recovery, menu-entry phase re-anchoring and Fast Turn behavior. Production STM32F401 builds use TIM4 encoder mode on PB6/PB7. The Settings/host suites additionally cover the global `INPUTS >` and `HARDWARE >` pages, role exclusivity, full-row inverted Settings selection, deterministic OLED 0°/180° rotation, schema-v11 to schema-v12 migration for Custom Groove slot references, schema-v10 to schema-v11 migration for configurable input assignments, schema-v9 to schema-v10 Groove migration, schema-v8 to schema-v9 Pre-Count migration, schema-v7 smoothing migration, and the earlier migration chain.
 
 Covered areas include:
 
@@ -130,7 +144,7 @@ Covered areas include:
 - permanently asserted SYNC input, including timeout after prior lock and prevention of synthetic repeated selected edges;
 - nominal LM393-front-end hysteresis and 2.5/3/4 V input behavior through a host-only electrical model;
 - fast-turn encoder bursts/backlog saturation and concurrent button-bounce activity without detent loss;
-- atomic settings limits and invariants for Clock, SYNC, screensaver, channel, Euclid, Sequencer, One Clock and Divider Bank pages;
+- atomic settings limits and invariants for Clock, INPUTS/CONFIG, HARDWARE, screensaver, channel, Euclid, Sequencer, One Clock and Divider Bank pages;
 - every screensaver renderer and all five Easter-egg launch/reset/control contracts;
 - complete firmware/UI/HAL/persistence scenarios against deterministic framework fakes.
 
@@ -170,6 +184,8 @@ CI requires:
 - executable-line coverage >= **95%**
 - function coverage >= **95%**
 - non-throw decision-branch coverage >= **90%**
+
+Current 1.1 working baseline after the readability sprint, Groove marker quiet-zone fix, and horizontal Channel Mode carousel: **8631/8924 lines (96.72%)**, **768/780 functions (98.46%)**, and **5258/5732 decision branches (91.73%)**. Raw compiler branches are **5259/6684 (78.68%)** and remain informational.
 - AddressSanitizer = **clean**
 - UndefinedBehaviorSanitizer = **clean**
 

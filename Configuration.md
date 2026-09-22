@@ -1,5 +1,5 @@
 > [!NOTE]
-> This Wiki page is generated from [docs/CONFIGURATION.md](https://github.com/napolitano/eurorack-clock-firmware/blob/2c48f27a8cb5866e5bb1154b5559e3a023600dca/docs/CONFIGURATION.md). Edit the repository source rather than the Wiki directly.
+> This Wiki page is generated from [docs/CONFIGURATION.md](https://github.com/napolitano/eurorack-clock-firmware/blob/76fabb7c1dae1a7862556e2c4591b839be1b8620/docs/CONFIGURATION.md). Edit the repository source rather than the Wiki directly.
 
 <!-- Author: Axel Napolitano -->
 <!-- License: PolyForm-Noncommercial-1.0.0 -->
@@ -67,7 +67,7 @@ Use this file for the user-visible factory state:
 
 - master BPM, user MIN/MAX BPM limits, and meter
 - initial transport and clock source
-- factory operating mode (`ONE CLOCK`) and channel-mode palette order
+- factory operating mode (`ONE CLOCK`) and channel-mode carousel order
 - default channel mode/rate
 - swing, probability, gate length, phase, reset mode, mute, and One Clock Humanize default
 - CLOCK meter
@@ -78,7 +78,7 @@ Use this file for the user-visible factory state:
 
 No factory-setting value should be duplicated in renderer or engine code.
 
-Factory mode is **ONE CLOCK**. The UI palette order is **ONE CLOCK, DIVIDER, CLOCK, EUCLID, SEQUENCER, OFF**. Gate-length choices are `1/2/5/10/20/50/100 ms`; the factory value is `10 ms`. External clock source defaults to `AUTO`; SYNC period smoothing defaults to `LOW` (75% new period / 25% previous), with `OFF`, `MEDIUM`, and `FULL` also available. The microsecond `FILTER` remains a separate glitch-rejection setting.
+Factory mode is **ONE CLOCK**. The UI carousel order is **ONE CLOCK, DIVIDER, CLOCK, EUCLID, SEQUENCER, OFF**. Gate-length choices are `1/2/5/10/20/50/100 ms`; the factory value is `10 ms`. External clock source defaults to `AUTO`; SYNC period smoothing defaults to `LOW` (75% new period / 25% previous), with `OFF`, `MEDIUM`, and `FULL` also available. The microsecond `FILTER` remains a separate glitch-rejection setting.
 
 ## Gate-output electrical contract
 
@@ -86,7 +86,7 @@ The current hardware target is **0 V LOW / nominal +5 V HIGH** at OUT 1–8. The
 
 ## Analog/CV product boundary
 
-Hardware Rev 1 deliberately stops at digital timing I/O: eight 0/+5 V gate/trigger outputs plus dedicated conditioned SYNC and RST inputs. It does **not** add general parameter-CV inputs, analog CV/modulation outputs, or a general modulation matrix.
+Hardware Rev 1 deliberately stops at digital timing I/O: eight 0/+5 V gate/trigger outputs plus two LM393-conditioned digital comparator inputs. Their current PCB/net names remain SYNC and RST, but current 1.1 firmware exposes them globally as configurable INPUT 1 / INPUT 2 roles. They are **not** general parameter-CV inputs; analog CV/modulation outputs and a general modulation matrix remain outside the hardware contract.
 
 For analog modulation outputs, the project quality target would require an eight-channel 16-bit DAC-class path and two quad output-op-amp stages. A 12-bit MCP-class DAC is not accepted as a quality shortcut for this use. The current project estimate is roughly EUR 30-40 extra BOM cost before the additional fine-pitch SMD assembly, PCB routing, calibration, and validation effort. General CV inputs would add separate analog input-conditioning/routing and panel-I/O costs.
 
@@ -150,7 +150,7 @@ Use CLOCK's framework-independent encoded pin constants (`clockfw::mcu::PA7`, `c
 
 The SPI bus is deliberately limited to **1 MHz** for prototype/first-PCB bring-up margin. Both supported controller families permit substantially faster serial operation, but the prototype wiring is not treated as a controlled-impedance PCB interconnect.
 
-The final comparator outputs are fixed at PA8 for SYNC and PA9 for RST. Jack-detect contacts remain unassigned in firmware unless a later PCB revision routes dedicated detect signals.
+The final comparator outputs are physically fixed at PA8 for the SYNC-net path and PA9 for the RST-net path. These are hardware/net identities, not fixed musical roles: current 1.1 firmware factory-assigns them as `INPUT 1 = SYNC` and `INPUT 2 = RESET`, and the global INPUTS page may reassign supported digital roles. Jack-detect contacts remain unassigned in firmware unless a later PCB revision routes dedicated detect signals.
 
 ## `src/ui_text.h`
 

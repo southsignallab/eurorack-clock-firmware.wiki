@@ -1,5 +1,5 @@
 > [!NOTE]
-> This Wiki page is generated from [docs/USER_GUIDE.md](https://github.com/napolitano/eurorack-clock-firmware/blob/2c48f27a8cb5866e5bb1154b5559e3a023600dca/docs/USER_GUIDE.md). Edit the repository source rather than the Wiki directly.
+> This Wiki page is generated from [docs/USER_GUIDE.md](https://github.com/napolitano/eurorack-clock-firmware/blob/76fabb7c1dae1a7862556e2c4591b839be1b8620/docs/USER_GUIDE.md). Edit the repository source rather than the Wiki directly.
 
 <!-- Author: Axel Napolitano | License: PolyForm-Noncommercial-1.0.0 -->
 
@@ -19,7 +19,7 @@ CLOCK is a 10 HP, eight-output Eurorack master clock, rhythm generator, and gate
 - **Independent** — each output independently runs Clock, Euclid, Sequencer, or Off.
 - **Divider Bank** — one shared source produces eight fixed divisions from a selectable family.
 
-![Diagram showing the three CLOCK output topologies: One Clock, Independent, and Divider Bank.](https://github.com/napolitano/eurorack-clock-firmware/raw/2c48f27a8cb5866e5bb1154b5559e3a023600dca/docs/manual-source/assets/operating-modes.svg)
+![Diagram showing the three CLOCK output topologies: One Clock, Independent, and Divider Bank.](https://github.com/napolitano/eurorack-clock-firmware/raw/76fabb7c1dae1a7862556e2c4591b839be1b8620/docs/manual-source/assets/operating-modes.svg)
 
 The important design choice is that Independent does **not** mean eight unrelated free-running clocks. Clock, Euclid, and Sequencer channels remain anchored to the same master timeline, so rate changes, resets, and mixed rhythmic functions can stay musically related.
 
@@ -41,7 +41,7 @@ For a first patch:
 
 ## 3. Product boundary: timing rather than analog CV
 
-CLOCK is intentionally an eight-channel **digital timing, gate, and trigger instrument**. Hardware Rev 1 provides dedicated SYNC and RST inputs, but it does not provide general parameter-CV inputs, analog CV/modulation outputs, or a modulation matrix.
+CLOCK is intentionally an eight-channel **digital timing, gate, and trigger instrument**. Hardware Rev 1 provides two LM393-conditioned digital comparator inputs on the physical SYNC/PA8 and RST/PA9 nets. Current 1.1 firmware can assign their musical roles globally, but this does not turn them into general parameter-CV inputs; analog CV/modulation outputs and a general modulation matrix remain outside scope.
 
 That boundary protects both signal quality and DIY buildability. A quality eight-channel analog modulation-output path would require an eight-channel 16-bit DAC-class solution plus two quad output-op-amp stages; a 12-bit MCP-class implementation is not considered an acceptable quality compromise for this product direction. The project currently estimates roughly EUR 30-40 of additional BOM cost before the added fine-pitch SMD assembly, PCB, calibration, validation, and documentation burden. General parameter-CV inputs would also require additional analog front ends, routing, and panel I/O.
 
@@ -51,7 +51,7 @@ For the frozen V1/post-1.0 boundary, see [`ROADMAP.md`](Roadmap).
 
 ## 4. Front panel
 
-![Numbered CLOCK front-panel illustration showing the OLED at the upper left, encoder at the upper right, PLAY/TAP/STOP buttons below them, SYNC and RST inputs in the middle, and eight output jacks with red activity LEDs in a 4×2 matrix.](https://github.com/napolitano/eurorack-clock-firmware/raw/2c48f27a8cb5866e5bb1154b5559e3a023600dca/docs/manual-source/assets/front-panel-anatomy.svg)
+![Numbered CLOCK front-panel illustration showing the OLED at the upper left, encoder at the upper right, PLAY/TAP/STOP buttons below them, SYNC and RST inputs in the middle, and eight output jacks with red activity LEDs in a 4×2 matrix.](https://github.com/napolitano/eurorack-clock-firmware/raw/76fabb7c1dae1a7862556e2c4591b839be1b8620/docs/manual-source/assets/front-panel-anatomy.svg)
 
 | No. | Element | Function |
 | ---: | --- | --- |
@@ -65,7 +65,7 @@ For the frozen V1/post-1.0 boundary, see [`ROADMAP.md`](Roadmap).
 | 8 | OUT 1–8 | Eight clock/gate outputs |
 | 9 | Activity LEDs | One red indicator per output |
 
-The panel layout in this illustration is generated from [`sim/panel_layout.ini`](https://github.com/napolitano/eurorack-clock-firmware/blob/2c48f27a8cb5866e5bb1154b5559e3a023600dca/sim/panel_layout.ini), the same geometry used by the desktop simulator. The drawing is an explanatory manual asset, not a drill or manufacturing template.
+The panel layout in this illustration is generated from [`sim/panel_layout.ini`](https://github.com/napolitano/eurorack-clock-firmware/blob/76fabb7c1dae1a7862556e2c4591b839be1b8620/sim/panel_layout.ini), the same geometry used by the desktop simulator. The drawing is an explanatory manual asset, not a drill or manufacturing template.
 
 ## 5. Boot and output safety
 
@@ -73,7 +73,7 @@ CLOCK always powers up in **STOP**. Stored configuration is restored, but a prev
 
 The boot sequence initializes the scheduler in STOP and keeps all eight gate source GPIOs LOW until startup is complete. Because the final pin map has no MCU-controlled shared `/OE`, firmware safety is enforced directly at the eight source GPIOs. This prevents a normal power-up from becoming eight accidental triggers in a patched rack.
 
-![Boot screen halfway through its one-second progress sequence, showing the CLOCK wordmark and the two-pixel progress bar at the bottom.](https://github.com/napolitano/eurorack-clock-firmware/raw/2c48f27a8cb5866e5bb1154b5559e3a023600dca/docs/manual-source/assets/boot-500.png)
+![Boot screen halfway through its one-second progress sequence, showing the CLOCK wordmark and the two-pixel progress bar at the bottom.](https://github.com/napolitano/eurorack-clock-firmware/raw/76fabb7c1dae1a7862556e2c4591b839be1b8620/docs/manual-source/assets/boot-500.png)
 
 The normal boot screen lasts about one second. Holding the encoder push continuously through the complete boot sequence enters the compile-time selected Easter egg; see [Section 20](#20-hidden-boot-easter-eggs).
 
@@ -81,7 +81,7 @@ The normal boot screen lasts about one second. Holding the encoder push continuo
 
 The Performance screen is deliberately sparse. It keeps the information required while playing visible and moves configuration detail into contextual pages.
 
-![Independent Clock performance screen while playing: master badge, selected channel and Clock pictogram, 4/4 meter, PLAY state, centered BPM, and only relevant non-default timing modifiers.](https://github.com/napolitano/eurorack-clock-firmware/raw/2c48f27a8cb5866e5bb1154b5559e3a023600dca/docs/manual-source/assets/performance-independent-clock-play.png)
+![Independent Clock performance screen while playing: master badge, selected channel and Clock pictogram, 4/4 meter, PLAY state, centered BPM, and only relevant non-default timing modifiers.](https://github.com/napolitano/eurorack-clock-firmware/raw/76fabb7c1dae1a7862556e2c4591b839be1b8620/docs/manual-source/assets/performance-independent-clock-play.png)
 
 The header shows:
 
@@ -98,19 +98,19 @@ Clock uses the larger BPM role. Euclid and Sequencer use a smaller tempo role be
 
 ### Euclid performance view
 
-![Independent Euclid performance screen while playing, with a live step strip along the bottom: filled cells are hits, outlined cells are rests, and the underline marks the current step.](https://github.com/napolitano/eurorack-clock-firmware/raw/2c48f27a8cb5866e5bb1154b5559e3a023600dca/docs/manual-source/assets/performance-independent-euclid-play.png)
+![Independent Euclid performance screen while playing, with a live step strip along the bottom: filled cells are hits, outlined cells are rests, and the underline marks the current step.](https://github.com/napolitano/eurorack-clock-firmware/raw/76fabb7c1dae1a7862556e2c4591b839be1b8620/docs/manual-source/assets/performance-independent-euclid-play.png)
 
 The strip is rendered from the same Euclidean pattern data used by the scheduler, so the display is not a decorative approximation of the rhythm.
 
 ### Sequencer performance view
 
-![Independent 64-step Sequencer performance screen while playing, with the active 16-step gate block and a lower block indicator showing which 16-step segment of the longer pattern is active.](https://github.com/napolitano/eurorack-clock-firmware/raw/2c48f27a8cb5866e5bb1154b5559e3a023600dca/docs/manual-source/assets/performance-independent-sequencer-play.png)
+![Independent 64-step Sequencer performance screen while playing, with the active 16-step gate block and a lower block indicator showing which 16-step segment of the longer pattern is active.](https://github.com/napolitano/eurorack-clock-firmware/raw/76fabb7c1dae1a7862556e2c4591b839be1b8620/docs/manual-source/assets/performance-independent-sequencer-play.png)
 
 For lengths above 16 steps, the lowest display rows show the active 16-step block. A 64-step sequence therefore exposes four logical display segments.
 
 ### STOP
 
-![Independent Clock performance screen in STOP, with transport stopped and no beat animation.](https://github.com/napolitano/eurorack-clock-firmware/raw/2c48f27a8cb5866e5bb1154b5559e3a023600dca/docs/manual-source/assets/performance-independent-clock-stop.png)
+![Independent Clock performance screen in STOP, with transport stopped and no beat animation.](https://github.com/napolitano/eurorack-clock-firmware/raw/76fabb7c1dae1a7862556e2c4591b839be1b8620/docs/manual-source/assets/performance-independent-clock-stop.png)
 
 With factory display preferences, STOP-mode inactivity starts the configured screensaver after 2 minutes, dims the OLED after 5 minutes, and powers the OLED panel off after 10 minutes. Any front-panel interaction or conditioned SYNC/RST transition wakes it immediately.
 
@@ -140,7 +140,7 @@ Only the value currently being edited is inverted. Whole-row inversion is avoide
 
 In Independent topology, a short encoder push opens the eight-channel overview. All channels remain visible in a 2×4 grid; each tile contains only its number and mode pictogram. The selected tile is fully inverted.
 
-![Independent channel overview showing all eight channels at once in a 2×4 grid, with the selected channel fully inverted.](https://github.com/napolitano/eurorack-clock-firmware/raw/2c48f27a8cb5866e5bb1154b5559e3a023600dca/docs/manual-source/assets/channel-overview-independent.png)
+![Independent channel overview showing all eight channels at once in a 2×4 grid, with the selected channel fully inverted.](https://github.com/napolitano/eurorack-clock-firmware/raw/76fabb7c1dae1a7862556e2c4591b839be1b8620/docs/manual-source/assets/channel-overview-independent.png)
 
 Turn the encoder to move the highlight. Short press commits the highlighted channel and returns to Performance. Long press opens that channel's settings directly.
 
@@ -148,8 +148,8 @@ One Clock and Divider Bank are global topologies, so their overview deliberately
 
 <table>
 <tr>
-<td align="center"><img src="https://github.com/napolitano/eurorack-clock-firmware/raw/2c48f27a8cb5866e5bb1154b5559e3a023600dca/docs/manual-source/assets/channel-overview-one-clock.png" alt="One Clock global overview showing the large One Clock pictogram and mode name." width="256"><br><sub><b>One Clock:</b> one shared configuration drives all outputs.</sub></td>
-<td align="center"><img src="https://github.com/napolitano/eurorack-clock-firmware/raw/2c48f27a8cb5866e5bb1154b5559e3a023600dca/docs/manual-source/assets/channel-overview-divider-bank.png" alt="Divider Bank global overview showing the large Divider Bank pictogram and mode name." width="256"><br><sub><b>Divider Bank:</b> one source feeds the eight fixed divider outputs.</sub></td>
+<td align="center"><img src="https://github.com/napolitano/eurorack-clock-firmware/raw/76fabb7c1dae1a7862556e2c4591b839be1b8620/docs/manual-source/assets/channel-overview-one-clock.png" alt="One Clock global overview showing the large One Clock pictogram and mode name." width="256"><br><sub><b>One Clock:</b> one shared configuration drives all outputs.</sub></td>
+<td align="center"><img src="https://github.com/napolitano/eurorack-clock-firmware/raw/76fabb7c1dae1a7862556e2c4591b839be1b8620/docs/manual-source/assets/channel-overview-divider-bank.png" alt="Divider Bank global overview showing the large Divider Bank pictogram and mode name." width="256"><br><sub><b>Divider Bank:</b> one source feeds the eight fixed divider outputs.</sub></td>
 </tr>
 </table>
 
@@ -170,15 +170,15 @@ One Clock and Divider Bank change the global output topology. Clock, Euclid, Seq
 
 <table>
 <tr>
-<td align="center"><img src="https://github.com/napolitano/eurorack-clock-firmware/raw/2c48f27a8cb5866e5bb1154b5559e3a023600dca/docs/manual-source/assets/mode-select-one-clock.png" alt="Six-function mode palette with One Clock selected." width="220"><br><sub>One Clock selected</sub></td>
-<td align="center"><img src="https://github.com/napolitano/eurorack-clock-firmware/raw/2c48f27a8cb5866e5bb1154b5559e3a023600dca/docs/manual-source/assets/mode-select-euclid.png" alt="Six-function mode palette with Euclid selected." width="220"><br><sub>Euclid selected</sub></td>
-<td align="center"><img src="https://github.com/napolitano/eurorack-clock-firmware/raw/2c48f27a8cb5866e5bb1154b5559e3a023600dca/docs/manual-source/assets/mode-select-divider-bank.png" alt="Six-function mode palette with Divider Bank selected." width="220"><br><sub>Divider Bank selected</sub></td>
+<td align="center"><img src="https://github.com/napolitano/eurorack-clock-firmware/raw/76fabb7c1dae1a7862556e2c4591b839be1b8620/docs/manual-source/assets/mode-select-one-clock.png" alt="Six-function mode palette with One Clock selected." width="220"><br><sub>One Clock selected</sub></td>
+<td align="center"><img src="https://github.com/napolitano/eurorack-clock-firmware/raw/76fabb7c1dae1a7862556e2c4591b839be1b8620/docs/manual-source/assets/mode-select-euclid.png" alt="Six-function mode palette with Euclid selected." width="220"><br><sub>Euclid selected</sub></td>
+<td align="center"><img src="https://github.com/napolitano/eurorack-clock-firmware/raw/76fabb7c1dae1a7862556e2c4591b839be1b8620/docs/manual-source/assets/mode-select-divider-bank.png" alt="Six-function mode palette with Divider Bank selected." width="220"><br><sub>Divider Bank selected</sub></td>
 </tr>
 </table>
 
 Releasing TAP does not silently mutate the running setup. If the highlighted function differs from the active function, CLOCK opens `CHANGE MODE?` with **NO** selected by default.
 
-![Mode-change confirmation dialog showing CHANGE MODE? with NO selected as the safe default.](https://github.com/napolitano/eurorack-clock-firmware/raw/2c48f27a8cb5866e5bb1154b5559e3a023600dca/docs/manual-source/assets/mode-change-confirm-no.png)
+![Mode-change confirmation dialog showing CHANGE MODE? with NO selected as the safe default.](https://github.com/napolitano/eurorack-clock-firmware/raw/76fabb7c1dae1a7862556e2c4591b839be1b8620/docs/manual-source/assets/mode-change-confirm-no.png)
 
 After confirmation CLOCK opens the most useful destination: Euclid goes to algorithm settings, Sequencer to its editor, One Clock to shared settings, Divider Bank to divider-family settings, while Clock and Off return to Performance.
 
@@ -204,7 +204,7 @@ Integer and rational rates use fixed/integer timing with remainder retention. CL
 
 One Clock is the factory topology and the quickest way to use CLOCK as an eight-way master clock multiple.
 
-![One Clock performance screen while playing, showing the shared master tempo and Humanize indicator while all eight physical outputs are driven from one common clock configuration.](https://github.com/napolitano/eurorack-clock-firmware/raw/2c48f27a8cb5866e5bb1154b5559e3a023600dca/docs/manual-source/assets/performance-one-clock-play.png)
+![One Clock performance screen while playing, showing the shared master tempo and Humanize indicator while all eight physical outputs are driven from one common clock configuration.](https://github.com/napolitano/eurorack-clock-firmware/raw/76fabb7c1dae1a7862556e2c4591b839be1b8620/docs/manual-source/assets/performance-one-clock-play.png)
 
 One shared configuration controls all eight outputs:
 
@@ -226,7 +226,7 @@ It applies small deterministic per-output timing displacement while keeping the 
 
 Divider Bank is intentionally simple: choose one divider family and one shared gate length, then patch the eight outputs.
 
-![Divider Bank performance screen in the PRIME family, showing eight compact output slots below the centered BPM with ×1 followed by the selected fixed prime divisions.](https://github.com/napolitano/eurorack-clock-firmware/raw/2c48f27a8cb5866e5bb1154b5559e3a023600dca/docs/manual-source/assets/performance-divider-bank-play.png)
+![Divider Bank performance screen in the PRIME family, showing eight compact output slots below the centered BPM with ×1 followed by the selected fixed prime divisions.](https://github.com/napolitano/eurorack-clock-firmware/raw/76fabb7c1dae1a7862556e2c4591b839be1b8620/docs/manual-source/assets/performance-divider-bank-play.png)
 
 | Family | OUT 1–8 |
 | --- | --- |
@@ -254,7 +254,7 @@ A simple 16-step / 4-hit pattern gives four evenly distributed hits. Rotation mo
 
 Each Sequencer channel stores a binary gate pattern of up to 64 steps. The active sequence length is 1–64 steps.
 
-![Sequencer editor showing one 16-step page of the 64-step binary gate pattern with a movable cursor and gate/rest states.](https://github.com/napolitano/eurorack-clock-firmware/raw/2c48f27a8cb5866e5bb1154b5559e3a023600dca/docs/manual-source/assets/sequencer-editor.png)
+![Sequencer editor showing one 16-step page of the 64-step binary gate pattern with a movable cursor and gate/rest states.](https://github.com/napolitano/eurorack-clock-firmware/raw/76fabb7c1dae1a7862556e2c4591b839be1b8620/docs/manual-source/assets/sequencer-editor.png)
 
 The editor is divided into four possible pages:
 
@@ -288,7 +288,7 @@ These parameters are shared by Independent Clock/Euclid/Sequencer channels unles
 
 The Settings-root **PHASE RESET** command applies that global musical reset immediately without stopping to erase or replace any saved configuration. It is intentionally distinct from **FACTORY RESET**, which is a destructive maintenance action under `INFO`.
 
-![Timing reference diagram comparing the ideal grid with Swing and Phase offsets and showing One Clock Humanize as small per-output displacement around the common reference.](https://github.com/napolitano/eurorack-clock-firmware/raw/2c48f27a8cb5866e5bb1154b5559e3a023600dca/docs/manual-source/assets/timing-swing-phase.svg)
+![Timing reference diagram comparing the ideal grid with Swing and Phase offsets and showing One Clock Humanize as small per-output displacement around the common reference.](https://github.com/napolitano/eurorack-clock-firmware/raw/76fabb7c1dae1a7862556e2c4591b839be1b8620/docs/manual-source/assets/timing-swing-phase.svg)
 
 ## 16. Transport and Tap Tempo
 
@@ -308,43 +308,50 @@ CLOCK persists the working configuration but never restores PLAY on power-up. Fl
 
 While Pre-Count is active, the Performance screen keeps the normal context visible around a centered square popover. The popover is black with a one-pixel white border and shows the remaining beat count without any phase animation. Along its lower edge, one cell per master-meter beat visualizes the current step: exactly the active beat is filled and all other beats remain outlined. In 4/4 the four fixed positions therefore read as Tick–Tack–Tack–Tack, with the filled marker moving through the bar and returning to the first position on the next bar. When the count reaches zero the popover disappears and normal gate generation starts from the shared phase-zero boundary. With a locked external clock, Pre-Count remains edge-owned and converts accepted SYNC pulses into the configured **master-meter beat unit** using PPQN. A quarter note is therefore one count beat in `/4`, two beats in `/8`, four beats in `/16`, and half a beat in `/2`; the scheduler does not double-advance the count between accepted external edges.
 
-## 17. External SYNC and RST
+## 17. Configurable external inputs
 
-Open `SETTINGS → GENERAL SETTINGS → SYNC` to configure external timing.
+Open `SETTINGS → GENERAL SETTINGS → INPUTS` to assign the two conditioned comparator inputs. The current board still has physical/net identities **SYNC/PA8** and **RST/PA9**; the firmware presents them as **INPUT 1** and **INPUT 2** so either electrical path can perform any supported digital input role. Factory assignment is `INPUT 1 = SYNC`, `INPUT 2 = RESET`.
 
-Available settings are:
+Current selectable roles are:
+
+- **OFF** — ignore the input;
+- **SYNC** — external clock acquisition;
+- **RESET** — phase reset using the configured `TRIGGER / GATE` semantics;
+- **RUN** — conditioned `HIGH = PLAY`, `LOW = STOP`;
+- **START** — positive edge starts transport;
+- **STOP** — positive edge stops transport;
+- **RESTART** — positive edge stops/restarts from phase zero;
+- **TAP** — positive edge enters the existing Tap Tempo estimator with the captured input timestamp.
+
+`FILL` is reserved for later Fill functionality and is not selectable in the current development firmware. Active roles are exclusive: a non-`OFF` role assigned to one input is skipped while editing the other. `OFF` may be assigned to both inputs.
+
+<table>
+<tr>
+<td align="center"><img src="https://github.com/napolitano/eurorack-clock-firmware/raw/76fabb7c1dae1a7862556e2c4591b839be1b8620/docs/manual-source/assets/settings-inputs.png" alt="INPUTS settings page with INPUT 1 assigned to SYNC and INPUT 2 assigned to RESET." width="220"><br><sub>Input-role assignments</sub></td>
+<td align="center"><img src="https://github.com/napolitano/eurorack-clock-firmware/raw/76fabb7c1dae1a7862556e2c4591b839be1b8620/docs/manual-source/assets/settings-input-config.png" alt="CONFIG page showing external timing and reset configuration." width="220"><br><sub>Shared input configuration</sub></td>
+</tr>
+</table>
+
+Choose `CONFIG >` from the INPUTS page for the shared timing/reset parameters:
 
 - **SOURCE** — `INTERNAL / EXTERNAL / AUTO` (factory default: `AUTO`)
 - **PPQN** — `1 / 2 / 4 / 24`
-- **EDGE** — rising / falling
+- **EDGE** — rising / falling for `SYNC`
 - **LOSS** — `STOP / FREE / INTERNAL`
 - **RST MODE** — `TRIGGER / GATE`
 - **FILTER** — 0–5000 µs in 250 µs steps
 - **SMOOTHING** — `OFF / LOW / MEDIUM / FULL` (factory default: `LOW`)
 - **TIMEOUT** — 200–5000 ms in 100 ms steps
 
-`TRIGGER` is the factory reset-input mode. One accepted inactive→active reset edge generates one reset; holding the conditioned reset signal HIGH does not repeat it.
+For a role assigned to `RESET`, `TRIGGER` generates one global phase reset for an accepted active edge; holding the input HIGH does not repeat it. `GATE` uses the current conditioned level: while HIGH, the timing engine is held in reset and all generated gates remain LOW; release restarts from phase zero. A channel configured with local `RESET = FREE` keeps its independent cycle position as defined by the existing reset policy.
 
-`GATE` treats the reset input as a held reset condition: while the conditioned input remains HIGH, the timing engine is held in reset and all generated gates remain LOW. Releasing the input restarts from phase zero.
+For a role assigned to `SYNC`, `AUTO` remains the factory clock source. Without a valid external lock, CLOCK runs from the configured internal BPM. The first accepted selected SYNC edge starts acquisition but does not advertise lock because no period can yet be measured. The second valid selected edge establishes period/BPM, acquires lock, resets external phase to zero and may start transport unless manual transport state takes precedence. While locked in `EXTERNAL` or `AUTO`, the Performance BPM display shows measured external tempo.
 
-`AUTO` is the factory clock source. Without a valid external lock, CLOCK runs from the configured internal BPM. The first accepted SYNC pulse starts acquisition but does **not** advertise a lock because no period can be measured yet. The second valid selected pulse establishes the first period, calculates the external BPM, acquires lock, resets the external phase to zero, and starts transport unless the user has explicitly stopped or paused it. While locked in `EXTERNAL` or `AUTO`, the large BPM display shows the measured external tempo. Tap Tempo updates the internal/fallback BPM only and never changes the selected clock source.
+`FILTER` and `SMOOTHING` solve different problems. `FILTER` rejects implausibly short electrical/glitch intervals. `SMOOTHING` controls how quickly measured tempo follows genuine period changes: `OFF` uses 100% of the newest period, `LOW` 75% new / 25% previous, `MEDIUM` 50% / 50%, and `FULL` 25% new / 75% previous. `LOW` remains the factory default.
 
-`FILTER` and `SMOOTHING` solve different problems. `FILTER` rejects implausibly short electrical/glitch intervals. `SMOOTHING` controls how quickly the measured tempo follows genuine period changes: `OFF` uses 100% of the newest period, `LOW` uses 75% new / 25% previous, `MEDIUM` uses 50% / 50%, and `FULL` uses 25% new / 75% previous. `LOW` is the factory default because it follows deliberate tempo moves quickly while still damping modest source jitter; `FULL` preserves the earlier, deliberately slow response.
+After external clock loss, `LOSS = STOP` stops transport; `LOSS = FREE` continues at the last measured external BPM and keeps that BPM on the Performance display; `LOSS = INTERNAL` returns to the configured fallback BPM. A role change discards queued edges captured under the previous assignment, so a pending clock edge cannot later be reinterpreted as START, STOP, RESTART or TAP. `RUN` is level-authoritative once armed, but assigning RUN is deliberately transport-neutral: CLOCK records the present comparator level as the baseline and waits for a later physical level change before issuing PLAY or STOP. The same baseline rule applies at boot, so a persisted RUN assignment cannot bypass the normal STOP-on-boot contract.
 
-After external loss, `LOSS = STOP` stops transport and forces normal STOP gate behavior; a later valid reacquisition may restart only when transport was still armed for external operation. A manual STOP or PAUSE takes precedence and is not undone by incoming SYNC. `LOSS = FREE` continues at the last measured external BPM and keeps that BPM on the Performance display after lock is lost, while `LOSS = INTERNAL` continues at the configured internal fallback BPM. RST remains phase-only: it resets or holds phase according to `RST MODE` and never changes PLAY/PAUSE/STOP by itself.
-
-SYNC/RST transitions are captured by GPIO interrupts and consumed at the deterministic 20 kHz scheduler boundary. External tempo is measured in the period domain with filtering, continuity handling, adaptive timeout, and timestamp-wrap-safe arithmetic. The effective loss timeout is at least long enough for slow valid sources; for example, 20 BPM at 1 PPQN produces one pulse every 3 seconds and must not falsely unlock between pulses.
-
-<table>
-<tr>
-<td align="center"><img src="https://github.com/napolitano/eurorack-clock-firmware/raw/2c48f27a8cb5866e5bb1154b5559e3a023600dca/docs/manual-source/assets/performance-external-unlocked.png" alt="Performance screen with external source selected but no valid lock yet." width="220"><br><sub>External selected, not yet locked</sub></td>
-<td align="center"><img src="https://github.com/napolitano/eurorack-clock-firmware/raw/2c48f27a8cb5866e5bb1154b5559e3a023600dca/docs/manual-source/assets/performance-external-locked.png" alt="Performance screen in slave mode with the external-lock padlock visible." width="220"><br><sub>External slave locked</sub></td>
-<td align="center"><img src="https://github.com/napolitano/eurorack-clock-firmware/raw/2c48f27a8cb5866e5bb1154b5559e3a023600dca/docs/manual-source/assets/settings-sync.png" alt="SYNC settings page showing the upper portion of the external timing configuration." width="220"><br><sub>SYNC/RST configuration</sub></td>
-</tr>
-</table>
-
-> [!CAUTION]
-> Host tests verify the firmware semantics above, not the final analog input hardware. Comparator thresholds/hysteresis, physical signal integrity, final pin routing, external-SYNC capture latency/jitter, and jack-level output jitter remain HIL qualification items. Their status is visible but advisory to automated release builds through 1.4.x; the hard all-PASS gate starts with 1.5.0 release candidates/stable releases. Timer Input Capture is required only if the measured EXTI path cannot meet the V1 timing target.
+Both physical comparator paths are captured by GPIO EXTI with TIM5 microsecond timestamps and are consumed by the deterministic scheduler. Host tests prove this digital role/state-machine contract. Actual LM393 thresholds, propagation, jack-level timing and output jitter remain HIL evidence.
 
 ## 18. Presets, CURRENT, and templates
 
@@ -358,8 +365,8 @@ Preset names can contain up to 16 characters. Saving over an occupied slot requi
 
 <table>
 <tr>
-<td align="center"><img src="https://github.com/napolitano/eurorack-clock-firmware/raw/2c48f27a8cb5866e5bb1154b5559e3a023600dca/docs/manual-source/assets/preset-name-entry.png" alt="Preset-name editor showing the horizontal character band used to enter a name with the encoder." width="256"><br><sub>Preset name entry</sub></td>
-<td align="center"><img src="https://github.com/napolitano/eurorack-clock-firmware/raw/2c48f27a8cb5866e5bb1154b5559e3a023600dca/docs/manual-source/assets/preset-overwrite-confirm.png" alt="Preset overwrite confirmation dialog with NO selected as the safe default." width="256"><br><sub>Occupied-slot confirmation</sub></td>
+<td align="center"><img src="https://github.com/napolitano/eurorack-clock-firmware/raw/76fabb7c1dae1a7862556e2c4591b839be1b8620/docs/manual-source/assets/preset-name-entry.png" alt="Preset-name editor showing the horizontal character band used to enter a name with the encoder." width="256"><br><sub>Preset name entry</sub></td>
+<td align="center"><img src="https://github.com/napolitano/eurorack-clock-firmware/raw/76fabb7c1dae1a7862556e2c4591b839be1b8620/docs/manual-source/assets/preset-overwrite-confirm.png" alt="Preset overwrite confirmation dialog with NO selected as the safe default." width="256"><br><sub>Occupied-slot confirmation</sub></td>
 </tr>
 </table>
 
@@ -367,16 +374,18 @@ Factory templates currently include `ALL MASTER`, `CLOCK TREE`, `DIVIDERS`, `POL
 
 ## 19. Device orientation, screensaver, and display protection
 
-`SETTINGS → GENERAL SETTINGS` contains two persistent installation preferences in addition to the CLOCK, SYNC and SCREENSAVER subpages:
+`SETTINGS → GENERAL SETTINGS → HARDWARE` contains the two persistent installation preferences:
 
 - **ENCODER DIR** — `NORMAL / REVERSED`. `REVERSED` flips the user-facing rotary direction after quadrature decoding; detent recovery, bounce handling and Fast Turn buffering are unchanged.
 - **ORIENTATION** — `0 DEG / 180 DEG`. Firmware rotates the complete 128×64 transfer framebuffer before sending it to the OLED, so the boot screen, settings, screensavers and Easter eggs remain readable with the module mounted upside down. The controller itself stays in the proven `A1/C8` scan orientation; this avoids the mirrored-text behavior seen with controller-remap rotation on interchangeable SSD1306/SSD1315 modules.
+
+<p align="center"><img src="https://github.com/napolitano/eurorack-clock-firmware/raw/76fabb7c1dae1a7862556e2c4591b839be1b8620/docs/manual-source/assets/settings-hardware.png" alt="HARDWARE settings page with encoder direction and display orientation." width="220"><br><sub>Device-local hardware preferences</sub></p>
 
 Both preferences take effect immediately and survive power cycling. They are device-local: loading a named preset or applying a factory template does not change them. Factory defaults are `NORMAL` and `0 DEG`.
 
 ### Hardware diagnostics
 
-Open `SETTINGS → GENERAL SETTINGS → DIAGNOSTICS` for a live digital signal view. `INPUTS` shows the conditioned `SYNC` and `RST` levels as two centered rectangular indicators. `OUTPUTS` shows channels 1–8 as a 4×2 grid of rectangular indicators. An inactive signal is shown as an outlined rectangle; an active signal is filled with its label inverted.
+Open `SETTINGS → GENERAL SETTINGS → DIAGNOSTICS` for a live digital signal view. `INPUTS` shows the two conditioned comparator levels as centered `INPUT 1` and `INPUT 2` indicators, independent of their currently assigned musical roles. `OUTPUTS` shows channels 1–8 as a 4×2 grid of rectangular indicators. An inactive signal is shown as an outlined rectangle; an active signal is filled with its label inverted.
 
 The input page reports the digital comparator levels seen by the MCU; the output page reports the digital source levels actually written by firmware to the eight gate-output GPIOs. The current hardware does not provide ADC voltage measurements at these points, so Diagnostics deliberately does not display inferred voltage values.
 
@@ -390,40 +399,40 @@ The configured order is constrained to `START <= DIM <= OFF`. Any front-panel ac
 
 Four additional visual modes are available: **MAKE MUSIC** builds `MAKE·MUSIC·NOT·WAR` one character at a time and continues row by row; **LABYRINTH** repeatedly generates and draws a random perfect maze; **STARFIELD** scrolls three parallax depth layers; and **FIREWORKS** launches a pixel rocket from changing positions before an upper-screen burst.
 
-![Screensaver settings page showing the selected animation and the STOP-mode start, dim, and OLED-off timing values.](https://github.com/napolitano/eurorack-clock-firmware/raw/2c48f27a8cb5866e5bb1154b5559e3a023600dca/docs/manual-source/assets/settings-screensaver.png)
+![Screensaver settings page showing the selected animation and the STOP-mode start, dim, and OLED-off timing values.](https://github.com/napolitano/eurorack-clock-firmware/raw/76fabb7c1dae1a7862556e2c4591b839be1b8620/docs/manual-source/assets/settings-screensaver.png)
 
 <table>
 <tr>
-<td align="center"><img src="https://github.com/napolitano/eurorack-clock-firmware/raw/2c48f27a8cb5866e5bb1154b5559e3a023600dca/docs/manual-source/assets/screensaver-clock.png" alt="CLOCK screensaver with eight independently phased oscilloscope-style digital traces." width="220"><br><sub>CLOCK — eight phased digital traces</sub></td>
-<td align="center"><img src="https://github.com/napolitano/eurorack-clock-firmware/raw/2c48f27a8cb5866e5bb1154b5559e3a023600dca/docs/manual-source/assets/screensaver-plug.png" alt="PLUG screensaver showing a damped plucked string between fixed endpoints." width="220"><br><sub>PLUG — damped plucked string</sub></td>
+<td align="center"><img src="https://github.com/napolitano/eurorack-clock-firmware/raw/76fabb7c1dae1a7862556e2c4591b839be1b8620/docs/manual-source/assets/screensaver-clock.png" alt="CLOCK screensaver with eight independently phased oscilloscope-style digital traces." width="220"><br><sub>CLOCK — eight phased digital traces</sub></td>
+<td align="center"><img src="https://github.com/napolitano/eurorack-clock-firmware/raw/76fabb7c1dae1a7862556e2c4591b839be1b8620/docs/manual-source/assets/screensaver-plug.png" alt="PLUG screensaver showing a damped plucked string between fixed endpoints." width="220"><br><sub>PLUG — damped plucked string</sub></td>
 </tr>
 <tr>
-<td align="center"><img src="https://github.com/napolitano/eurorack-clock-firmware/raw/2c48f27a8cb5866e5bb1154b5559e3a023600dca/docs/manual-source/assets/screensaver-heartbeat.png" alt="HEARTBEAT screensaver showing the animated heart pulse." width="220"><br><sub>HEARTBEAT — animated pulse</sub></td>
-<td align="center"><img src="https://github.com/napolitano/eurorack-clock-firmware/raw/2c48f27a8cb5866e5bb1154b5559e3a023600dca/docs/manual-source/assets/screensaver-acid.png" alt="ACID screensaver showing the rotating gravity-driven bouncing smiley." width="220"><br><sub>ACID — bouncing smiley physics</sub></td>
+<td align="center"><img src="https://github.com/napolitano/eurorack-clock-firmware/raw/76fabb7c1dae1a7862556e2c4591b839be1b8620/docs/manual-source/assets/screensaver-heartbeat.png" alt="HEARTBEAT screensaver showing the animated heart pulse." width="220"><br><sub>HEARTBEAT — animated pulse</sub></td>
+<td align="center"><img src="https://github.com/napolitano/eurorack-clock-firmware/raw/76fabb7c1dae1a7862556e2c4591b839be1b8620/docs/manual-source/assets/screensaver-acid.png" alt="ACID screensaver showing the rotating gravity-driven bouncing smiley." width="220"><br><sub>ACID — bouncing smiley physics</sub></td>
 </tr>
 <tr>
-<td align="center"><img src="https://github.com/napolitano/eurorack-clock-firmware/raw/2c48f27a8cb5866e5bb1154b5559e3a023600dca/docs/manual-source/assets/screensaver-spectrum.png" alt="SPECTRUM screensaver showing the synthetic segmented spectrum bars and peak markers." width="220"><br><sub>SPECTRUM — 16-band spectrum with peaks</sub></td>
-<td align="center"><img src="https://github.com/napolitano/eurorack-clock-firmware/raw/2c48f27a8cb5866e5bb1154b5559e3a023600dca/docs/manual-source/assets/screensaver-field.png" alt="FIELD screensaver showing dense moving monochrome scalar-field contours." width="220"><br><sub>FIELD — moving metaball field</sub></td>
+<td align="center"><img src="https://github.com/napolitano/eurorack-clock-firmware/raw/76fabb7c1dae1a7862556e2c4591b839be1b8620/docs/manual-source/assets/screensaver-spectrum.png" alt="SPECTRUM screensaver showing the synthetic segmented spectrum bars and peak markers." width="220"><br><sub>SPECTRUM — 16-band spectrum with peaks</sub></td>
+<td align="center"><img src="https://github.com/napolitano/eurorack-clock-firmware/raw/76fabb7c1dae1a7862556e2c4591b839be1b8620/docs/manual-source/assets/screensaver-field.png" alt="FIELD screensaver showing dense moving monochrome scalar-field contours." width="220"><br><sub>FIELD — moving metaball field</sub></td>
 </tr>
 <tr>
-<td align="center"><img src="https://github.com/napolitano/eurorack-clock-firmware/raw/2c48f27a8cb5866e5bb1154b5559e3a023600dca/docs/manual-source/assets/screensaver-blox.png" alt="BLOX screensaver showing falling triangle-built bodies accumulating on the display." width="220"><br><sub>BLOX — falling geometric bodies</sub></td>
-<td align="center"><img src="https://github.com/napolitano/eurorack-clock-firmware/raw/2c48f27a8cb5866e5bb1154b5559e3a023600dca/docs/manual-source/assets/screensaver-matrix.png" alt="MATRIX screensaver showing original monochrome procedural digital rain." width="220"><br><sub>MATRIX — procedural digital rain</sub></td>
+<td align="center"><img src="https://github.com/napolitano/eurorack-clock-firmware/raw/76fabb7c1dae1a7862556e2c4591b839be1b8620/docs/manual-source/assets/screensaver-blox.png" alt="BLOX screensaver showing falling triangle-built bodies accumulating on the display." width="220"><br><sub>BLOX — falling geometric bodies</sub></td>
+<td align="center"><img src="https://github.com/napolitano/eurorack-clock-firmware/raw/76fabb7c1dae1a7862556e2c4591b839be1b8620/docs/manual-source/assets/screensaver-matrix.png" alt="MATRIX screensaver showing original monochrome procedural digital rain." width="220"><br><sub>MATRIX — procedural digital rain</sub></td>
 </tr>
 <tr>
-<td align="center"><img src="https://github.com/napolitano/eurorack-clock-firmware/raw/2c48f27a8cb5866e5bb1154b5559e3a023600dca/docs/manual-source/assets/screensaver-cube-cover.png" alt="CUBE COVER screensaver filling the OLED with small cube tiles." width="220"><br><sub>CUBE COVER — tiled cube fill</sub></td>
-<td align="center"><img src="https://github.com/napolitano/eurorack-clock-firmware/raw/2c48f27a8cb5866e5bb1154b5559e3a023600dca/docs/manual-source/assets/screensaver-fractal.png" alt="FRACTAL screensaver progressively revealing a curated Barnsley-fern crop." width="220"><br><sub>FRACTAL — progressive fern reveal</sub></td>
+<td align="center"><img src="https://github.com/napolitano/eurorack-clock-firmware/raw/76fabb7c1dae1a7862556e2c4591b839be1b8620/docs/manual-source/assets/screensaver-cube-cover.png" alt="CUBE COVER screensaver filling the OLED with small cube tiles." width="220"><br><sub>CUBE COVER — tiled cube fill</sub></td>
+<td align="center"><img src="https://github.com/napolitano/eurorack-clock-firmware/raw/76fabb7c1dae1a7862556e2c4591b839be1b8620/docs/manual-source/assets/screensaver-fractal.png" alt="FRACTAL screensaver progressively revealing a curated Barnsley-fern crop." width="220"><br><sub>FRACTAL — progressive fern reveal</sub></td>
 </tr>
 <tr>
-<td align="center"><img src="https://github.com/napolitano/eurorack-clock-firmware/raw/2c48f27a8cb5866e5bb1154b5559e3a023600dca/docs/manual-source/assets/screensaver-orbit.png" alt="ORBIT screensaver showing the sparse animated orbital display." width="220"><br><sub>ORBIT — sparse orbital motion</sub></td>
-<td align="center"><img src="https://github.com/napolitano/eurorack-clock-firmware/raw/2c48f27a8cb5866e5bb1154b5559e3a023600dca/docs/manual-source/assets/screensaver-make-music.png" alt="MAKE MUSIC screensaver progressively building the MAKE MUSIC NOT WAR text stream with mid-dot separators." width="220"><br><sub>MAKE MUSIC — progressive text stream</sub></td>
+<td align="center"><img src="https://github.com/napolitano/eurorack-clock-firmware/raw/76fabb7c1dae1a7862556e2c4591b839be1b8620/docs/manual-source/assets/screensaver-orbit.png" alt="ORBIT screensaver showing the sparse animated orbital display." width="220"><br><sub>ORBIT — sparse orbital motion</sub></td>
+<td align="center"><img src="https://github.com/napolitano/eurorack-clock-firmware/raw/76fabb7c1dae1a7862556e2c4591b839be1b8620/docs/manual-source/assets/screensaver-make-music.png" alt="MAKE MUSIC screensaver progressively building the MAKE MUSIC NOT WAR text stream with mid-dot separators." width="220"><br><sub>MAKE MUSIC — progressive text stream</sub></td>
 </tr>
 <tr>
-<td align="center"><img src="https://github.com/napolitano/eurorack-clock-firmware/raw/2c48f27a8cb5866e5bb1154b5559e3a023600dca/docs/manual-source/assets/screensaver-labyrinth.png" alt="LABYRINTH screensaver showing a generated perfect maze." width="220"><br><sub>LABYRINTH — generated maze</sub></td>
-<td align="center"><img src="https://github.com/napolitano/eurorack-clock-firmware/raw/2c48f27a8cb5866e5bb1154b5559e3a023600dca/docs/manual-source/assets/screensaver-starfield.png" alt="STARFIELD screensaver showing three layers of parallax stars." width="220"><br><sub>STARFIELD — three-depth parallax</sub></td>
+<td align="center"><img src="https://github.com/napolitano/eurorack-clock-firmware/raw/76fabb7c1dae1a7862556e2c4591b839be1b8620/docs/manual-source/assets/screensaver-labyrinth.png" alt="LABYRINTH screensaver showing a generated perfect maze." width="220"><br><sub>LABYRINTH — generated maze</sub></td>
+<td align="center"><img src="https://github.com/napolitano/eurorack-clock-firmware/raw/76fabb7c1dae1a7862556e2c4591b839be1b8620/docs/manual-source/assets/screensaver-starfield.png" alt="STARFIELD screensaver showing three layers of parallax stars." width="220"><br><sub>STARFIELD — three-depth parallax</sub></td>
 </tr>
 <tr>
-<td align="center"><img src="https://github.com/napolitano/eurorack-clock-firmware/raw/2c48f27a8cb5866e5bb1154b5559e3a023600dca/docs/manual-source/assets/screensaver-fireworks.png" alt="FIREWORKS screensaver showing an upper-screen pixel burst." width="220"><br><sub>FIREWORKS — pixel rocket and burst</sub></td>
-<td align="center"><img src="https://github.com/napolitano/eurorack-clock-firmware/raw/2c48f27a8cb5866e5bb1154b5559e3a023600dca/docs/manual-source/assets/power-off.png" alt="OLED OFF display-protection state with the panel blank." width="220"><br><sub>OLED OFF — final display-protection stage</sub></td>
+<td align="center"><img src="https://github.com/napolitano/eurorack-clock-firmware/raw/76fabb7c1dae1a7862556e2c4591b839be1b8620/docs/manual-source/assets/screensaver-fireworks.png" alt="FIREWORKS screensaver showing an upper-screen pixel burst." width="220"><br><sub>FIREWORKS — pixel rocket and burst</sub></td>
+<td align="center"><img src="https://github.com/napolitano/eurorack-clock-firmware/raw/76fabb7c1dae1a7862556e2c4591b839be1b8620/docs/manual-source/assets/power-off.png" alt="OLED OFF display-protection state with the panel blank." width="220"><br><sub>OLED OFF — final display-protection stage</sub></td>
 </tr>
 </table>
 
@@ -435,16 +444,16 @@ The four ranked games — **Pixel Raid, Formula 1, Breakout, and Egg Journey** �
 
 <table>
 <tr>
-<td align="center"><img src="https://github.com/napolitano/eurorack-clock-firmware/raw/2c48f27a8cb5866e5bb1154b5559e3a023600dca/docs/manual-source/assets/pixel-raid-intro.png" alt="Pixel Raid retro intro with its game-specific pixel motif and scrolling marquee." width="220"><br><sub>Pixel Raid — ranked arcade shooter</sub></td>
-<td align="center"><img src="https://github.com/napolitano/eurorack-clock-firmware/raw/2c48f27a8cb5866e5bb1154b5559e3a023600dca/docs/manual-source/assets/formula-1-intro.png" alt="Formula 1 retro intro with its game-specific pixel motif and scrolling marquee." width="220"><br><sub>Formula 1 — ranked driving game</sub></td>
+<td align="center"><img src="https://github.com/napolitano/eurorack-clock-firmware/raw/76fabb7c1dae1a7862556e2c4591b839be1b8620/docs/manual-source/assets/pixel-raid-intro.png" alt="Pixel Raid retro intro with its game-specific pixel motif and scrolling marquee." width="220"><br><sub>Pixel Raid — ranked arcade shooter</sub></td>
+<td align="center"><img src="https://github.com/napolitano/eurorack-clock-firmware/raw/76fabb7c1dae1a7862556e2c4591b839be1b8620/docs/manual-source/assets/formula-1-intro.png" alt="Formula 1 retro intro with its game-specific pixel motif and scrolling marquee." width="220"><br><sub>Formula 1 — ranked driving game</sub></td>
 </tr>
 <tr>
-<td align="center"><img src="https://github.com/napolitano/eurorack-clock-firmware/raw/2c48f27a8cb5866e5bb1154b5559e3a023600dca/docs/manual-source/assets/breakout-intro.png" alt="Breakout retro intro with its game-specific pixel motif and scrolling marquee." width="220"><br><sub>Breakout — ranked brick game</sub></td>
-<td align="center"><img src="https://github.com/napolitano/eurorack-clock-firmware/raw/2c48f27a8cb5866e5bb1154b5559e3a023600dca/docs/manual-source/assets/egg-journey-intro.png" alt="Egg Journey retro intro with its game-specific pixel motif and scrolling marquee." width="220"><br><sub>Egg Journey — ranked lunar runner</sub></td>
+<td align="center"><img src="https://github.com/napolitano/eurorack-clock-firmware/raw/76fabb7c1dae1a7862556e2c4591b839be1b8620/docs/manual-source/assets/breakout-intro.png" alt="Breakout retro intro with its game-specific pixel motif and scrolling marquee." width="220"><br><sub>Breakout — ranked brick game</sub></td>
+<td align="center"><img src="https://github.com/napolitano/eurorack-clock-firmware/raw/76fabb7c1dae1a7862556e2c4591b839be1b8620/docs/manual-source/assets/egg-journey-intro.png" alt="Egg Journey retro intro with its game-specific pixel motif and scrolling marquee." width="220"><br><sub>Egg Journey — ranked lunar runner</sub></td>
 </tr>
 <tr>
-<td align="center"><img src="https://github.com/napolitano/eurorack-clock-firmware/raw/2c48f27a8cb5866e5bb1154b5559e3a023600dca/docs/manual-source/assets/beatknecht-intro.png" alt="BEATKNECHT retro intro shown before the eight-channel rhythm utility starts." width="220"><br><sub>BEATKNECHT — eight-channel rhythm utility</sub></td>
-<td align="center"><img src="https://github.com/napolitano/eurorack-clock-firmware/raw/2c48f27a8cb5866e5bb1154b5559e3a023600dca/docs/manual-source/assets/arcade-top-100.png" alt="Shared scrollable Top 100 presentation used by the four ranked arcade games." width="220"><br><sub>Top 100 — shared ranked leaderboard</sub></td>
+<td align="center"><img src="https://github.com/napolitano/eurorack-clock-firmware/raw/76fabb7c1dae1a7862556e2c4591b839be1b8620/docs/manual-source/assets/beatknecht-intro.png" alt="BEATKNECHT retro intro shown before the eight-channel rhythm utility starts." width="220"><br><sub>BEATKNECHT — eight-channel rhythm utility</sub></td>
+<td align="center"><img src="https://github.com/napolitano/eurorack-clock-firmware/raw/76fabb7c1dae1a7862556e2c4591b839be1b8620/docs/manual-source/assets/arcade-top-100.png" alt="Shared scrollable Top 100 presentation used by the four ranked arcade games." width="220"><br><sub>Top 100 — shared ranked leaderboard</sub></td>
 </tr>
 </table>
 
@@ -458,11 +467,11 @@ After a ranked Easter egg has been launched at least once, the Settings root gai
 
 <table>
 <tr>
-<td align="center"><img src="https://github.com/napolitano/eurorack-clock-firmware/raw/2c48f27a8cb5866e5bb1154b5559e3a023600dca/docs/manual-source/assets/formula-1-crash.png" alt="Formula 1 crash frame showing the visible collision burst used during recovery." width="220"><br><sub>Formula 1 crash recovery</sub></td>
-<td align="center"><img src="https://github.com/napolitano/eurorack-clock-firmware/raw/2c48f27a8cb5866e5bb1154b5559e3a023600dca/docs/manual-source/assets/breakout-modifier.png" alt="Breakout action frame with the enlarged paddle and a falling speed modifier." width="220"><br><sub>Breakout modifier</sub></td>
+<td align="center"><img src="https://github.com/napolitano/eurorack-clock-firmware/raw/76fabb7c1dae1a7862556e2c4591b839be1b8620/docs/manual-source/assets/formula-1-crash.png" alt="Formula 1 crash frame showing the visible collision burst used during recovery." width="220"><br><sub>Formula 1 crash recovery</sub></td>
+<td align="center"><img src="https://github.com/napolitano/eurorack-clock-firmware/raw/76fabb7c1dae1a7862556e2c4591b839be1b8620/docs/manual-source/assets/breakout-modifier.png" alt="Breakout action frame with the enlarged paddle and a falling speed modifier." width="220"><br><sub>Breakout modifier</sub></td>
 </tr>
 <tr>
-<td align="center"><img src="https://github.com/napolitano/eurorack-clock-firmware/raw/2c48f27a8cb5866e5bb1154b5559e3a023600dca/docs/manual-source/assets/egg-journey.png" alt="Egg Journey gameplay frame showing the jumping egg, lunar terrain, and an incoming asteroid." width="220"><br><sub>Egg Journey gameplay</sub></td>
+<td align="center"><img src="https://github.com/napolitano/eurorack-clock-firmware/raw/76fabb7c1dae1a7862556e2c4591b839be1b8620/docs/manual-source/assets/egg-journey.png" alt="Egg Journey gameplay frame showing the jumping egg, lunar terrain, and an incoming asteroid." width="220"><br><sub>Egg Journey gameplay</sub></td>
 <td align="center"><sub><b>Leaderboard management</b><br>After a ranked Easter egg has been launched once, Settings exposes a guarded HI-SCORES / CLEAR action.</sub></td>
 </tr>
 </table>
@@ -484,9 +493,9 @@ Pixel Raid, Formula 1, Breakout, and Egg Journey keep all gate source GPIOs mute
 
 <table>
 <tr>
-<td align="center"><img src="https://github.com/napolitano/eurorack-clock-firmware/raw/2c48f27a8cb5866e5bb1154b5559e3a023600dca/docs/manual-source/assets/settings-info.png" alt="INFO page showing the CLOCK product identity, version, and author entries." width="220"><br><sub>Identity</sub></td>
-<td align="center"><img src="https://github.com/napolitano/eurorack-clock-firmware/raw/2c48f27a8cb5866e5bb1154b5559e3a023600dca/docs/manual-source/assets/settings-licenses.png" alt="Licenses page listing the firmware and bundled third-party license information." width="220"><br><sub>Licenses</sub></td>
-<td align="center"><img src="https://github.com/napolitano/eurorack-clock-firmware/raw/2c48f27a8cb5866e5bb1154b5559e3a023600dca/docs/manual-source/assets/settings-updates.png" alt="Updates page showing the full-screen QR code used to reach the project update location." width="220"><br><sub>Updates</sub></td>
+<td align="center"><img src="https://github.com/napolitano/eurorack-clock-firmware/raw/76fabb7c1dae1a7862556e2c4591b839be1b8620/docs/manual-source/assets/settings-info.png" alt="INFO page showing the CLOCK product identity, version, and author entries." width="220"><br><sub>Identity</sub></td>
+<td align="center"><img src="https://github.com/napolitano/eurorack-clock-firmware/raw/76fabb7c1dae1a7862556e2c4591b839be1b8620/docs/manual-source/assets/settings-licenses.png" alt="Licenses page listing the firmware and bundled third-party license information." width="220"><br><sub>Licenses</sub></td>
+<td align="center"><img src="https://github.com/napolitano/eurorack-clock-firmware/raw/76fabb7c1dae1a7862556e2c4591b839be1b8620/docs/manual-source/assets/settings-updates.png" alt="Updates page showing the full-screen QR code used to reach the project update location." width="220"><br><sub>Updates</sub></td>
 </tr>
 </table>
 
@@ -505,7 +514,7 @@ pio run -e release_default -t upload
 
 The project upload helper writes the application and vector-table regions separately and preserves Flash sectors 1 and 2, which hold settings, presets and arcade high scores. Do not replace the supported update path with a flat contiguous `firmware.bin`.
 
-The complete step-by-step procedure, including ST-LINK wiring, STM32CubeProgrammer, alternate Easter-egg variants, PlatformIO installation links, USB-only post-update testing and troubleshooting, is maintained in [`FIRMWARE_UPDATE.md`](https://github.com/napolitano/eurorack-clock-firmware/blob/2c48f27a8cb5866e5bb1154b5559e3a023600dca/docs/FIRMWARE_UPDATE.md).
+The complete step-by-step procedure, including ST-LINK wiring, STM32CubeProgrammer, alternate Easter-egg variants, PlatformIO installation links, USB-only post-update testing and troubleshooting, is maintained in [`FIRMWARE_UPDATE.md`](https://github.com/napolitano/eurorack-clock-firmware/blob/76fabb7c1dae1a7862556e2c4591b839be1b8620/docs/FIRMWARE_UPDATE.md).
 
 ## 23. Current technical limits
 
@@ -517,6 +526,6 @@ These software safeguards do not replace physical validation. Representative har
 
 ## 24. License
 
-Firmware source is licensed under the **PolyForm Noncommercial License 1.0.0**. The Required Notice is `Required Notice: Copyright © 2026 Axel Napolitano.` See [`../LICENSE.md`](https://github.com/napolitano/eurorack-clock-firmware/blob/2c48f27a8cb5866e5bb1154b5559e3a023600dca/LICENSE.md), [`../NOTICE.txt`](https://github.com/napolitano/eurorack-clock-firmware/blob/2c48f27a8cb5866e5bb1154b5559e3a023600dca/NOTICE.txt), and [`LICENSING.md`](Licensing). The publication manual and documentation artwork use the documentation license described in [`manual-source/LICENSE.md`](https://github.com/napolitano/eurorack-clock-firmware/blob/2c48f27a8cb5866e5bb1154b5559e3a023600dca/docs/manual-source/LICENSE.md). Third-party components retain their upstream licenses and notices.
+Firmware source is licensed under the **PolyForm Noncommercial License 1.0.0**. The Required Notice is `Required Notice: Copyright © 2026 Axel Napolitano.` See [`../LICENSE.md`](https://github.com/napolitano/eurorack-clock-firmware/blob/76fabb7c1dae1a7862556e2c4591b839be1b8620/LICENSE.md), [`../NOTICE.txt`](https://github.com/napolitano/eurorack-clock-firmware/blob/76fabb7c1dae1a7862556e2c4591b839be1b8620/NOTICE.txt), and [`LICENSING.md`](Licensing). The publication manual and documentation artwork use the documentation license described in [`manual-source/LICENSE.md`](https://github.com/napolitano/eurorack-clock-firmware/blob/76fabb7c1dae1a7862556e2c4591b839be1b8620/docs/manual-source/LICENSE.md). Third-party components retain their upstream licenses and notices.
 
 <h6 align="center">From Munich with &#9829;</h6>
