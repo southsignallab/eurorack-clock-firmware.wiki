@@ -1,5 +1,5 @@
 > [!NOTE]
-> This Wiki page is generated from [docs/README.md](https://github.com/napolitano/eurorack-clock-firmware/blob/76fabb7c1dae1a7862556e2c4591b839be1b8620/docs/README.md). Edit the repository source rather than the Wiki directly.
+> This Wiki page is generated from [docs/README.md](https://github.com/napolitano/eurorack-clock-firmware/blob/8861e12d92106040fd445b0712227bad32f0453f/docs/README.md). Edit the repository source rather than the Wiki directly.
 
 <!-- Author: Axel Napolitano | License: PolyForm-Noncommercial-1.0.0 -->
 
@@ -12,7 +12,7 @@ This directory is the documentation entry point for CLOCK. Documents are grouped
 | I want to… | Document |
 | --- | --- |
 | learn the module as a musician | [`USER_GUIDE.md`](User-Guide) |
-| install or update firmware | [`FIRMWARE_UPDATE.md`](https://github.com/napolitano/eurorack-clock-firmware/blob/76fabb7c1dae1a7862556e2c4591b839be1b8620/docs/FIRMWARE_UPDATE.md) |
+| install or update firmware | [`FIRMWARE_UPDATE.md`](https://github.com/napolitano/eurorack-clock-firmware/blob/8861e12d92106040fd445b0712227bad32f0453f/docs/FIRMWARE_UPDATE.md) |
 | run or configure the native simulator | [`SIMULATOR.md`](Simulator) |
 | understand the firmware architecture | [`ARCHITECTURE.md`](Architecture) |
 | understand timing and real-time/display isolation | [`TIMING.md`](Timing) |
@@ -20,15 +20,15 @@ This directory is the documentation entry point for CLOCK. Documents are grouped
 | understand the day-to-day development workflow | [`DEVELOPMENT.md`](Development-Workflow) |
 | change compile-time or factory settings | [`CONFIGURATION.md`](Configuration) |
 | understand automated test coverage | [`TEST_COVERAGE.md`](Test-Coverage) |
-| validate real hardware | [`HIL_TEST_PLAN.md`](HIL-Qualification) and [`qualification/`](https://github.com/napolitano/eurorack-clock-firmware/blob/76fabb7c1dae1a7862556e2c4591b839be1b8620/docs/qualification/README.md) |
+| validate real hardware | [`HIL_TEST_PLAN.md`](HIL-Qualification) and [`qualification/`](https://github.com/napolitano/eurorack-clock-firmware/blob/8861e12d92106040fd445b0712227bad32f0453f/docs/qualification/README.md) |
 | audit dependencies | [`DEPENDENCIES.md`](Dependencies) |
 | understand release/licensing constraints | [`LICENSING.md`](Licensing) |
-| build and publish a release | [`RELEASE_PROCESS.md`](https://github.com/napolitano/eurorack-clock-firmware/blob/76fabb7c1dae1a7862556e2c4591b839be1b8620/docs/RELEASE_PROCESS.md) |
+| build and publish a release | [`RELEASE_PROCESS.md`](https://github.com/napolitano/eurorack-clock-firmware/blob/8861e12d92106040fd445b0712227bad32f0453f/docs/RELEASE_PROCESS.md) |
 | understand citation, DOI, and project identity | [`PROJECT_IDENTITY.md`](Project-Identity) |
 | review the release and feature plan | [`ROADMAP.md`](Roadmap) |
 | understand or maintain the generated GitHub Wiki | [`WIKI.md`](Wiki-Publication) |
 | maintain or publish the end-user manual | [`manual-source/README.md`](Manual-and-Downloads) |
-| write or review repository documentation | [`DOCUMENTATION_STYLE.md`](https://github.com/napolitano/eurorack-clock-firmware/blob/76fabb7c1dae1a7862556e2c4591b839be1b8620/docs/DOCUMENTATION_STYLE.md) |
+| write or review repository documentation | [`DOCUMENTATION_STYLE.md`](https://github.com/napolitano/eurorack-clock-firmware/blob/8861e12d92106040fd445b0712227bad32f0453f/docs/DOCUMENTATION_STYLE.md) |
 | contribute to CLOCK | [`../CONTRIBUTING.md`](Contributing) |
 | review security reporting | [`../.github/SECURITY.md`](Security) |
 
@@ -59,7 +59,7 @@ CLOCK documentation follows a few explicit rules:
 2. User-visible behavior is described from the actual production implementation, not from intended behavior.
 3. Prototype limitations are called out with GitHub admonitions rather than hidden in prose.
 4. GitHub-native Mermaid is preferred for architecture and software-flow diagrams.
-5. The maintained typeset manual lives in [`manual-source/clock-user-manual.odt`](https://github.com/napolitano/eurorack-clock-firmware/raw/76fabb7c1dae1a7862556e2c4591b839be1b8620/docs/manual-source/clock-user-manual.odt); reusable artwork stays as SVG in [`manual-source/assets/`](https://github.com/napolitano/eurorack-clock-firmware/blob/76fabb7c1dae1a7862556e2c4591b839be1b8620/docs/manual-source/assets) so it can be reused without raster degradation. The numbered front-panel drawing is generated from the simulator layout and must not be hand-positioned independently.
+5. The maintained typeset manual lives in [`manual-source/clock-user-manual.odt`](https://github.com/napolitano/eurorack-clock-firmware/raw/8861e12d92106040fd445b0712227bad32f0453f/docs/manual-source/clock-user-manual.odt); reusable artwork stays as SVG in [`manual-source/assets/`](https://github.com/napolitano/eurorack-clock-firmware/blob/8861e12d92106040fd445b0712227bad32f0453f/docs/manual-source/assets) so it can be reused without raster degradation. The numbered front-panel drawing is generated from the simulator layout and must not be hand-positioned independently.
 6. OLED screenshots must come from the production renderer/framebuffer and use nearest-neighbor enlargement. Every screenshot needs meaningful alt text or an adjacent caption that tells the reader what state is visible and why it matters.
 7. Mechanical drawings must distinguish **conceptual/manual artwork** from manufacturing drawings.
 8. Source API documentation is Doxygen-compatible; public declarations carry a concise `@brief` plus parameters/return semantics where relevant.
@@ -70,22 +70,22 @@ CLOCK documentation follows a few explicit rules:
 
 ## Manual assets
 
-The SVGs in [`manual-source/assets/`](https://github.com/napolitano/eurorack-clock-firmware/blob/76fabb7c1dae1a7862556e2c4591b839be1b8620/docs/manual-source/assets) are deliberately source-controlled plain SVG rather than embedded binary artwork. Current prepared illustrations:
+The SVGs in [`manual-source/assets/`](https://github.com/napolitano/eurorack-clock-firmware/blob/8861e12d92106040fd445b0712227bad32f0453f/docs/manual-source/assets) are deliberately source-controlled plain SVG rather than embedded binary artwork. Current prepared illustrations:
 
-- [`front-panel-anatomy.svg`](https://github.com/napolitano/eurorack-clock-firmware/raw/76fabb7c1dae1a7862556e2c4591b839be1b8620/docs/manual-source/assets/front-panel-anatomy.svg) — numbered cobalt-blue front-panel key generated from `sim/panel_layout.ini`
-- [`operating-modes.svg`](https://github.com/napolitano/eurorack-clock-firmware/raw/76fabb7c1dae1a7862556e2c4591b839be1b8620/docs/manual-source/assets/operating-modes.svg)
-- [`timing-swing-phase.svg`](https://github.com/napolitano/eurorack-clock-firmware/raw/76fabb7c1dae1a7862556e2c4591b839be1b8620/docs/manual-source/assets/timing-swing-phase.svg)
-- [`external-sync-flow.svg`](https://github.com/napolitano/eurorack-clock-firmware/raw/76fabb7c1dae1a7862556e2c4591b839be1b8620/docs/manual-source/assets/external-sync-flow.svg)
-- [`persistence-ab.svg`](https://github.com/napolitano/eurorack-clock-firmware/raw/76fabb7c1dae1a7862556e2c4591b839be1b8620/docs/manual-source/assets/persistence-ab.svg)
-- [`simulator-scope.svg`](https://github.com/napolitano/eurorack-clock-firmware/raw/76fabb7c1dae1a7862556e2c4591b839be1b8620/docs/manual-source/assets/simulator-scope.svg)
+- [`front-panel-anatomy.svg`](https://github.com/napolitano/eurorack-clock-firmware/raw/8861e12d92106040fd445b0712227bad32f0453f/docs/manual-source/assets/front-panel-anatomy.svg) — numbered cobalt-blue front-panel key generated from `sim/panel_layout.ini`
+- [`operating-modes.svg`](https://github.com/napolitano/eurorack-clock-firmware/raw/8861e12d92106040fd445b0712227bad32f0453f/docs/manual-source/assets/operating-modes.svg)
+- [`timing-swing-phase.svg`](https://github.com/napolitano/eurorack-clock-firmware/raw/8861e12d92106040fd445b0712227bad32f0453f/docs/manual-source/assets/timing-swing-phase.svg)
+- [`external-sync-flow.svg`](https://github.com/napolitano/eurorack-clock-firmware/raw/8861e12d92106040fd445b0712227bad32f0453f/docs/manual-source/assets/external-sync-flow.svg)
+- [`persistence-ab.svg`](https://github.com/napolitano/eurorack-clock-firmware/raw/8861e12d92106040fd445b0712227bad32f0453f/docs/manual-source/assets/persistence-ab.svg)
+- [`simulator-scope.svg`](https://github.com/napolitano/eurorack-clock-firmware/raw/8861e12d92106040fd445b0712227bad32f0453f/docs/manual-source/assets/simulator-scope.svg)
 
 
 Additional engineering references:
 
 - [`V1_FORWARD_COMPATIBILITY.md`](V1-Forward-Compatibility) - V1 migration constraints.
-- [`qualification/V1_ACCEPTANCE.md`](https://github.com/napolitano/eurorack-clock-firmware/blob/76fabb7c1dae1a7862556e2c4591b839be1b8620/docs/qualification/V1_ACCEPTANCE.md) - objective physical timing acceptance criteria.
-- [`qualification/V1_BENCH_MATRIX.md`](https://github.com/napolitano/eurorack-clock-firmware/blob/76fabb7c1dae1a7862556e2c4591b839be1b8620/docs/qualification/V1_BENCH_MATRIX.md) - repeatable V1 bench configurations.
-- [`qualification/HIL_CAPTURE_FORMAT.md`](https://github.com/napolitano/eurorack-clock-firmware/blob/76fabb7c1dae1a7862556e2c4591b839be1b8620/docs/qualification/HIL_CAPTURE_FORMAT.md) - normalized edge-capture format and analyzer workflow.
-- [`qualification/v1_qualification.json`](https://github.com/napolitano/eurorack-clock-firmware/blob/76fabb7c1dae1a7862556e2c4591b839be1b8620/docs/qualification/v1_qualification.json) - machine-readable physical qualification ledger.
+- [`qualification/V1_ACCEPTANCE.md`](https://github.com/napolitano/eurorack-clock-firmware/blob/8861e12d92106040fd445b0712227bad32f0453f/docs/qualification/V1_ACCEPTANCE.md) - objective physical timing acceptance criteria.
+- [`qualification/V1_BENCH_MATRIX.md`](https://github.com/napolitano/eurorack-clock-firmware/blob/8861e12d92106040fd445b0712227bad32f0453f/docs/qualification/V1_BENCH_MATRIX.md) - repeatable V1 bench configurations.
+- [`qualification/HIL_CAPTURE_FORMAT.md`](https://github.com/napolitano/eurorack-clock-firmware/blob/8861e12d92106040fd445b0712227bad32f0453f/docs/qualification/HIL_CAPTURE_FORMAT.md) - normalized edge-capture format and analyzer workflow.
+- [`qualification/v1_qualification.json`](https://github.com/napolitano/eurorack-clock-firmware/blob/8861e12d92106040fd445b0712227bad32f0453f/docs/qualification/v1_qualification.json) - machine-readable physical qualification ledger.
 
 <h6 align="center">From Munich with &#9829;</h6>
