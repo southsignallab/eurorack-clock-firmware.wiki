@@ -1,22 +1,22 @@
 > [!NOTE]
-> This Wiki page is generated from [README.md](https://github.com/napolitano/eurorack-clock-firmware/blob/e347dbe99fc7d24e1054f530f105b36a60910188/README.md). Edit the repository source rather than the Wiki directly.
+> This Wiki page is generated from [README.md](https://github.com/napolitano/eurorack-clock-firmware/blob/dee6b1ec0b63da3a6cf94a07d3ead89c437f2d0a/README.md). Edit the repository source rather than the Wiki directly.
 
 > [!TIP]
-> **Download the current CLOCK 1.1.0 ODT manual:** [clock-user-manual.1.1.0.odt](https://github.com/napolitano/eurorack-clock-firmware/raw/e347dbe99fc7d24e1054f530f105b36a60910188/docs/manual/clock-user-manual.1.1.0.odt)
+> **Download the current CLOCK 1.1.0 ODT manual:** [clock-user-manual.1.1.0.odt](https://github.com/napolitano/eurorack-clock-firmware/raw/dee6b1ec0b63da3a6cf94a07d3ead89c437f2d0a/docs/manual/clock-user-manual.1.1.0.odt)
 
 <!-- Author: Axel Napolitano | License: PolyForm-Noncommercial-1.0.0 -->
 
 <p align="center">
-  <img src="https://github.com/napolitano/eurorack-clock-firmware/raw/e347dbe99fc7d24e1054f530f105b36a60910188/docs/assets/clock-header.jpg" alt="CLOCK eight-channel Eurorack clock and gate-rhythm generator" width="100%">
+  <img src="https://github.com/napolitano/eurorack-clock-firmware/raw/dee6b1ec0b63da3a6cf94a07d3ead89c437f2d0a/docs/assets/clock-header.jpg" alt="CLOCK eight-channel Eurorack clock and gate-rhythm generator" width="100%">
 </p>
 
 [![CI](https://github.com/napolitano/eurorack-clock-firmware/actions/workflows/ci.yml/badge.svg)](https://github.com/napolitano/eurorack-clock-firmware/actions/workflows/ci.yml)
 [![Manual publication](https://github.com/napolitano/eurorack-clock-firmware/actions/workflows/manual-publication.yml/badge.svg)](https://github.com/napolitano/eurorack-clock-firmware/actions/workflows/manual-publication.yml)
 [![Release](https://img.shields.io/github/v/release/napolitano/eurorack-clock-firmware?include_prereleases&sort=semver&label=release)](https://github.com/napolitano/eurorack-clock-firmware/releases)
-[![PlatformIO](https://img.shields.io/badge/PlatformIO-STM32F401-orange?logo=platformio&logoColor=white)](https://github.com/napolitano/eurorack-clock-firmware/blob/e347dbe99fc7d24e1054f530f105b36a60910188/platformio.ini)
-[![C++17](https://img.shields.io/badge/C%2B%2B-17-00599C?logo=cplusplus&logoColor=white)](https://github.com/napolitano/eurorack-clock-firmware/blob/e347dbe99fc7d24e1054f530f105b36a60910188/CMakeLists.txt)
+[![PlatformIO](https://img.shields.io/badge/PlatformIO-STM32F401-orange?logo=platformio&logoColor=white)](https://github.com/napolitano/eurorack-clock-firmware/blob/dee6b1ec0b63da3a6cf94a07d3ead89c437f2d0a/platformio.ini)
+[![C++17](https://img.shields.io/badge/C%2B%2B-17-00599C?logo=cplusplus&logoColor=white)](https://github.com/napolitano/eurorack-clock-firmware/blob/dee6b1ec0b63da3a6cf94a07d3ead89c437f2d0a/CMakeLists.txt)
 [![Coverage gates](https://img.shields.io/badge/coverage%20gates-95%2F95%2F90-2ea44f)](Test-Coverage)
-[![License](https://img.shields.io/badge/license-PolyForm%20Noncommercial%201.0.0-blue)](https://github.com/napolitano/eurorack-clock-firmware/blob/e347dbe99fc7d24e1054f530f105b36a60910188/LICENSE.md)
+[![License](https://img.shields.io/badge/license-PolyForm%20Noncommercial%201.0.0-blue)](https://github.com/napolitano/eurorack-clock-firmware/blob/dee6b1ec0b63da3a6cf94a07d3ead89c437f2d0a/LICENSE.md)
 
 # CLOCK
 
@@ -29,7 +29,7 @@ The project is deliberately DIY-oriented: commonly obtainable parts, a compact p
 > [!IMPORTANT]
 > **Stable firmware: `1.1.0`.** This release makes Grooves a first-class timing tool, adds Pre-Count and configurable digital-input roles, and expands Custom Grooves with graphical editing, live TAP recording, named storage, the horizontal Channel Mode carousel, and the related UI/persistence work.
 
-**HIL policy:** the physical HIL ledger remains fully visible and evidence-checked, but incomplete HIL status is advisory for release automation through `1.4.x`. The hard all-PASS release gate activates for release candidates and stable releases from `1.5.0` onward. Physical Groove/TAP-record captures are therefore tracked qualification evidence, not substituted by host tests. See [`docs/qualification/`](https://github.com/napolitano/eurorack-clock-firmware/blob/e347dbe99fc7d24e1054f530f105b36a60910188/docs/qualification/README.md) and [`docs/HIL_TEST_PLAN.md`](HIL-Qualification).
+**HIL policy:** the physical HIL ledger remains fully visible and evidence-checked, but incomplete HIL status is advisory for release automation through `1.4.x`. The hard all-PASS release gate activates for release candidates and stable releases from `1.5.0` onward. Physical Groove/TAP-record captures are therefore tracked qualification evidence, not substituted by host tests. See [`docs/qualification/`](https://github.com/napolitano/eurorack-clock-firmware/blob/dee6b1ec0b63da3a6cf94a07d3ead89c437f2d0a/docs/qualification/README.md) and [`docs/HIL_TEST_PLAN.md`](HIL-Qualification).
 
 ## 1.1.0 — Grooves become a first-class timing tool
 
@@ -41,8 +41,8 @@ Custom Grooves go further. A 1–64-step graphical editor uses movable diamond m
 
 <table>
 <tr>
-<td align="center"><img src="https://github.com/napolitano/eurorack-clock-firmware/raw/e347dbe99fc7d24e1054f530f105b36a60910188/docs/manual-source/assets/groove-editor-custom.png" alt="Custom Groove editor showing the beat and step grid with movable diamond timing markers." width="300"><br><sub><b>Editor:</b> shape deterministic microtiming directly on the 128×64 grid.</sub></td>
-<td align="center"><img src="https://github.com/napolitano/eurorack-clock-firmware/raw/e347dbe99fc7d24e1054f530f105b36a60910188/docs/manual-source/assets/groove-record-live.png" alt="Custom Groove recorder showing recorded diamond markers and the moving playhead." width="300"><br><sub><b>Record:</b> capture TAP timing with Count-In, One-Shot/Endless and a live playhead.</sub></td>
+<td align="center"><img src="https://github.com/napolitano/eurorack-clock-firmware/raw/dee6b1ec0b63da3a6cf94a07d3ead89c437f2d0a/docs/manual-source/assets/groove-editor-custom.png" alt="Custom Groove editor showing the beat and step grid with movable diamond timing markers." width="300"><br><sub><b>Editor:</b> shape deterministic microtiming directly on the 128×64 grid.</sub></td>
+<td align="center"><img src="https://github.com/napolitano/eurorack-clock-firmware/raw/dee6b1ec0b63da3a6cf94a07d3ead89c437f2d0a/docs/manual-source/assets/groove-record-live.png" alt="Custom Groove recorder showing recorded diamond markers and the moving playhead." width="300"><br><sub><b>Record:</b> capture TAP timing with Count-In, One-Shot/Endless and a live playhead.</sub></td>
 </tr>
 </table>
 
@@ -80,7 +80,7 @@ CLOCK reached **1.0** by stabilizing and qualifying the product that already exi
 ```mermaid
 flowchart LR
     V1["1.0.1<br/>Stable baseline"] --> G["NOW<br/>1.1.0<br/>Grooves + Pre-Count"] --> S["1.2<br/>Sequencer 2.0"] --> E["1.3<br/>Euclid Fill<br/>Conditions"] --> R["1.4<br/>Ratchet / Burst"] --> N["1.5<br/>Structured Random<br/>Hard HIL gate"] --> I["1.6<br/>Channel Interaction"] --> P["1.7<br/>Scenes + Phase"]
-    V1 -. separate track .-> VCV["VCV Rack<br/>Reference port"]
+    V1 -. separate track .-> VCV["VCV Rack<br/>Experimental Trial First"]
 
     classDef current fill:#0B4FC0,color:#ffffff,stroke:#062F75,stroke-width:2px;
     classDef stable fill:#197A5A,color:#ffffff,stroke:#0B513A,stroke-width:2px;
@@ -96,6 +96,14 @@ flowchart LR
 ```
 
 The hard physical-HIL release gate deliberately starts at **1.5.0**; before then HIL remains visible and evidence-checked but advisory to release automation. The detailed roadmap documents scope, dependencies, constraints and exit criteria for each milestone: **[`docs/ROADMAP.md`](Roadmap)**.
+
+### Try CLOCK in VCV Rack — experimental
+
+The post-1.1 development tree now contains an experimental **Trial First** Rack port under [`vcv/`](https://github.com/napolitano/eurorack-clock-firmware/blob/dee6b1ec0b63da3a6cf94a07d3ead89c437f2d0a/vcv). It compiles the production CLOCK application/engine/UI rather than reimplementing the musical behavior, drives the same 20 kHz scheduler from Rack sample time, renders the real 128x64 framebuffer, exposes eight hardware-faithful 0/+5-V gates, and embeds CLOCK's logical persistence image in the Rack patch. The first alpha deliberately permits only one active CLOCK instance because the current host HAL/application callback boundary is process-global. See the **[VCV Rack end-user guide](https://github.com/napolitano/eurorack-clock-firmware/blob/dee6b1ec0b63da3a6cf94a07d3ead89c437f2d0a/README_VCV.md)** and the engineering status in [`docs/VCV_RACK.md`](VCV-Rack-Trial-First).
+
+<p align="center">
+  <img src="https://github.com/napolitano/eurorack-clock-firmware/raw/dee6b1ec0b63da3a6cf94a07d3ead89c437f2d0a/docs/assets/vcv-rack-clock.png" alt="South Signal Lab CLOCK running as a black 10 HP module in VCV Rack." width="360">
+</p>
 
 ## What CLOCK does
 
@@ -118,6 +126,7 @@ The hard physical-HIL release gate deliberately starts at **1.5.0**; before then
 | Persistence | CURRENT auto-save + 8 named presets + factory templates, CRC/schema protected |
 | Timing service | 20 kHz deterministic scheduler, 50 µs service quantum |
 | Simulator | SDL3 interactive front panel + headless integration target |
+| VCV Rack | Experimental Trial-First port in `vcv/`, using the real CLOCK runtime; one active instance in the first alpha |
 | Firmware language | C++17 |
 
 CLOCK always boots in **STOP**. Stored state can restore configuration, but it never silently resumes gate output after power-up.
@@ -234,7 +243,7 @@ On Performance, the first TAP starts a tempo-measurement sequence without visual
 
 The performance screen stays intentionally sparse: timing authority/lock, selected context, meter, transport, BPM and only the non-default timing modifiers that matter at that moment. Euclid and Sequencer add a live pattern strip at the bottom.
 
-![One Clock performance screen showing master mode, 4/4, PLAY, 124 BPM, 9% Swing and x1 rate.](https://github.com/napolitano/eurorack-clock-firmware/raw/e347dbe99fc7d24e1054f530f105b36a60910188/docs/manual-source/assets/performance-one-clock-play.png)
+![One Clock performance screen showing master mode, 4/4, PLAY, 124 BPM, 9% Swing and x1 rate.](https://github.com/napolitano/eurorack-clock-firmware/raw/dee6b1ec0b63da3a6cf94a07d3ead89c437f2d0a/docs/manual-source/assets/performance-one-clock-play.png)
 
 For the complete interaction flow, mode-selection confirmation, presets, settings and screen reference, use the [User Manual](Manual-and-Downloads).
 
@@ -330,20 +339,22 @@ The project enforces a 90% decision-branch gate. Production-source architecture 
 | Document | Purpose |
 | --- | --- |
 | [User Manual](Manual-and-Downloads) | Publication manual, generated UI assets, ODT/PDF release workflow |
-| [User Guide](User-Guide) | Repository-native operating reference |
+| [User Guide](User-Guide) | Chapter-oriented operating reference aligned with the publication manual |
 | [Timing](Timing) | Normative scheduler and timing contract |
 | [Architecture](Architecture) | Firmware boundaries and responsibilities |
 | [Configuration](Configuration) | Build-time and runtime configuration |
 | [Simulator](Simulator) | Desktop simulator and headless usage |
+| [VCV Rack Trial First](VCV-Rack-Trial-First) | Experimental digital-twin port and current limitations |
+| [VCV Plugin Development](VCV-Plugin-Development) | Local Rack SDK setup, build, package, install, smoke test and licensing boundary |
 | [HIL Test Plan](HIL-Qualification) | Physical qualification evidence; advisory to release automation through 1.4.x, enforced from 1.5.0 |
 | [Roadmap](Roadmap) | Released 1.1 Groove/Pre-Count scope, later 1.x milestones, and the VCV track |
 | [GitHub Wiki publication](Wiki-Publication) | Generated Wiki structure, automatic sync and ODT manual download |
 | [V1 Forward-Compatibility Audit](V1-Forward-Compatibility) | Persistence/event-architecture constraints that protect later 1.x migration |
 | [Development](Development-Workflow) | Developer workflow and quality gates |
-| [Release Process](https://github.com/napolitano/eurorack-clock-firmware/blob/e347dbe99fc7d24e1054f530f105b36a60910188/docs/RELEASE_PROCESS.md) | Firmware flavor matrix, manual/licensing payload, provenance and GitHub publication contract |
-| [Doxygen](https://github.com/napolitano/eurorack-clock-firmware/blob/e347dbe99fc7d24e1054f530f105b36a60910188/Doxyfile) | Source-level API documentation |
+| [Release Process](https://github.com/napolitano/eurorack-clock-firmware/blob/dee6b1ec0b63da3a6cf94a07d3ead89c437f2d0a/docs/RELEASE_PROCESS.md) | Firmware flavor matrix, manual/licensing payload, provenance and GitHub publication contract |
+| [Doxygen](https://github.com/napolitano/eurorack-clock-firmware/blob/dee6b1ec0b63da3a6cf94a07d3ead89c437f2d0a/Doxyfile) | Source-level API documentation |
 
-The curated manual screenshots are generated from the **real production framebuffer**, not redrawn mockups. Their catalog and human-readable descriptions live in [`docs/manual-source/assets/manual-screenshots.tsv`](https://github.com/napolitano/eurorack-clock-firmware/blob/e347dbe99fc7d24e1054f530f105b36a60910188/docs/manual-source/assets/manual-screenshots.tsv).
+The curated manual screenshots are generated from the **real production framebuffer**, not redrawn mockups. Their catalog and human-readable descriptions live in [`docs/manual-source/assets/manual-screenshots.tsv`](https://github.com/napolitano/eurorack-clock-firmware/blob/dee6b1ec0b63da3a6cf94a07d3ead89c437f2d0a/docs/manual-source/assets/manual-screenshots.tsv).
 
 ## Hardware target
 
@@ -359,20 +370,20 @@ The current reference design uses:
 - 74HCT541-class 5 V output buffer;
 - local +12 V to +5 V conversion.
 
-The simulator panel dimensions and control coordinates are maintained in [`sim/panel_layout.ini`](https://github.com/napolitano/eurorack-clock-firmware/blob/e347dbe99fc7d24e1054f530f105b36a60910188/sim/panel_layout.ini). The documentation front-panel SVG is generated directly from that file, so the illustration cannot silently drift away from the simulator layout.
+The simulator panel dimensions and control coordinates are maintained in [`sim/panel_layout.ini`](https://github.com/napolitano/eurorack-clock-firmware/blob/dee6b1ec0b63da3a6cf94a07d3ead89c437f2d0a/sim/panel_layout.ini). The documentation front-panel SVG is generated directly from that file, so the illustration cannot silently drift away from the simulator layout.
 
 ## Supporting the project
 
-CLOCK is developed independently by South Signal Lab. If the firmware, documentation or engineering work is useful to you, the repository exposes **GitHub Sponsors** and **Patreon** through GitHub's standard Sponsor panel via [`.github/FUNDING.yml`](https://github.com/napolitano/eurorack-clock-firmware/blob/e347dbe99fc7d24e1054f530f105b36a60910188/.github/FUNDING.yml).
+CLOCK is developed independently by South Signal Lab. If the firmware, documentation or engineering work is useful to you, the repository exposes **GitHub Sponsors** and **Patreon** through GitHub's standard Sponsor panel via [`.github/FUNDING.yml`](https://github.com/napolitano/eurorack-clock-firmware/blob/dee6b1ec0b63da3a6cf94a07d3ead89c437f2d0a/.github/FUNDING.yml).
 
 - [GitHub Sponsors](https://github.com/sponsors/napolitano)
 - [Patreon - South Signal Lab](https://www.patreon.com/southsignallab)
 
 ## Project identity, citation and license
 
-The canonical software identity is **South Signal Lab CLOCK**. Citation metadata is provided in [`CITATION.cff`](https://github.com/napolitano/eurorack-clock-firmware/blob/e347dbe99fc7d24e1054f530f105b36a60910188/CITATION.cff) and [`codemeta.json`](https://github.com/napolitano/eurorack-clock-firmware/blob/e347dbe99fc7d24e1054f530f105b36a60910188/codemeta.json).
+The canonical software identity is **South Signal Lab CLOCK**. Citation metadata is provided in [`CITATION.cff`](https://github.com/napolitano/eurorack-clock-firmware/blob/dee6b1ec0b63da3a6cf94a07d3ead89c437f2d0a/CITATION.cff) and [`codemeta.json`](https://github.com/napolitano/eurorack-clock-firmware/blob/dee6b1ec0b63da3a6cf94a07d3ead89c437f2d0a/codemeta.json).
 
-Firmware source is licensed under the **PolyForm Noncommercial License 1.0.0**; see [`LICENSE.md`](https://github.com/napolitano/eurorack-clock-firmware/blob/e347dbe99fc7d24e1054f530f105b36a60910188/LICENSE.md). The manual and its publication assets have their own documentation license described under [`docs/manual-source/LICENSE.md`](https://github.com/napolitano/eurorack-clock-firmware/blob/e347dbe99fc7d24e1054f530f105b36a60910188/docs/manual-source/LICENSE.md). Third-party components retain their respective upstream licenses.
+Firmware source is licensed under the **PolyForm Noncommercial License 1.0.0**; see [`LICENSE.md`](https://github.com/napolitano/eurorack-clock-firmware/blob/dee6b1ec0b63da3a6cf94a07d3ead89c437f2d0a/LICENSE.md). The manual and its publication assets have their own documentation license described under [`docs/manual-source/LICENSE.md`](https://github.com/napolitano/eurorack-clock-firmware/blob/dee6b1ec0b63da3a6cf94a07d3ead89c437f2d0a/docs/manual-source/LICENSE.md). Third-party components retain their respective upstream licenses.
 
 Because PolyForm Noncommercial restricts commercial use, this repository is **source-available**, not OSI open-source. That distinction is intentional and documented rather than hidden behind a generic "open source" label.
 

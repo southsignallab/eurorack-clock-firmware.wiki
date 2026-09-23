@@ -1,5 +1,5 @@
 > [!NOTE]
-> This Wiki page is generated from [docs/ARCHITECTURE.md](https://github.com/napolitano/eurorack-clock-firmware/blob/e347dbe99fc7d24e1054f530f105b36a60910188/docs/ARCHITECTURE.md). Edit the repository source rather than the Wiki directly.
+> This Wiki page is generated from [docs/ARCHITECTURE.md](https://github.com/napolitano/eurorack-clock-firmware/blob/dee6b1ec0b63da3a6cf94a07d3ead89c437f2d0a/docs/ARCHITECTURE.md). Edit the repository source rather than the Wiki directly.
 
 <!-- Author: Axel Napolitano | License: PolyForm-Noncommercial-1.0.0 -->
 
@@ -281,7 +281,7 @@ The current firmware timestamps both conditioned physical input paths from GPIO 
 
 ## Native simulator architecture
 
-The simulator compiles production application/engine/UI/services/HAL-facing code and substitutes only the MCU/framework layer.
+The simulator compiles production application/engine/UI/services/HAL-facing code and substitutes only the MCU/framework layer. The experimental `vcv/` Trial-First port deliberately reuses this same host boundary: Rack is another container around the production CLOCK code, not a separate engine implementation.
 
 ```mermaid
 flowchart TB
@@ -294,7 +294,7 @@ flowchart TB
     Telemetry --> Scope[developer oscilloscope]
 ```
 
-The SDL frontend must never implement its own musical scheduler or duplicate UI state.
+The SDL frontend must never implement its own musical scheduler or duplicate UI state. The same rule applies to `vcv/`: Rack sample time is converted into exact CLOCK scheduler quanta by `ClockVcvRuntime`, while transport, external sync, Groove/Euclid/Sequencer timing and OLED rendering stay in production code. The first VCV alpha is intentionally single-instance until the current process-global host HAL/application callback ownership is refactored.
 
 ## Configuration ownership
 

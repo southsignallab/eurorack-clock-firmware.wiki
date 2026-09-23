@@ -1,5 +1,5 @@
 > [!NOTE]
-> This Wiki page is generated from [docs/DEVELOPER_README.md](https://github.com/napolitano/eurorack-clock-firmware/blob/e347dbe99fc7d24e1054f530f105b36a60910188/docs/DEVELOPER_README.md). Edit the repository source rather than the Wiki directly.
+> This Wiki page is generated from [docs/DEVELOPER_README.md](https://github.com/napolitano/eurorack-clock-firmware/blob/dee6b1ec0b63da3a6cf94a07d3ead89c437f2d0a/docs/DEVELOPER_README.md). Edit the repository source rather than the Wiki directly.
 
 <!-- Author: Axel Napolitano | License: PolyForm-Noncommercial-1.0.0 -->
 
@@ -210,7 +210,7 @@ SPI is the production display transport. Both profiles use PA5=OLED `CLK`, PA7=O
 ## 12. Windows: upload through DFU
 
 > [!CAUTION]
-> Before connecting the Black Pill USB port, switch the Eurorack system off and preferably unplug CLOCK's Eurorack ribbon cable. Do not power the module from USB and the Eurorack bus at the same time. The user-facing first-install/update/recovery procedure is maintained in [`FIRMWARE_UPDATE.md`](https://github.com/napolitano/eurorack-clock-firmware/blob/e347dbe99fc7d24e1054f530f105b36a60910188/docs/FIRMWARE_UPDATE.md).
+> Before connecting the Black Pill USB port, switch the Eurorack system off and preferably unplug CLOCK's Eurorack ribbon cable. Do not power the module from USB and the Eurorack bus at the same time. The user-facing first-install/update/recovery procedure is maintained in [`FIRMWARE_UPDATE.md`](https://github.com/napolitano/eurorack-clock-firmware/blob/dee6b1ec0b63da3a6cf94a07d3ead89c437f2d0a/docs/FIRMWARE_UPDATE.md).
 
 The project uses a persistence-preserving custom DFU upload command. The ELF is split into the sector-0 boot/vector image and the sectors-3..5 application image; Flash sectors 1 and 2 are never included in either transfer. Do not replace this with PlatformIO's default contiguous `firmware.bin` upload, because that raw image would span and overwrite the persistent A/B sectors.
 
@@ -699,6 +699,25 @@ Confirm the board is actually in DFU mode and visible to the operating system. F
 ### A firmware change passes host coverage but misbehaves electrically
 
 Host coverage is not a substitute for bench verification. Read `docs/TIMING.md` for the software timing contract and use `docs/HIL_TEST_PLAN.md` for gate timing, boot pulses, comparator thresholds, external sync, display-stress timing, and physical bus integrity.
+
+## 30A. VCV Rack Trial-First development
+
+The experimental `vcv/` target is a separate host platform around the real CLOCK runtime. The Rack SDK is intentionally **not** part of this repository. Developers download the pinned SDK independently, keep it outside the source tree and point the Rack build system at it through `RACK_DIR`.
+
+The full procedure is documented in [`VCV_DEVELOPMENT.md`](VCV-Plugin-Development). **Windows is documented first** and explicitly distinguishes PowerShell path verification from the required MSYS2 MinGW 64-bit Rack build shell. It includes:
+
+- Windows-first MSYS2 MinGW64 setup, PowerShell diagnostics, and `RACK_DIR` path conversion;
+- macOS and Linux prerequisites;
+- the pinned Rack SDK 2.6.6 download names;
+- adapter tests that run without Rack;
+- panel-generation checks;
+- `make`, `make dist`, and `make install`;
+- isolated Rack user directories and `log.txt`;
+- package-content inspection;
+- manual Trial-First smoke tests;
+- the hard Rack-API/licensing boundary.
+
+Do not add the Rack SDK as a submodule, vendor directory or repository artifact. Rack-specific API use belongs only under `vcv/`.
 
 ## 31. GitHub Actions and releases
 

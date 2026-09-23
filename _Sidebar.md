@@ -9,12 +9,40 @@
 - [Manual & Downloads](Manual-and-Downloads)
 - [Roadmap](Roadmap)
 
+### Using CLOCK
+
+- [01 Start here](01-Start-Here)
+- [02 Panel, power and boot](02-Panel-Power-and-Boot)
+- [03 Two-minute quick start](03-Two-Minute-Quick-Start)
+- [04 The control language](04-Control-Language)
+- [05 Read the Performance screen](05-Performance-Screen)
+- [06 Select channels and change functions](06-Select-Channels-and-Functions)
+- [07 Transport and tempo](07-Transport-and-Tempo)
+- [08 Independent channels](08-Independent-Channels)
+- [09 Clock mode](09-Clock-Mode)
+- [10 Euclid mode](10-Euclid-Mode)
+- [11 Sequencer mode](11-Sequencer-Mode)
+- [12 One Clock](12-One-Clock)
+- [13 Grooves and Custom Groove Record](13-Grooves-and-Custom-Groove-Record)
+- [14 Divider Bank](14-Divider-Bank)
+- [15 Settings map](15-Settings-Map)
+- [16 Configurable external inputs](16-Configurable-External-Inputs)
+- [17 Presets, autosave and templates](17-Presets-Autosave-and-Templates)
+- [18 Screensaver and display protection](18-Screensaver-and-Display-Protection)
+- [19 Gate outputs and LEDs](19-Gate-Outputs-and-LEDs)
+- [20 Hidden boot features](20-Hidden-Boot-Features)
+- [21 Practical recipes](21-Practical-Recipes)
+- [22 Troubleshooting](22-Troubleshooting)
+- [23 Firmware installation and updates](23-Firmware-Installation-and-Updates)
+- [24 Technical status and specifications](24-Technical-Status-and-Specifications)
+
 ### Engineering
 
 - [Architecture](Architecture)
 - [Timing](Timing)
 - [Configuration](Configuration)
 - [Simulator](Simulator)
+- [VCV Rack Trial First](VCV-Rack-Trial-First)
 
 ### Quality
 
@@ -26,6 +54,7 @@
 ### Development
 
 - [Developer Setup](Developer-Setup)
+- [VCV Plugin Development](VCV-Plugin-Development)
 - [Development Workflow](Development-Workflow)
 - [Dependencies](Dependencies)
 - [Documentation Index](Documentation-Index)
