@@ -1,5 +1,5 @@
 > [!NOTE]
-> This Wiki page is generated from [docs/HIL_TEST_PLAN.md](https://github.com/napolitano/eurorack-clock-firmware/blob/8861e12d92106040fd445b0712227bad32f0453f/docs/HIL_TEST_PLAN.md). Edit the repository source rather than the Wiki directly.
+> This Wiki page is generated from [docs/HIL_TEST_PLAN.md](https://github.com/napolitano/eurorack-clock-firmware/blob/46caec58f2ceaa9046d0856aa46e38b7005e1686/docs/HIL_TEST_PLAN.md). Edit the repository source rather than the Wiki directly.
 
 <!-- Author: Axel Napolitano | License: PolyForm-Noncommercial-1.0.0 -->
 
@@ -28,7 +28,7 @@ On every firmware boot, PA4 must be driven HIGH before PB15 is pulsed high -> lo
 
 Host verification currently executes every project-owned production function, executable line, and non-throw decision branch. That proves software-path execution, but it cannot prove analog thresholds, electrical output levels, physical jitter, bus integrity, or boot behavior at the Eurorack jacks.
 
-HIL therefore complements host coverage rather than replacing it. The machine-readable qualification status lives in [`qualification/v1_qualification.json`](https://github.com/napolitano/eurorack-clock-firmware/blob/8861e12d92106040fd445b0712227bad32f0453f/docs/qualification/v1_qualification.json), and objective timing limits are defined in [`qualification/V1_ACCEPTANCE.md`](https://github.com/napolitano/eurorack-clock-firmware/blob/8861e12d92106040fd445b0712227bad32f0453f/docs/qualification/V1_ACCEPTANCE.md). Raw timing captures should be normalized to the repository CSV format in [`qualification/HIL_CAPTURE_FORMAT.md`](https://github.com/napolitano/eurorack-clock-firmware/blob/8861e12d92106040fd445b0712227bad32f0453f/docs/qualification/HIL_CAPTURE_FORMAT.md).
+HIL therefore complements host coverage rather than replacing it. The machine-readable qualification status lives in [`qualification/v1_qualification.json`](https://github.com/napolitano/eurorack-clock-firmware/blob/46caec58f2ceaa9046d0856aa46e38b7005e1686/docs/qualification/v1_qualification.json), and objective timing limits are defined in [`qualification/V1_ACCEPTANCE.md`](https://github.com/napolitano/eurorack-clock-firmware/blob/46caec58f2ceaa9046d0856aa46e38b7005e1686/docs/qualification/V1_ACCEPTANCE.md). Raw timing captures should be normalized to the repository CSV format in [`qualification/HIL_CAPTURE_FORMAT.md`](https://github.com/napolitano/eurorack-clock-firmware/blob/46caec58f2ceaa9046d0856aa46e38b7005e1686/docs/qualification/HIL_CAPTURE_FORMAT.md).
 
 ## 2. Required test equipment
 
@@ -135,6 +135,7 @@ expected timestamps from the same configuration.
 | `HIL-GRV-001` | 120 BPM, x1, `SWING 54`, Amount 50%, Rotate 0 | subtle displacement |
 | `HIL-GRV-002` | 120 BPM, x1, `SWING 66`, Amount 100%, Rotate 0 | triplet-like factory groove |
 | `HIL-GRV-003` | 120 BPM, x1, 4-step Custom `[0, +120, -120, 0]`, Amount 100%, Rotate 0 | extreme signed Custom timing |
+| `HIL-GRV-004` | 120 BPM, 16-step Custom Groove Record, Count-In 4, tap every nominal step with a known external reference | physical TAP-capture latency/jitter and recorded offset fidelity |
 
 **Pass criteria**
 
@@ -143,6 +144,7 @@ expected timestamps from the same configuration.
 - jack-level edge time agrees with the expected scheduler-quantized timestamp within **<= 50 us**;
 - the gate-off safety rule remains intact: a requested pulse may shorten, but must never swallow the following rising edge;
 - repeated pattern cycles do not accumulate phase walk beyond scheduler quantization.
+- for `HIL-GRV-004`, record the physical TAP transition and resulting stored/played gate timing from the same reference; document fixed latency separately from jitter and verify that debounce does not quantize the recorded offsets to 1 ms or 25 ms steps.
 
 ## 6. External SYNC / RST inputs
 

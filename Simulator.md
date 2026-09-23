@@ -1,5 +1,5 @@
 > [!NOTE]
-> This Wiki page is generated from [docs/SIMULATOR.md](https://github.com/napolitano/eurorack-clock-firmware/blob/8861e12d92106040fd445b0712227bad32f0453f/docs/SIMULATOR.md). Edit the repository source rather than the Wiki directly.
+> This Wiki page is generated from [docs/SIMULATOR.md](https://github.com/napolitano/eurorack-clock-firmware/blob/46caec58f2ceaa9046d0856aa46e38b7005e1686/docs/SIMULATOR.md). Edit the repository source rather than the Wiki directly.
 
 <!-- Author: Axel Napolitano | License: PolyForm-Noncommercial-1.0.0 -->
 
@@ -26,9 +26,9 @@ flowchart TB
 
 This makes the simulator useful for UI work, timing regression checks, persistence workflows, long-duration virtual-time tests, and general firmware integration without a connected module.
 
-![CLOCK simulator developer scope](https://github.com/napolitano/eurorack-clock-firmware/raw/8861e12d92106040fd445b0712227bad32f0453f/docs/manual-source/assets/simulator-scope.svg)
+![CLOCK simulator developer scope](https://github.com/napolitano/eurorack-clock-firmware/raw/46caec58f2ceaa9046d0856aa46e38b7005e1686/docs/manual-source/assets/simulator-scope.svg)
 
-![CLOCK simulator power, sync and reset model](https://github.com/napolitano/eurorack-clock-firmware/raw/8861e12d92106040fd445b0712227bad32f0453f/docs/manual-source/assets/power-sync-reset.svg)
+![CLOCK simulator power, sync and reset model](https://github.com/napolitano/eurorack-clock-firmware/raw/46caec58f2ceaa9046d0856aa46e38b7005e1686/docs/manual-source/assets/power-sync-reset.svg)
 
 ## What is simulated today
 
@@ -287,7 +287,7 @@ Useful options:
 --no-developer
 ```
 
-This mode uses SDL surfaces/software rendering but **no window or video backend**. It is therefore suitable for CI-generated documentation and visual-regression artifacts. The SDL-enabled CMake build registers a `simulator_headless_screenshot` CTest for this path.
+This mode uses SDL surfaces/software rendering but **no window or video backend**. It is therefore suitable for CI-generated documentation and visual-regression artifacts. The separate manual screenshot generator uses the same production firmware/rendering library without SDL and currently includes the Custom Groove editor plus a live Groove Record frame with the engine-phase playhead; these images are regenerated as part of documentation qualification rather than maintained as hand-drawn mockups. The SDL-enabled CMake build registers a `simulator_headless_screenshot` CTest for this path.
 
 Interactive `F12` captures the current rendered frame as `clock-simulator-screenshot.bmp`.
 

@@ -1,5 +1,5 @@
 > [!NOTE]
-> This Wiki page is generated from [docs/V1_FORWARD_COMPATIBILITY.md](https://github.com/napolitano/eurorack-clock-firmware/blob/8861e12d92106040fd445b0712227bad32f0453f/docs/V1_FORWARD_COMPATIBILITY.md). Edit the repository source rather than the Wiki directly.
+> This Wiki page is generated from [docs/V1_FORWARD_COMPATIBILITY.md](https://github.com/napolitano/eurorack-clock-firmware/blob/46caec58f2ceaa9046d0856aa46e38b7005e1686/docs/V1_FORWARD_COMPATIBILITY.md). Edit the repository source rather than the Wiki directly.
 
 <!-- Author: Axel Napolitano | License: PolyForm-Noncommercial-1.0.0 -->
 
