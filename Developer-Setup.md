@@ -1,5 +1,5 @@
 > [!NOTE]
-> This Wiki page is generated from [docs/DEVELOPER_README.md](https://github.com/napolitano/eurorack-clock-firmware/blob/b26860c326170289b03491feac2836d448a9b9c6/docs/DEVELOPER_README.md). Edit the repository source rather than the Wiki directly.
+> This Wiki page is generated from [docs/DEVELOPER_README.md](https://github.com/napolitano/eurorack-clock-firmware/blob/e347dbe99fc7d24e1054f530f105b36a60910188/docs/DEVELOPER_README.md). Edit the repository source rather than the Wiki directly.
 
 <!-- Author: Axel Napolitano | License: PolyForm-Noncommercial-1.0.0 -->
 
@@ -210,7 +210,7 @@ SPI is the production display transport. Both profiles use PA5=OLED `CLK`, PA7=O
 ## 12. Windows: upload through DFU
 
 > [!CAUTION]
-> Before connecting the Black Pill USB port, switch the Eurorack system off and preferably unplug CLOCK's Eurorack ribbon cable. Do not power the module from USB and the Eurorack bus at the same time. The user-facing first-install/update/recovery procedure is maintained in [`FIRMWARE_UPDATE.md`](https://github.com/napolitano/eurorack-clock-firmware/blob/b26860c326170289b03491feac2836d448a9b9c6/docs/FIRMWARE_UPDATE.md).
+> Before connecting the Black Pill USB port, switch the Eurorack system off and preferably unplug CLOCK's Eurorack ribbon cable. Do not power the module from USB and the Eurorack bus at the same time. The user-facing first-install/update/recovery procedure is maintained in [`FIRMWARE_UPDATE.md`](https://github.com/napolitano/eurorack-clock-firmware/blob/e347dbe99fc7d24e1054f530f105b36a60910188/docs/FIRMWARE_UPDATE.md).
 
 The project uses a persistence-preserving custom DFU upload command. The ELF is split into the sector-0 boot/vector image and the sectors-3..5 application image; Flash sectors 1 and 2 are never included in either transfer. Do not replace this with PlatformIO's default contiguous `firmware.bin` upload, because that raw image would span and overwrite the persistent A/B sectors.
 
@@ -686,7 +686,7 @@ Multiple installations are a common source of confusing package/version behavior
 
 ### `undefined reference to setup` / `loop`
 
-`src/main.cpp` must include `Arduino.h`, and global Arduino `setup()`/`loop()` must keep the framework's expected linkage. Do not move them into a namespace.
+CLOCK no longer uses the Arduino/STM32duino runtime. Seeing a `setup()` / `loop()` linker error therefore indicates a stale build directory, an obsolete local configuration, or the wrong PlatformIO framework. Clean the build output and confirm that `platformio.ini` still selects `framework = stm32cube`; do **not** reintroduce `Arduino.h`, `setup()` or `loop()` into the current firmware.
 
 ### Native coverage says `g++` or `gcov` is missing
 
@@ -707,15 +707,15 @@ CI runs automatically on pushes and pull requests. It checks architecture, Pytho
 Release tags must exactly match `src/version.h`:
 
 ```text
-Firmware: 1.0.1
-Tag:      v1.0.1
+Firmware: 1.1.0
+Tag:      v1.1.0
 ```
 
 Prerelease tags containing `-` are published as GitHub prereleases.
 
 Release preparation freezes two human-authored sources: the versioned ODT manual and `docs/releases/<version>/RELEASE_SUMMARY.md`. The summary is intentionally user-facing; `CHANGELOG.md` remains the detailed engineering history.
 
-`scripts/package_release.py firmware` turns each release ELF into a persistence-safe sparse DfuSe image with the boot and application Flash elements only. The default BEATKNECHT build is `clock-v<version>-stm32f401cc.dfu`; the Pixel Raid, Formula 1, Breakout, and Egg Journey builds add the corresponding variant suffix before `.dfu`. `finalize` adds the versioned ODT/PDF manual, full changelog, user summary, and SHA256 checksums. The simulator is explicitly excluded from release assets. A future VCV Rack build can publish versioned packages through `dist/vcv/`.
+`scripts/package_release.py firmware` turns each release ELF into a persistence-safe sparse DfuSe image with the boot and application Flash elements only. Release filenames are `eurorack-clock-firmware-<flavor>-<version>.dfu` for `default`, `pixel-raid`, `formula-1`, `breakout`, and `egg-journey`. `finalize` adds the versioned ODT/PDF manual, full changelog, user summary, generated release notes, project/manual licenses, third-party notices, build provenance, and SHA-256/MD5 manifests. The simulator is explicitly excluded from release assets. A future VCV Rack build can publish versioned packages through `dist/vcv/`.
 
 ## 32. Recommended first-day validation
 

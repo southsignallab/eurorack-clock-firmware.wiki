@@ -1,5 +1,5 @@
 > [!NOTE]
-> This Wiki page is generated from [docs/ARCHITECTURE.md](https://github.com/napolitano/eurorack-clock-firmware/blob/b26860c326170289b03491feac2836d448a9b9c6/docs/ARCHITECTURE.md). Edit the repository source rather than the Wiki directly.
+> This Wiki page is generated from [docs/ARCHITECTURE.md](https://github.com/napolitano/eurorack-clock-firmware/blob/e347dbe99fc7d24e1054f530f105b36a60910188/docs/ARCHITECTURE.md). Edit the repository source rather than the Wiki directly.
 
 <!-- Author: Axel Napolitano | License: PolyForm-Noncommercial-1.0.0 -->
 
@@ -261,7 +261,7 @@ The DFU upload helper emits separated firmware regions so ordinary firmware upda
 
 ## Configurable external-input boundary
 
-The engine-side clock/reset/transport input semantics and interrupt-driven digital capture boundary are implemented and simulator/host-testable. The final Rev 1 pin map still routes the physical SYNC-net comparator to PA8 and the RST-net comparator to PA9; current 1.1 firmware assigns musical roles only after capture:
+The engine-side clock/reset/transport input semantics and interrupt-driven digital capture boundary are implemented and simulator/host-testable. The final Rev 1 pin map still routes the physical SYNC-net comparator to PA8 and the RST-net comparator to PA9; firmware 1.1.0 assigns musical roles only after capture:
 
 ```mermaid
 flowchart LR
