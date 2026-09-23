@@ -1,5 +1,5 @@
 > [!NOTE]
-> This Wiki page is generated from [docs/TIMING.md](https://github.com/napolitano/eurorack-clock-firmware/blob/46caec58f2ceaa9046d0856aa46e38b7005e1686/docs/TIMING.md). Edit the repository source rather than the Wiki directly.
+> This Wiki page is generated from [docs/TIMING.md](https://github.com/napolitano/eurorack-clock-firmware/blob/b26860c326170289b03491feac2836d448a9b9c6/docs/TIMING.md). Edit the repository source rather than the Wiki directly.
 
 <!-- Author: Axel Napolitano | License: PolyForm-Noncommercial-1.0.0 -->
 
@@ -38,6 +38,10 @@ The current baseline timestamps conditioned comparator edges through GPIO EXTI; 
 Groove is a deterministic timing layer on the existing master timeline, not a second clock. Factory Groove presets and named Custom Grooves ultimately resolve to bounded per-step offsets. `AMOUNT` scales the stored offset and `ROTATE` changes which stored step is applied to the current event. In Independent mode the owning channel supplies the Groove; One Clock uses one shared Groove; Divider Bank bypasses Groove entirely. One Clock Humanize remains a separate deterministic per-output displacement and is not folded into stored Groove data.
 
 Custom Groove offsets are signed and represented relative to the nominal step interval. The engine clamps effective event positions so timestamps remain monotonic and a marker cannot overtake the preceding or following event. Gate-off scheduling is still bounded against the resulting effective interval, so deep Groove cannot create a rising-edge/gate-off inversion. Straight timing, classic Swing and Groove therefore share the same scheduler invariants.
+
+### Swing, Groove, and Humanize are distinct layers
+
+Classic Swing is an alternating long/short displacement. Groove is a repeating deterministic per-step pattern with Amount and Rotate, including signed early/late offsets for Custom Grooves. Humanize is a separate One Clock-only deterministic per-output displacement and is never serialized into Groove data. The engine applies Swing + Groove shaping before Humanize, then bounds the effective result so event order and the scheduler-quantum safety margin are preserved.
 
 `GROOVE → RECORD` captures the front-panel TAP button against the live Q32 musical position. The physical button layer preserves the original press timestamp before debounce; after the press is validated, the recorder uses that high-resolution timestamp instead of the later debounced foreground time. TAP is consumed by the recorder and is not sent to Tap Tempo while the Record screen is active.
 
