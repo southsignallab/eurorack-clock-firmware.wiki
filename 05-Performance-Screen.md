@@ -1,5 +1,5 @@
 > [!NOTE]
-> This Wiki page is generated from [docs/user-guide/05-performance-screen.md](https://github.com/napolitano/eurorack-clock-firmware/blob/dee6b1ec0b63da3a6cf94a07d3ead89c437f2d0a/docs/user-guide/05-performance-screen.md). Edit the repository source rather than the Wiki directly.
+> This Wiki page is generated from [docs/user-guide/05-performance-screen.md](https://github.com/napolitano/eurorack-clock-firmware/blob/0d1e051d4d27f9652cbb3e0df34538300be7120b/docs/user-guide/05-performance-screen.md). Edit the repository source rather than the Wiki directly.
 
 <!-- Author: Axel Napolitano | License: PolyForm-Noncommercial-1.0.0 -->
 
@@ -7,7 +7,7 @@
 
 The Performance screen is deliberately sparse. It keeps the information required while playing visible and moves configuration detail into contextual pages.
 
-![Independent Clock performance screen while playing: master badge, selected channel and Clock pictogram, 4/4 meter, PLAY state, centered BPM, and only relevant non-default timing modifiers.](https://github.com/napolitano/eurorack-clock-firmware/raw/dee6b1ec0b63da3a6cf94a07d3ead89c437f2d0a/docs/manual-source/assets/performance-independent-clock-play.png)
+![Independent Clock performance screen while playing: master badge, selected channel and Clock pictogram, 4/4 meter, PLAY state, centered BPM, and only relevant non-default timing modifiers.](https://github.com/napolitano/eurorack-clock-firmware/raw/0d1e051d4d27f9652cbb3e0df34538300be7120b/docs/manual-source/assets/performance-independent-clock-play.png)
 
 The header shows:
 
@@ -24,19 +24,19 @@ Clock uses the larger BPM role. Euclid and Sequencer use a smaller tempo role be
 
 ### Euclid performance view
 
-![Independent Euclid performance screen while playing, with a live step strip along the bottom: filled cells are hits, outlined cells are rests, and the underline marks the current step.](https://github.com/napolitano/eurorack-clock-firmware/raw/dee6b1ec0b63da3a6cf94a07d3ead89c437f2d0a/docs/manual-source/assets/performance-independent-euclid-play.png)
+![Independent Euclid performance screen while playing, with a live step strip along the bottom: filled cells are hits, outlined cells are rests, and the underline marks the current step.](https://github.com/napolitano/eurorack-clock-firmware/raw/0d1e051d4d27f9652cbb3e0df34538300be7120b/docs/manual-source/assets/performance-independent-euclid-play.png)
 
 The strip is rendered from the same Euclidean pattern data used by the scheduler, so the display is not a decorative approximation of the rhythm.
 
 ### Sequencer performance view
 
-![Independent 64-step Sequencer performance screen while playing, with the active 16-step gate block and a lower block indicator showing which 16-step segment of the longer pattern is active.](https://github.com/napolitano/eurorack-clock-firmware/raw/dee6b1ec0b63da3a6cf94a07d3ead89c437f2d0a/docs/manual-source/assets/performance-independent-sequencer-play.png)
+![Independent 64-step Sequencer performance screen while playing, with the active 16-step gate block and a lower block indicator showing which 16-step segment of the longer pattern is active.](https://github.com/napolitano/eurorack-clock-firmware/raw/0d1e051d4d27f9652cbb3e0df34538300be7120b/docs/manual-source/assets/performance-independent-sequencer-play.png)
 
 For lengths above 16 steps, the lowest display rows show the active 16-step block. A 64-step sequence therefore exposes four logical display segments.
 
 ### STOP
 
-![Independent Clock performance screen in STOP, with transport stopped and no beat animation.](https://github.com/napolitano/eurorack-clock-firmware/raw/dee6b1ec0b63da3a6cf94a07d3ead89c437f2d0a/docs/manual-source/assets/performance-independent-clock-stop.png)
+![Independent Clock performance screen in STOP, with transport stopped and no beat animation.](https://github.com/napolitano/eurorack-clock-firmware/raw/0d1e051d4d27f9652cbb3e0df34538300be7120b/docs/manual-source/assets/performance-independent-clock-stop.png)
 
 With factory display preferences, STOP-mode inactivity starts the configured screensaver after 2 minutes, dims the OLED after 5 minutes, and powers the OLED panel off after 10 minutes. Any front-panel interaction or conditioned SYNC/RST transition wakes it immediately.
 

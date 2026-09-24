@@ -1,5 +1,5 @@
 > [!NOTE]
-> This Wiki page is generated from [docs/user-guide/11-sequencer-mode.md](https://github.com/napolitano/eurorack-clock-firmware/blob/dee6b1ec0b63da3a6cf94a07d3ead89c437f2d0a/docs/user-guide/11-sequencer-mode.md). Edit the repository source rather than the Wiki directly.
+> This Wiki page is generated from [docs/user-guide/11-sequencer-mode.md](https://github.com/napolitano/eurorack-clock-firmware/blob/0d1e051d4d27f9652cbb3e0df34538300be7120b/docs/user-guide/11-sequencer-mode.md). Edit the repository source rather than the Wiki directly.
 
 <!-- Author: Axel Napolitano | License: PolyForm-Noncommercial-1.0.0 -->
 
@@ -7,7 +7,7 @@
 
 Each Sequencer channel stores a binary gate pattern of up to 64 steps. The active sequence length is 1–64 steps.
 
-![Sequencer editor showing one 16-step page of the 64-step binary gate pattern with a movable cursor and gate/rest states.](https://github.com/napolitano/eurorack-clock-firmware/raw/dee6b1ec0b63da3a6cf94a07d3ead89c437f2d0a/docs/manual-source/assets/sequencer-editor.png)
+![Sequencer editor showing one 16-step page of the 64-step binary gate pattern with a movable cursor and gate/rest states.](https://github.com/napolitano/eurorack-clock-firmware/raw/0d1e051d4d27f9652cbb3e0df34538300be7120b/docs/manual-source/assets/sequencer-editor.png)
 
 The editor is divided into four possible pages:
 

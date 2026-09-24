@@ -1,5 +1,5 @@
 > [!NOTE]
-> This Wiki page is generated from [docs/user-guide/15-settings-map.md](https://github.com/napolitano/eurorack-clock-firmware/blob/dee6b1ec0b63da3a6cf94a07d3ead89c437f2d0a/docs/user-guide/15-settings-map.md). Edit the repository source rather than the Wiki directly.
+> This Wiki page is generated from [docs/user-guide/15-settings-map.md](https://github.com/napolitano/eurorack-clock-firmware/blob/0d1e051d4d27f9652cbb3e0df34538300be7120b/docs/user-guide/15-settings-map.md). Edit the repository source rather than the Wiki directly.
 
 <!-- Author: Axel Napolitano | License: PolyForm-Noncommercial-1.0.0 -->
 
@@ -7,7 +7,7 @@
 
 Hold **TAP** and press the encoder from Performance to open the root Settings tree. The root is organized by scope rather than by implementation detail.
 
-<p align="center"><img src="https://github.com/napolitano/eurorack-clock-firmware/raw/dee6b1ec0b63da3a6cf94a07d3ead89c437f2d0a/docs/manual-source/assets/settings-root.png" alt="CLOCK root Settings menu." width="360"></p>
+<p align="center"><img src="https://github.com/napolitano/eurorack-clock-firmware/raw/0d1e051d4d27f9652cbb3e0df34538300be7120b/docs/manual-source/assets/settings-root.png" alt="CLOCK root Settings menu." width="360"></p>
 
 | Root item | Contains / does |
 | --- | --- |
@@ -21,7 +21,7 @@ Hold **TAP** and press the encoder from Performance to open the root Settings tr
 
 GENERAL SETTINGS contains values shared by the whole device, not one output channel. `CLOCK` here means the **master clock configuration**, not the Independent channel mode named CLOCK.
 
-<p align="center"><img src="https://github.com/napolitano/eurorack-clock-firmware/raw/dee6b1ec0b63da3a6cf94a07d3ead89c437f2d0a/docs/manual-source/assets/settings-general.png" alt="General Settings menu with Clock, Inputs, Screensaver, Diagnostics and Hardware." width="360"></p>
+<p align="center"><img src="https://github.com/napolitano/eurorack-clock-firmware/raw/0d1e051d4d27f9652cbb3e0df34538300be7120b/docs/manual-source/assets/settings-general.png" alt="General Settings menu with Clock, Inputs, Screensaver, Diagnostics and Hardware." width="360"></p>
 
 | Page | Scope |
 | --- | --- |
@@ -33,7 +33,7 @@ GENERAL SETTINGS contains values shared by the whole device, not one output chan
 
 ### CLOCK — tempo, meter and Pre-Count
 
-<p align="center"><img src="https://github.com/napolitano/eurorack-clock-firmware/raw/dee6b1ec0b63da3a6cf94a07d3ead89c437f2d0a/docs/manual-source/assets/settings-master.png" alt="Master CLOCK settings page with BPM limits, meter and Pre-Count." width="360"></p>
+<p align="center"><img src="https://github.com/napolitano/eurorack-clock-firmware/raw/0d1e051d4d27f9652cbb3e0df34538300be7120b/docs/manual-source/assets/settings-master.png" alt="Master CLOCK settings page with BPM limits, meter and Pre-Count." width="360"></p>
 
 | Setting | Meaning |
 | --- | --- |
@@ -55,7 +55,7 @@ One Clock exposes shared **TIMING** (rate, Swing, Groove, Humanize) and **OUTPUT
 
 Long read-only information is shortened with `...` in the row and can be opened in full. The license page is the canonical example: `CORE LIC` may display a truncated `BSD-3-Cl...` row while preserving the complete identifier in the full-value view.
 
-<p align="center"><img src="https://github.com/napolitano/eurorack-clock-firmware/raw/dee6b1ec0b63da3a6cf94a07d3ead89c437f2d0a/docs/manual-source/assets/settings-licenses.png" alt="License information page showing CORE LIC overflow." width="360"></p>
+<p align="center"><img src="https://github.com/napolitano/eurorack-clock-firmware/raw/0d1e051d4d27f9652cbb3e0df34538300be7120b/docs/manual-source/assets/settings-licenses.png" alt="License information page showing CORE LIC overflow." width="360"></p>
 
 `PHASE RESET` is non-destructive. `FACTORY RESET`, by contrast, is the final guarded INFO action and clears CURRENT, named presets and score data before restoring factory configuration.
 
