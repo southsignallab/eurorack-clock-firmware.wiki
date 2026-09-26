@@ -1,5 +1,5 @@
 > [!NOTE]
-> This Wiki page is generated from [docs/user-guide/21-practical-recipes.md](https://github.com/napolitano/eurorack-clock-firmware/blob/def2013102ac411f1f7196df4b947631ac200228/docs/user-guide/21-practical-recipes.md). Edit the repository source rather than the Wiki directly.
+> This Wiki page is generated from [docs/user-guide/21-practical-recipes.md](https://github.com/napolitano/eurorack-clock-firmware/blob/f44462879728609f6816ca035c7dc28e985c0e03/docs/user-guide/21-practical-recipes.md). Edit the repository source rather than the Wiki directly.
 
 <!-- Author: Axel Napolitano | License: PolyForm-Noncommercial-1.0.0 -->
 

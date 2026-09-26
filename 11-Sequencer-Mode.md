@@ -1,5 +1,5 @@
 > [!NOTE]
-> This Wiki page is generated from [docs/user-guide/11-sequencer-mode.md](https://github.com/napolitano/eurorack-clock-firmware/blob/def2013102ac411f1f7196df4b947631ac200228/docs/user-guide/11-sequencer-mode.md). Edit the repository source rather than the Wiki directly.
+> This Wiki page is generated from [docs/user-guide/11-sequencer-mode.md](https://github.com/napolitano/eurorack-clock-firmware/blob/f44462879728609f6816ca035c7dc28e985c0e03/docs/user-guide/11-sequencer-mode.md). Edit the repository source rather than the Wiki directly.
 
 <!-- Author: Axel Napolitano | License: PolyForm-Noncommercial-1.0.0 -->
 
@@ -7,13 +7,13 @@
 
 The current post-1.1 development Sequencer stores **eight patterns (P1–P8) per channel**, each with an active length of **1–128 steps**. The selected pattern slot is persistent.
 
-![Sequencer 2.0 editor showing the eight-step viewport, timing grid, expression symbols, independent edit cursor and playback head.](https://github.com/napolitano/eurorack-clock-firmware/raw/def2013102ac411f1f7196df4b947631ac200228/docs/manual-source/assets/sequencer-editor.png)
+![Sequencer 2.0 editor showing the eight-step viewport, timing grid, expression symbols, independent edit cursor and playback head.](https://github.com/napolitano/eurorack-clock-firmware/raw/f44462879728609f6816ca035c7dc28e985c0e03/docs/manual-source/assets/sequencer-editor.png)
 
 `SEQUENCER` opens with **EDITOR** as the first item, followed by `PATTERN`, `LENGTH`, `ROTATE`, `MODE`, and `LOOP`.
 
 The editor shows eight steps at a time. Turning the encoder moves the edit cursor through the complete pattern; crossing an eight-step boundary changes the viewport automatically. The page indicator at the bottom always describes the **editor viewport**, not the currently playing page.
 
-The grid deliberately omits step numbers. Every four-step beat boundary uses a longer tick and solid vertical line; intermediate step boundaries use shorter ticks and dotted lines. This leaves the gate pattern and expression state readable on the 128×64 display.
+The grid deliberately omits per-step numbers. Every four-step beat boundary uses a longer tick and solid vertical line and shows its beat number; intermediate step boundaries use shorter ticks and dotted lines. Gate cells are centered between those boundaries. This leaves the gate pattern and expression state readable on the 128×64 display.
 
 Inside the editor:
 
@@ -27,14 +27,14 @@ Inside the editor:
 
 Per-step expression is sparse and optional:
 
-- **Probability**: `%` marks an explicit override; only the selected step shows the numeric percentage, avoiding overlapping values across the grid;
+- **Probability**: `%` marks a non-selected explicit override; on the selected step the compact numeric value replaces `%` in the same position instead of appearing in the header;
 - **Gate / Duty**: short trigger, relative-duty and fixed gate-length overrides are available; DEFAULT inherits the channel gate setting;
-- **Tie**: a connection line shows a continuous gate into the next deterministic active step;
-- **Ratchet**: 2–4 substeps are shown as one row of dots; 5–8 use two rows, with four dots on the first row and the remaining dots on the second. Probability and Ratchet may be combined.
+- **Tie**: a continuous horizontal bridge joins the current gate cell directly to the next deterministic gate cell;
+- **Ratchet**: 2–4 substeps are shown as one row of dots; 5–8 use two rows, with four dots on the first row and the remaining dots on the second. Ratchet sits above Probability so both attributes remain grouped with the same step. Probability and Ratchet may be combined.
 
 Tie and Ratchet are mutually exclusive because one requests continuous HIGH while the other requests repeated bounded sub-events. Tie is unavailable in RANDOM direction because a random next step does not define deterministic adjacency.
 
-The lower status area shows the selected step/length, channel rate, a direction pictogram (`FORWARD`, `REVERSE`, `PINGPONG`, or `RANDOM`) and a separate `LOOP`/`ONCE` pictogram.
+The lower status area shows the selected step/length, channel rate and only the traversal-direction pictogram (`FORWARD`, `REVERSE`, `PINGPONG`, or `RANDOM`). `LOOP / ONCE` remains editable in Sequencer settings and is not duplicated in the live editor.
 
 Pattern Operations provide pattern-wide transforms such as invert/clear/fill and copy/paste. Rate, Swing and Groove remain shared channel-timing controls. At `×1`, Sequencer steps use the established sixteenth-note grid, so 16 steps span one 4/4 bar. Per-step microtiming is deliberately not duplicated here: deterministic displacement belongs to Swing/Groove.
 
