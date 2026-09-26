@@ -1,5 +1,5 @@
 > [!NOTE]
-> This Wiki page is generated from [test/README.md](https://github.com/napolitano/eurorack-clock-firmware/blob/0d1e051d4d27f9652cbb3e0df34538300be7120b/test/README.md). Edit the repository source rather than the Wiki directly.
+> This Wiki page is generated from [test/README.md](https://github.com/napolitano/eurorack-clock-firmware/blob/def2013102ac411f1f7196df4b947631ac200228/test/README.md). Edit the repository source rather than the Wiki directly.
 
 <!-- Author: Axel Napolitano | License: PolyForm-Noncommercial-1.0.0 -->
 
@@ -11,22 +11,23 @@
 pio test -e native
 ```
 
-This is the developer-facing Native entry point. The suite deliberately makes timing, musical behavior, persistence, UI, and physical-control contracts visible instead of presenting only the 44-case mathematical core. PlatformIO executes eleven conventionally named suites:
+This is the developer-facing Native entry point. The suite deliberately makes timing, musical behavior, persistence, UI, and physical-control contracts visible instead of presenting only the 44-case mathematical core. PlatformIO executes twelve conventionally named suites:
 
 | Suite | Named cases | What it proves |
 | --- | ---: | --- |
 | `test_clock_core` | 44 | hardware-independent clock mathematics and exhaustive invariants |
-| `test_realtime` | 28 | deterministic scheduler/GPIO/SYNC/RST integration and stress behavior |
+| `test_realtime` | 35 | deterministic scheduler/GPIO/SYNC/RST integration, bounded Sequencer step-expression gates and stress behavior |
 | `test_sync_behavior` | 116 | exact/changing external clocks plus configurable INPUT 1/2 roles (SYNC/RESET/RUN/START/STOP/RESTART/TAP), role reassignment, RUN baselining, jitter/glitches/loss, PPQN/edge semantics and nominal analogue-front-end behavior |
-| `test_swing` | 39 | Swing/Groove mathematics, exhaustive Custom-Groove sweeps, TAP Recorder capture/Count-In/One-Shot/Endless behavior, and observable engine timing invariants |
+| `test_sequencer2` | 20 | Sequencer 2.0 128-step pattern model, traversal/loop modes, bank migration and sparse Probability/Gate/Tie/Ratchet persistence/defensive boundaries |
+| `test_swing` | 40 | Swing/Groove mathematics, exhaustive Custom-Groove sweeps, TAP Recorder capture/Count-In/One-Shot/Endless behavior, and observable engine timing invariants |
 | `test_humanize` | 12 | deterministic One Clock timing displacement, bounds, repeatability and isolation |
 | `test_tap_tempo` | 24 | tap estimator acquisition, rolling average, clamps, invalid intervals, jitter and timestamp wrap |
 | `test_controls` | 51 | TIM4 encoder quadrature, detent-phase recovery after missed/coalesced transitions and encoder-push phase shifts, first-detent and immediate direction-reversal behavior, NORMAL/REVERSED direction mapping, fast-turn backlog/drain and saturation, debounce, bounce, hold and simultaneous button behavior |
-| `test_settings` | 88 | settings boundaries, configurable inputs, grouped channel settings, Groove Editor/Recorder menus, Custom Groove slot management, Info overflow/popover, device preferences and invalid-input invariants |
+| `test_settings` | 89 | settings boundaries, configurable inputs, grouped channel settings, Groove Editor/Recorder menus, Custom Groove slot management, Info overflow/popover, device preferences and invalid-input invariants |
 | `test_screensavers` | 19 | all screensaver renderers, deterministic/rewind behavior and long frame sweeps |
 | `test_easter_eggs` | 36 | intro launch gating, reset state, output safety and game-specific controls |
 | `test_host_firmware` | 39 | complete firmware/UI/HAL/persistence behavior, Groove Editor/Record workflows, schema migrations and framebuffer/navigation contracts using deterministic host fakes |
-| **Total** | **496** | public Native inventory |
+| **Total** | **525** | public Native inventory |
 
 The default Native configuration executes more than **433,000 assertions**. `scripts/check_test_inventory.py` enforces the visible-suite inventory contract so a broad test-count increase cannot hide a regression in one focused suite.
 
@@ -84,6 +85,18 @@ Compiler branches:   5640 / 7322   77.03% (informational)
 ```
 
 The hard gates remain >=95% executable lines, >=95% functions and >=90% non-throw decision branches.
+
+For change-local analysis, the same runner also exposes focused coverage slices without pretending that a partial run replaces the repository-wide gate:
+
+```bash
+python scripts/run_host_tests.py --focus swing
+python scripts/run_host_tests.py --focus sync
+python scripts/run_host_tests.py --focus swing --source src/engine/clock_engine_timing.cpp
+```
+
+Available focuses are `core`, `realtime`, `sync`, `swing`, `settings`, `controls`, `screensavers`, and `easter-eggs`. Focus reports are diagnostic only and are written as `coverage/focus_<name>_coverage.{txt,json}`. `--source` can be repeated to restrict the report to the exact production files changed in a patch. Full CI/release quality gates continue to use the unfiltered repository-wide run.
+
+The three largest Native suites are physically split into themed include fragments under their local `cases/` directories. The suite runner and `RUN_TEST` registration remain centralized, preserving one deterministic translation unit per PlatformIO suite while keeping persistence, timing, rendering, UI/game and input-role cases in readable files.
 
 The script writes `coverage/full_coverage.txt` and `coverage/full_coverage.json`. The configured coverage thresholds are hard gates; uncovered production functions, lines, and non-throw decisions remain listed in the report.
 

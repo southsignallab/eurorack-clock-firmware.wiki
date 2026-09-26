@@ -1,5 +1,5 @@
 > [!NOTE]
-> This Wiki page is generated from [docs/SIMULATOR.md](https://github.com/napolitano/eurorack-clock-firmware/blob/0d1e051d4d27f9652cbb3e0df34538300be7120b/docs/SIMULATOR.md). Edit the repository source rather than the Wiki directly.
+> This Wiki page is generated from [docs/SIMULATOR.md](https://github.com/napolitano/eurorack-clock-firmware/blob/def2013102ac411f1f7196df4b947631ac200228/docs/SIMULATOR.md). Edit the repository source rather than the Wiki directly.
 
 <!-- Author: Axel Napolitano | License: PolyForm-Noncommercial-1.0.0 -->
 
@@ -26,9 +26,9 @@ flowchart TB
 
 This makes the simulator useful for UI work, timing regression checks, persistence workflows, long-duration virtual-time tests, and general firmware integration without a connected module.
 
-![CLOCK simulator developer scope](https://github.com/napolitano/eurorack-clock-firmware/raw/0d1e051d4d27f9652cbb3e0df34538300be7120b/docs/manual-source/assets/simulator-scope.svg)
+![CLOCK simulator developer scope](https://github.com/napolitano/eurorack-clock-firmware/raw/def2013102ac411f1f7196df4b947631ac200228/docs/manual-source/assets/simulator-scope.svg)
 
-![CLOCK simulator power, sync and reset model](https://github.com/napolitano/eurorack-clock-firmware/raw/0d1e051d4d27f9652cbb3e0df34538300be7120b/docs/manual-source/assets/power-sync-reset.svg)
+![CLOCK simulator power, sync and reset model](https://github.com/napolitano/eurorack-clock-firmware/raw/def2013102ac411f1f7196df4b947631ac200228/docs/manual-source/assets/power-sync-reset.svg)
 
 ## What is simulated today
 
@@ -40,7 +40,7 @@ This makes the simulator useful for UI work, timing regression checks, persisten
 - logical gate-output mute state;
 - the real 20 kHz scheduler callback;
 - all CLOCK, EUCLID, SEQUENCER, OFF, One Clock, and Divider Bank logic;
-- current settings, eight preset slots, and the arcade leaderboards through the durable 8192-byte host persistence image;
+- current settings, eight preset slots, arcade leaderboards, and the post-1.1 Sequencer-2.0 pattern-bank extension through the durable 12288-byte development host image, while still accepting prior 8192-byte/4096-byte images;
 - screensaver/dim/display-off behavior;
 - accelerated virtual time at 1×, 4×, or 16×;
 - a scrolling developer oscilloscope with rising-edge counters, engine-phase-locked musical reference lines, and fixed 0.5 / 1 / 2 / 4 / 8 / 16 / 32 second visible spans;

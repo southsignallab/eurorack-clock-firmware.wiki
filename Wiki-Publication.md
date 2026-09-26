@@ -1,11 +1,11 @@
 > [!NOTE]
-> This Wiki page is generated from [docs/WIKI.md](https://github.com/napolitano/eurorack-clock-firmware/blob/0d1e051d4d27f9652cbb3e0df34538300be7120b/docs/WIKI.md). Edit the repository source rather than the Wiki directly.
+> This Wiki page is generated from [docs/WIKI.md](https://github.com/napolitano/eurorack-clock-firmware/blob/def2013102ac411f1f7196df4b947631ac200228/docs/WIKI.md). Edit the repository source rather than the Wiki directly.
 
 <!-- Author: Axel Napolitano | License: PolyForm-Noncommercial-1.0.0 -->
 
 # GitHub Wiki Publication
 
-The GitHub Wiki is a **generated publication surface**, not a second documentation source. Canonical content stays in the repository and is transformed by [`scripts/build_wiki.py`](https://github.com/napolitano/eurorack-clock-firmware/blob/0d1e051d4d27f9652cbb3e0df34538300be7120b/scripts/build_wiki.py). The [`Publish Wiki`](https://github.com/napolitano/eurorack-clock-firmware/blob/0d1e051d4d27f9652cbb3e0df34538300be7120b/.github/workflows/wiki.yml) workflow rebuilds the Wiki after every push that reaches the repository default branch and can also be run manually.
+The GitHub Wiki is a **generated publication surface**, not a second documentation source. Canonical content stays in the repository and is transformed by [`scripts/build_wiki.py`](https://github.com/napolitano/eurorack-clock-firmware/blob/def2013102ac411f1f7196df4b947631ac200228/scripts/build_wiki.py). The [`Publish Wiki`](https://github.com/napolitano/eurorack-clock-firmware/blob/def2013102ac411f1f7196df4b947631ac200228/.github/workflows/wiki.yml) workflow rebuilds the Wiki after every push that reaches the repository default branch and can also be run manually.
 
 ## Generated structure
 
@@ -16,7 +16,7 @@ The generator publishes a curated hierarchy instead of blindly copying every Mar
 - Architecture, Timing, Configuration, Simulator, and VCV Rack Trial First;
 - Native Tests, Test Coverage, HIL Qualification, and V1 Forward Compatibility;
 - Developer Setup, VCV Plugin Development, Development Workflow, Dependencies, and Documentation Index;
-- Licensing, Project Identity, Contributing, and Security.
+- Support CLOCK, Licensing, Project Identity, Contributing, and Security.
 
 The chapter-oriented repository source lives in `docs/user-guide/`. `docs/USER_GUIDE.md` remains the consolidated operating-reference view, but the generated Wiki uses the split chapter set so its navigation follows the same mental model as the ODT/PDF manual instead of presenting one very long page.
 

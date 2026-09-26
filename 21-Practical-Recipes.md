@@ -1,5 +1,5 @@
 > [!NOTE]
-> This Wiki page is generated from [docs/user-guide/21-practical-recipes.md](https://github.com/napolitano/eurorack-clock-firmware/blob/0d1e051d4d27f9652cbb3e0df34538300be7120b/docs/user-guide/21-practical-recipes.md). Edit the repository source rather than the Wiki directly.
+> This Wiki page is generated from [docs/user-guide/21-practical-recipes.md](https://github.com/napolitano/eurorack-clock-firmware/blob/def2013102ac411f1f7196df4b947631ac200228/docs/user-guide/21-practical-recipes.md). Edit the repository source rather than the Wiki directly.
 
 <!-- Author: Axel Napolitano | License: PolyForm-Noncommercial-1.0.0 -->
 
@@ -26,13 +26,13 @@
 4. Use **ROTATE** to place the hits.
 5. Add **PROBABILITY** only if controlled omissions are wanted.
 
-### A 64-step gate phrase
+### An expressive 64-step gate phrase
 
-1. Choose **Sequencer**.
-2. Set `LENGTH = 64`.
-3. Open **EDITOR**.
-4. Use PLAY/TAP to move forward/back through the four 16-step pages.
-5. Toggle gates with encoder presses.
+1. Choose **Sequencer** and open **EDITOR**.
+2. Set `LENGTH = 64` and choose the required P1–P8 pattern slot.
+3. Turn the encoder through the pattern; the eight-step viewport follows automatically.
+4. Toggle gates with encoder presses. Use TAP + encoder press for Probability, Gate/Duty, Ratchet or Tie on exceptional steps.
+5. Press PLAY to audition without losing the edit cursor; the triangle is the independent playhead.
 6. BACK returns to Sequencer settings.
 
 ### Record a Groove by feel — step by step

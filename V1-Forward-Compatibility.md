@@ -1,5 +1,5 @@
 > [!NOTE]
-> This Wiki page is generated from [docs/V1_FORWARD_COMPATIBILITY.md](https://github.com/napolitano/eurorack-clock-firmware/blob/0d1e051d4d27f9652cbb3e0df34538300be7120b/docs/V1_FORWARD_COMPATIBILITY.md). Edit the repository source rather than the Wiki directly.
+> This Wiki page is generated from [docs/V1_FORWARD_COMPATIBILITY.md](https://github.com/napolitano/eurorack-clock-firmware/blob/def2013102ac411f1f7196df4b947631ac200228/docs/V1_FORWARD_COMPATIBILITY.md). Edit the repository source rather than the Wiki directly.
 
 <!-- Author: Axel Napolitano | License: PolyForm-Noncommercial-1.0.0 -->
 
@@ -80,6 +80,12 @@ Accordingly, 99 slots are **architecturally plausible but not yet release-proven
 - preserve the now-implemented rename/delete/`NO`-cancellation/interrupted-commit regressions when the storage format changes.
 
 If the final groove representation cannot satisfy that budget safely, the slot count must be reduced or the storage architecture changed deliberately; it must not be achieved by weakening the persistence or memory gates.
+
+### Post-1.1 r46 implementation status
+
+Sequencer 2.0 now implements option 4 **experimentally**: the source layout accepts/promotes prior 8-KiB generations to a 12-KiB logical image and places a 2-KiB global 8×8 pattern bank at offset 8192. It does **not** enlarge schema-v12 `ClockState`; legacy 64-bit channel sequences are copied into each channel's P1 slot on first initialization. The active P1-P8 slot is persisted per channel, the production engine consumes the selected 1-128-step pattern directly, and the production UI exposes pattern selection, length, rotation, direction, loop mode and an 8-step viewport editor. Sparse four-byte per-step expression records occupy the following extension area for Probability/Gate/Tie/Ratchet overrides while leaving the final 512 bytes reserved for later Song Mode data.
+
+This source change does not waive the audit gate below. The r46 host aggregate passes 95/95/90 coverage, and migration/CRC/interrupted-commit contracts are tested, but this environment does not contain PlatformIO/the ARM toolchain, so the required real STM32F401 ELF/RAM measurement has **not** been produced here. The 12-KiB configuration therefore remains development-only rather than release-approved.
 
 ## RAM consequence of increasing the logical image
 

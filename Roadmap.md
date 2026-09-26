@@ -1,5 +1,5 @@
 > [!NOTE]
-> This Wiki page is generated from [docs/ROADMAP.md](https://github.com/napolitano/eurorack-clock-firmware/blob/0d1e051d4d27f9652cbb3e0df34538300be7120b/docs/ROADMAP.md). Edit the repository source rather than the Wiki directly.
+> This Wiki page is generated from [docs/ROADMAP.md](https://github.com/napolitano/eurorack-clock-firmware/blob/def2013102ac411f1f7196df4b947631ac200228/docs/ROADMAP.md). Edit the repository source rather than the Wiki directly.
 
 <!-- Author: Axel Napolitano | License: PolyForm-Noncommercial-1.0.0 -->
 
@@ -117,30 +117,41 @@ Definition of done:
 
 ### 1.2.x — Sequencer 2.0
 
-**Goal:** turn the existing 64-step binary trigger pattern into a compact but expressive gate sequencer.
+**Goal:** turn the existing binary trigger pattern into a compact but expressive gate sequencer without turning the 128×64 UI into a miniature DAW.
 
-Planned scope:
+**Implemented in current post-1.1 development (through r47e):**
 
-- probability per step;
-- gate duration per step;
-- relative gate/duty values for tempo-independent musical lengths;
-- short trigger values for percussion-style use;
-- Tie for continuous gates across neighboring active steps;
-- `DEFAULT` inheritance so users only override exceptional steps.
+- compact 1–128-step pattern model using two 64-bit gate words;
+- eight persistent pattern slots per physical channel (64 global pattern records) plus persistent active-slot selection;
+- production-engine playback for `FORWARD`, `REVERSE`, `PINGPONG`, deterministic `RANDOM`, `LOOP` and `ONCE`;
+- compiler-independent pattern-bank records with CRC, coalesced A/B commits and one-way migration of every legacy channel sequence into P1;
+- sparse per-step Probability, Gate/relative Duty, Tie and Ratchet metadata outside repeated `ClockState`;
+- Ratchet 1–8 as bounded sub-events, Probability+Ratchet coexistence, and Tie/Ratchet mutual exclusion;
+- live-edit Tie safety: replacing pattern or metadata releases any currently held tied gate first;
+- eight-step editor viewport across all 128 steps with `EDITOR` as the first Sequencer menu action;
+- timing-grid presentation with solid beat boundaries, dotted step boundaries, independent edit cursor and live playback-head triangle;
+- compact `%`, Tie, Ratchet, direction and LOOP/ONCE visual language plus an edit-page indicator independent from playback position;
+- Pattern Operations and persistent step-expression defensive/corruption tests;
+- development 8-KiB → 12-KiB logical-image migration while preserving the released first 8 KiB byte-for-byte.
 
-Dependencies and constraints:
+Design constraints:
 
-- eight channels × 64 steps means 512 step records, so metadata must be packed and migrated deliberately;
-- large step metadata must not be copied wholesale under interrupt lock;
-- gate length must never consume or erase the next legal rising edge unless Tie explicitly requests continuity.
+- large step metadata remains outside repeated `ClockState` and outside the interrupt-masked `ChannelConfig` copy path;
+- sparse/default step metadata uses fixed four-byte override records; untouched steps consume no record;
+- RANDOM direction is only random step traversal; 1.5 Structured Random/EVOLVE remains a separate feature family;
+- Tie is unavailable for RANDOM traversal and cannot be combined with Ratchet;
+- Ratchets are bounded sub-events and never create recursive event growth;
+- gate length cannot consume or erase the next legal rising edge unless Tie explicitly requests continuity;
+- per-step microtiming is intentionally excluded: deterministic displacement belongs to Swing/Groove, while Humanize remains the separate One Clock stochastic layer.
 
-Definition of done:
+**Still open for the complete 1.2 milestone:**
 
-- all 512 steps round-trip through persistence;
-- per-step probability is deterministic for fixed seed/test fixtures;
-- Tie produces no retrigger at the boundary;
-- changing BPM preserves relative gate semantics;
-- editor remains practical across all four 16-step pages.
+- Song Mode as a global topology peer to Independent / One Clock / Divider Bank, with eight channel columns and row cells selecting `-` or P1–P8;
+- Song arrangement persistence and final CONTINUE/RESTART transition semantics;
+- USB full-device backup/restore transport;
+- real STM32F401 ELF/RAM memory-gate qualification for the 12-KiB logical persistence image.
+
+The completed Sequencer expression/UI path still requires the normal repository-wide coverage/sanitizer gates and, before release approval of the enlarged persistence layout, the target memory proof. Host tests do not substitute for the latter.
 
 ### 1.3.x — Euclid Auto-Fill and Trigger Conditions
 

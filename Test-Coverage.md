@@ -1,11 +1,11 @@
 > [!NOTE]
-> This Wiki page is generated from [docs/TEST_COVERAGE.md](https://github.com/napolitano/eurorack-clock-firmware/blob/0d1e051d4d27f9652cbb3e0df34538300be7120b/docs/TEST_COVERAGE.md). Edit the repository source rather than the Wiki directly.
+> This Wiki page is generated from [docs/TEST_COVERAGE.md](https://github.com/napolitano/eurorack-clock-firmware/blob/def2013102ac411f1f7196df4b947631ac200228/docs/TEST_COVERAGE.md). Edit the repository source rather than the Wiki directly.
 
 <!-- Author: Axel Napolitano | License: PolyForm-Noncommercial-1.0.0 -->
 
 # South Signal Lab CLOCK Test Coverage — stable v1.1.0
 
-The stable-release test policy is repository-wide rather than limited to `clock_core`. `pio test -e native` exposes all 496 named Native cases, while `run_host_tests.py` remains the authoritative variant/sanitizer/coverage matrix.
+The stable-release test policy is repository-wide rather than limited to `clock_core`. Stable 1.1.0 shipped with 497 named Native cases. The current post-1.1 development tree adds the focused `test_sequencer2` suite plus current Sequencer expression/UI and realtime gate regressions for a **525-case** working inventory, while `run_host_tests.py` remains the authoritative variant/sanitizer/coverage matrix.
 
 ## Hard CI gates
 
@@ -36,6 +36,59 @@ Compiler branches:   5640/7322 (77.03%, informational only)
 ```
 
 This is a host-coverage result, not HIL evidence. The 90% decision threshold is unchanged.
+
+Post-1.1 r45 development aggregate after adding the Sequencer 2.0 model/store and 8-KiB migration path:
+
+```text
+Executable lines:   9534/9940 (95.92%)
+Functions:            836/850  (98.35%)
+Decision branches:   5811/6424 (90.46%)
+Compiler branches:   5812/7517 (77.32%, informational only)
+```
+
+The r45 aggregate includes the current focused behavioral suites plus rebuilt SPI/I2C host-firmware variants. It is host evidence only; the enlarged 12-KiB target staging image still requires a real STM32F401 ELF memory-gate result before release approval.
+
+Post-1.1 r46 development aggregate after wiring the active P1-P8 bank into the production engine, adding the 8-step/128-step UI path, the SUPPORT CLOCK page and current support documentation:
+
+```text
+Executable lines:   9800/10236 (95.74%)
+Functions:            852/865   (98.50%)
+Decision branches:   5992/6656 (90.02%)
+Compiler branches:   5993/7795 (76.88%, informational only)
+```
+
+The r46 aggregate passes the unchanged 95/95/90 host gate. The decision-branch margin is deliberately visible and must not be treated as permission to reduce the threshold. Target SRAM/Flash approval for the 12-KiB persistence staging image remains pending a real STM32F401 ELF memory-gate run.
+
+Post-1.1 r47 development adds persistent step expression, live Tie-edit safety and the Sequencer editor redesign. The focused r47d step-store hardening slice brought `sequencer_step_store.cpp` to **99.15% lines / 100.00% functions / 91.62% decision branches**. These are source-narrowed diagnostics, not a replacement for the repository-wide 95/95/90 gate.
+
+The complete r47e aggregate after the editor-grid/playhead redesign, Ratchet 1-8 production regression and additional UI/expression branch coverage is:
+
+```text
+Executable lines:  10479/10980 (95.44%)
+Functions:            898/915   (98.14%)
+Decision branches:   6486/7200 (90.08%)
+Compiler branches:   6487/8456 (76.71%, informational only)
+```
+
+The r47e aggregate passes the unchanged 95/95/90 gate. ASan/UBSan, simulator and VCV adapter qualification remain separate gates; none of these host results substitute for the still-open STM32F401 ELF/RAM memory-gate evidence for the 12-KiB development persistence image.
+
+### Sequencer 2.0 development slice
+
+The post-1.1 Sequencer 2.0 work has its own `--focus sequencer2` slice. The current suite contains 20 named cases; the r45 figures below remain the historical foundation measurements. Source-narrowed r45 measurements for the new files are **98.90% lines / 100.00% functions / 93.65% decision branches** for `src/domain/sequencer_pattern.cpp` and **100.00% / 100.00% / 96.00%** for `src/services/sequencer_pattern_store.cpp`. These are change-local diagnostics; the repository-wide gate remains authoritative.
+
+## Focused change-local coverage
+
+The repository-wide coverage gate remains authoritative. For local work, `scripts/run_host_tests.py --focus <area>` can build only the relevant atomic suite and report coverage only for the production files owned by that area. `--source <project-relative.cpp>` narrows the diagnostic further to one or more changed files. These focused reports are intentionally not hard release gates because a partial suite cannot prove repository-wide coverage.
+
+Examples:
+
+```bash
+python scripts/run_host_tests.py --focus swing
+python scripts/run_host_tests.py --focus sync
+python scripts/run_host_tests.py --focus swing --source src/services/groove_recorder.cpp
+```
+
+This is complementary to the separate hard VCV runtime-adapter coverage gate.
 
 ## VCV Rack adapter coverage
 
@@ -88,7 +141,7 @@ The complete firmware variants compile the real production `.cpp` files against 
 - application boot lifecycle, safe display-failure path, scheduler callback and STM32Cube entry-point/platform-I/O glue
 - all `ClockEngine` public methods and OFF/CLOCK/EUC/SEQ behavior
 - pause/stop, external-loss STOP/FREE behavior, bar progression/wrap and GLOBAL/FREE reset handling
-- all settings mutation pages and sequencer commands, including invalid-index boundary handling; a dedicated 88-case Settings suite also locks down min/max coupling, enum boundaries, SYNC smoothing labels and cross-setting invariants
+- all settings mutation pages and sequencer commands, including invalid-index boundary handling; a dedicated 89-case Settings suite also locks down min/max coupling, enum boundaries, SYNC smoothing labels and cross-setting invariants
 - tap tempo and all factory templates
 - all menu pages, labels, compact formatters and localization fallback
 - performance, pictographic 2×4 channel overview, horizontal centered mode carousel, settings, Clock/Plug/Heartbeat/Acid/Spectrum/Field/Blox/Matrix/Cube Cover/Fractal/Orbit/Make Music/Labyrinth/Starfield/Fireworks screensaver effects, preset overwrite/name-band, templates and sequencer render paths
