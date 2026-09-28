@@ -1,5 +1,5 @@
 > [!NOTE]
-> This Wiki page is generated from [docs/user-guide/06-select-channels-and-functions.md](https://github.com/napolitano/eurorack-clock-firmware/blob/f44462879728609f6816ca035c7dc28e985c0e03/docs/user-guide/06-select-channels-and-functions.md). Edit the repository source rather than the Wiki directly.
+> This Wiki page is generated from [docs/user-guide/06-select-channels-and-functions.md](https://github.com/napolitano/eurorack-clock-firmware/blob/124b7c05f3657d3a552267dc0c9fac7f3a074e4f/docs/user-guide/06-select-channels-and-functions.md). Edit the repository source rather than the Wiki directly.
 
 <!-- Author: Axel Napolitano | License: PolyForm-Noncommercial-1.0.0 -->
 
@@ -7,7 +7,7 @@
 
 In Independent topology, a short encoder push opens the eight-channel overview. All channels remain visible in a 2×4 grid; each tile contains only its number and mode pictogram. The selected tile is fully inverted.
 
-![Independent channel overview showing all eight channels at once in a 2×4 grid, with the selected channel fully inverted.](https://github.com/napolitano/eurorack-clock-firmware/raw/f44462879728609f6816ca035c7dc28e985c0e03/docs/manual-source/assets/channel-overview-independent.png)
+![Independent channel overview showing all eight channels at once in a 2×4 grid, with the selected channel fully inverted.](https://github.com/napolitano/eurorack-clock-firmware/raw/124b7c05f3657d3a552267dc0c9fac7f3a074e4f/docs/manual-source/assets/channel-overview-independent.png)
 
 Turn the encoder to move the highlight. Short press commits the highlighted channel and returns to Performance. Long press opens that channel's settings directly.
 
@@ -15,8 +15,8 @@ One Clock and Divider Bank are global topologies, so their overview deliberately
 
 <table>
 <tr>
-<td align="center"><img src="https://github.com/napolitano/eurorack-clock-firmware/raw/f44462879728609f6816ca035c7dc28e985c0e03/docs/manual-source/assets/channel-overview-one-clock.png" alt="One Clock global overview showing the large One Clock pictogram and mode name." width="256"><br><sub><b>One Clock:</b> one shared configuration drives all outputs.</sub></td>
-<td align="center"><img src="https://github.com/napolitano/eurorack-clock-firmware/raw/f44462879728609f6816ca035c7dc28e985c0e03/docs/manual-source/assets/channel-overview-divider-bank.png" alt="Divider Bank global overview showing the large Divider Bank pictogram and mode name." width="256"><br><sub><b>Divider Bank:</b> one source feeds the eight fixed divider outputs.</sub></td>
+<td align="center"><img src="https://github.com/napolitano/eurorack-clock-firmware/raw/124b7c05f3657d3a552267dc0c9fac7f3a074e4f/docs/manual-source/assets/channel-overview-one-clock.png" alt="One Clock global overview showing the large One Clock pictogram and mode name." width="256"><br><sub><b>One Clock:</b> one shared configuration drives all outputs.</sub></td>
+<td align="center"><img src="https://github.com/napolitano/eurorack-clock-firmware/raw/124b7c05f3657d3a552267dc0c9fac7f3a074e4f/docs/manual-source/assets/channel-overview-divider-bank.png" alt="Divider Bank global overview showing the large Divider Bank pictogram and mode name." width="256"><br><sub><b>Divider Bank:</b> one source feeds the eight fixed divider outputs.</sub></td>
 </tr>
 </table>
 
@@ -30,15 +30,15 @@ One Clock and Divider Bank change the global output topology. Clock, Euclid, Seq
 
 <table>
 <tr>
-<td align="center"><img src="https://github.com/napolitano/eurorack-clock-firmware/raw/f44462879728609f6816ca035c7dc28e985c0e03/docs/manual-source/assets/mode-select-one-clock.png" alt="Horizontal mode carousel with One Clock centered and selected." width="220"><br><sub>One Clock centered</sub></td>
-<td align="center"><img src="https://github.com/napolitano/eurorack-clock-firmware/raw/f44462879728609f6816ca035c7dc28e985c0e03/docs/manual-source/assets/mode-select-euclid.png" alt="Horizontal mode carousel with Euclid centered and selected." width="220"><br><sub>Euclid centered</sub></td>
-<td align="center"><img src="https://github.com/napolitano/eurorack-clock-firmware/raw/f44462879728609f6816ca035c7dc28e985c0e03/docs/manual-source/assets/mode-select-divider-bank.png" alt="Horizontal mode carousel with Divider Bank centered and selected." width="220"><br><sub>Divider Bank centered</sub></td>
+<td align="center"><img src="https://github.com/napolitano/eurorack-clock-firmware/raw/124b7c05f3657d3a552267dc0c9fac7f3a074e4f/docs/manual-source/assets/mode-select-one-clock.png" alt="Horizontal mode carousel with One Clock centered and selected." width="220"><br><sub>One Clock centered</sub></td>
+<td align="center"><img src="https://github.com/napolitano/eurorack-clock-firmware/raw/124b7c05f3657d3a552267dc0c9fac7f3a074e4f/docs/manual-source/assets/mode-select-euclid.png" alt="Horizontal mode carousel with Euclid centered and selected." width="220"><br><sub>Euclid centered</sub></td>
+<td align="center"><img src="https://github.com/napolitano/eurorack-clock-firmware/raw/124b7c05f3657d3a552267dc0c9fac7f3a074e4f/docs/manual-source/assets/mode-select-divider-bank.png" alt="Horizontal mode carousel with Divider Bank centered and selected." width="220"><br><sub>Divider Bank centered</sub></td>
 </tr>
 </table>
 
 Releasing TAP does not silently mutate the running setup. If the highlighted function differs from the active function, CLOCK opens `CHANGE MODE?` with **NO** selected by default.
 
-![Mode-change confirmation dialog showing CHANGE MODE? with NO selected as the safe default.](https://github.com/napolitano/eurorack-clock-firmware/raw/f44462879728609f6816ca035c7dc28e985c0e03/docs/manual-source/assets/mode-change-confirm-no.png)
+![Mode-change confirmation dialog showing CHANGE MODE? with NO selected as the safe default.](https://github.com/napolitano/eurorack-clock-firmware/raw/124b7c05f3657d3a552267dc0c9fac7f3a074e4f/docs/manual-source/assets/mode-change-confirm-no.png)
 
 After confirmation CLOCK opens the most useful destination: Euclid goes to algorithm settings, Sequencer to its editor, One Clock to shared settings, Divider Bank to divider-family settings, while Clock and Off return to Performance.
 
