@@ -1,5 +1,5 @@
 > [!NOTE]
-> This Wiki page is generated from [docs/SUPPORT.md](https://github.com/napolitano/eurorack-clock-firmware/blob/2107a8f4dddf4a0970d91a5aaa9e22e4c46a50a7/docs/SUPPORT.md). Edit the repository source rather than the Wiki directly.
+> This Wiki page is generated from [docs/SUPPORT.md](https://github.com/napolitano/eurorack-clock-firmware/blob/b2891f63dfc2597094bb8814cd4c8a66fdad1d05/docs/SUPPORT.md). Edit the repository source rather than the Wiki directly.
 
 <!-- Author: Axel Napolitano | License: PolyForm-Noncommercial-1.0.0 -->
 
@@ -12,7 +12,7 @@ CLOCK is developed independently by South Signal Lab. If the firmware, hardware 
 
 [![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/X8X21EOLQ9)
 
-The firmware remains licensed under the terms stated in [`LICENSE.md`](https://github.com/napolitano/eurorack-clock-firmware/blob/2107a8f4dddf4a0970d91a5aaa9e22e4c46a50a7/LICENSE.md). Sponsorship does not change the software license, grant commercial-use rights, or create a support entitlement.
+The firmware remains licensed under the terms stated in [`LICENSE.md`](https://github.com/napolitano/eurorack-clock-firmware/blob/b2891f63dfc2597094bb8814cd4c8a66fdad1d05/LICENSE.md). Sponsorship does not change the software license, grant commercial-use rights, or create a support entitlement.
 
 On the hardware module, open **SETTINGS → SUPPORT CLOCK** to display the same GitHub Sponsors and Ko-fi destinations. The publication manual also includes the Ko-fi QR code for convenient access from a phone.
 

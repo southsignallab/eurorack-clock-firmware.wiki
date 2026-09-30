@@ -1,5 +1,5 @@
 > [!NOTE]
-> This Wiki page is generated from [docs/user-guide/12-one-clock.md](https://github.com/napolitano/eurorack-clock-firmware/blob/2107a8f4dddf4a0970d91a5aaa9e22e4c46a50a7/docs/user-guide/12-one-clock.md). Edit the repository source rather than the Wiki directly.
+> This Wiki page is generated from [docs/user-guide/12-one-clock.md](https://github.com/napolitano/eurorack-clock-firmware/blob/b2891f63dfc2597094bb8814cd4c8a66fdad1d05/docs/user-guide/12-one-clock.md). Edit the repository source rather than the Wiki directly.
 
 <!-- Author: Axel Napolitano | License: PolyForm-Noncommercial-1.0.0 -->
 
@@ -7,7 +7,7 @@
 
 One Clock is the factory topology and the quickest way to use CLOCK as an eight-way master clock multiple.
 
-![One Clock performance screen while playing, showing the shared master tempo and Humanize indicator while all eight physical outputs are driven from one common clock configuration.](https://github.com/napolitano/eurorack-clock-firmware/raw/2107a8f4dddf4a0970d91a5aaa9e22e4c46a50a7/docs/manual-source/assets/performance-one-clock-play.png)
+![One Clock performance screen while playing, showing the shared master tempo and Humanize indicator while all eight physical outputs are driven from one common clock configuration.](https://github.com/napolitano/eurorack-clock-firmware/raw/b2891f63dfc2597094bb8814cd4c8a66fdad1d05/docs/manual-source/assets/performance-one-clock-play.png)
 
 One shared configuration controls all eight outputs:
 
