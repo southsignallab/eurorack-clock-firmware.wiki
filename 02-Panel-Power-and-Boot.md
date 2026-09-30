@@ -1,11 +1,11 @@
 > [!NOTE]
-> This Wiki page is generated from [docs/user-guide/02-panel-power-and-boot.md](https://github.com/napolitano/eurorack-clock-firmware/blob/124b7c05f3657d3a552267dc0c9fac7f3a074e4f/docs/user-guide/02-panel-power-and-boot.md). Edit the repository source rather than the Wiki directly.
+> This Wiki page is generated from [docs/user-guide/02-panel-power-and-boot.md](https://github.com/napolitano/eurorack-clock-firmware/blob/2107a8f4dddf4a0970d91a5aaa9e22e4c46a50a7/docs/user-guide/02-panel-power-and-boot.md). Edit the repository source rather than the Wiki directly.
 
 <!-- Author: Axel Napolitano | License: PolyForm-Noncommercial-1.0.0 -->
 
 # 2 Panel, power and boot
 
-![Numbered CLOCK front-panel illustration showing the OLED at the upper left, encoder at the upper right, PLAY/TAP/STOP buttons below them, SYNC and RST inputs in the middle, and eight output jacks with red activity LEDs in a 4×2 matrix.](https://github.com/napolitano/eurorack-clock-firmware/raw/124b7c05f3657d3a552267dc0c9fac7f3a074e4f/docs/manual-source/assets/front-panel-anatomy.svg)
+![Numbered CLOCK front-panel illustration showing the OLED at the upper left, encoder at the upper right, PLAY/TAP/STOP buttons below them, SYNC and RST inputs in the middle, and eight output jacks with red activity LEDs in a 4×2 matrix.](https://github.com/napolitano/eurorack-clock-firmware/raw/2107a8f4dddf4a0970d91a5aaa9e22e4c46a50a7/docs/manual-source/assets/front-panel-anatomy.svg)
 
 | No. | Element | Function |
 | ---: | --- | --- |
@@ -19,13 +19,13 @@
 | 8 | OUT 1–8 | Eight clock/gate outputs |
 | 9 | Activity LEDs | One red indicator per output |
 
-The panel layout in this illustration is generated from [`sim/panel_layout.ini`](https://github.com/napolitano/eurorack-clock-firmware/blob/124b7c05f3657d3a552267dc0c9fac7f3a074e4f/sim/panel_layout.ini), the same geometry used by the desktop simulator. The drawing is an explanatory manual asset, not a drill or manufacturing template.
+The panel layout in this illustration is generated from [`sim/panel_layout.ini`](https://github.com/napolitano/eurorack-clock-firmware/blob/2107a8f4dddf4a0970d91a5aaa9e22e4c46a50a7/sim/panel_layout.ini), the same geometry used by the desktop simulator. The drawing is an explanatory manual asset, not a drill or manufacturing template.
 
 CLOCK always powers up in **STOP**. Stored configuration is restored, but a previously saved PLAY state is never allowed to start outputs automatically.
 
 The boot sequence initializes the scheduler in STOP and keeps all eight gate source GPIOs LOW until startup is complete. Because the final pin map has no MCU-controlled shared `/OE`, firmware safety is enforced directly at the eight source GPIOs. This prevents a normal power-up from becoming eight accidental triggers in a patched rack.
 
-![Boot screen halfway through its one-second progress sequence, showing the CLOCK wordmark and the two-pixel progress bar at the bottom.](https://github.com/napolitano/eurorack-clock-firmware/raw/124b7c05f3657d3a552267dc0c9fac7f3a074e4f/docs/manual-source/assets/boot-500.png)
+![Boot screen halfway through its one-second progress sequence, showing the CLOCK wordmark and the two-pixel progress bar at the bottom.](https://github.com/napolitano/eurorack-clock-firmware/raw/2107a8f4dddf4a0970d91a5aaa9e22e4c46a50a7/docs/manual-source/assets/boot-500.png)
 
 The normal boot screen lasts about one second. Holding the encoder push continuously through the complete boot sequence enters the compile-time selected Easter egg; see [Section 21](#21-hidden-boot-easter-eggs).
 

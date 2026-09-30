@@ -1,5 +1,5 @@
 > [!NOTE]
-> This Wiki page is generated from [docs/user-guide/24-technical-status-and-specifications.md](https://github.com/napolitano/eurorack-clock-firmware/blob/124b7c05f3657d3a552267dc0c9fac7f3a074e4f/docs/user-guide/24-technical-status-and-specifications.md). Edit the repository source rather than the Wiki directly.
+> This Wiki page is generated from [docs/user-guide/24-technical-status-and-specifications.md](https://github.com/napolitano/eurorack-clock-firmware/blob/2107a8f4dddf4a0970d91a5aaa9e22e4c46a50a7/docs/user-guide/24-technical-status-and-specifications.md). Edit the repository source rather than the Wiki directly.
 
 <!-- Author: Axel Napolitano | License: PolyForm-Noncommercial-1.0.0 -->
 
@@ -13,6 +13,6 @@ These software safeguards do not replace physical validation. Representative har
 
 ### Licensing
 
-Firmware source is licensed under the **PolyForm Noncommercial License 1.0.0**. The Required Notice is `Required Notice: Copyright © 2026 Axel Napolitano.` See [`../LICENSE.md`](https://github.com/napolitano/eurorack-clock-firmware/blob/124b7c05f3657d3a552267dc0c9fac7f3a074e4f/LICENSE.md), [`../NOTICE.txt`](https://github.com/napolitano/eurorack-clock-firmware/blob/124b7c05f3657d3a552267dc0c9fac7f3a074e4f/NOTICE.txt), and [`LICENSING.md`](Licensing). The publication manual and documentation artwork use the documentation license described in [`manual-source/LICENSE.md`](https://github.com/napolitano/eurorack-clock-firmware/blob/124b7c05f3657d3a552267dc0c9fac7f3a074e4f/docs/manual-source/LICENSE.md). Third-party components retain their upstream licenses and notices.
+Firmware source is licensed under the **PolyForm Noncommercial License 1.0.0**. The Required Notice is `Required Notice: Copyright © 2026 Axel Napolitano.` See [`../LICENSE.md`](https://github.com/napolitano/eurorack-clock-firmware/blob/2107a8f4dddf4a0970d91a5aaa9e22e4c46a50a7/LICENSE.md), [`../NOTICE.txt`](https://github.com/napolitano/eurorack-clock-firmware/blob/2107a8f4dddf4a0970d91a5aaa9e22e4c46a50a7/NOTICE.txt), and [`LICENSING.md`](Licensing). The publication manual and documentation artwork use the documentation license described in [`manual-source/LICENSE.md`](https://github.com/napolitano/eurorack-clock-firmware/blob/2107a8f4dddf4a0970d91a5aaa9e22e4c46a50a7/docs/manual-source/LICENSE.md). Third-party components retain their upstream licenses and notices.
 
 <h6 align="center">From Munich with &#9829;</h6>

@@ -1,5 +1,5 @@
 > [!NOTE]
-> This Wiki page is generated from [docs/user-guide/01-start-here.md](https://github.com/napolitano/eurorack-clock-firmware/blob/124b7c05f3657d3a552267dc0c9fac7f3a074e4f/docs/user-guide/01-start-here.md). Edit the repository source rather than the Wiki directly.
+> This Wiki page is generated from [docs/user-guide/01-start-here.md](https://github.com/napolitano/eurorack-clock-firmware/blob/2107a8f4dddf4a0970d91a5aaa9e22e4c46a50a7/docs/user-guide/01-start-here.md). Edit the repository source rather than the Wiki directly.
 
 <!-- Author: Axel Napolitano | License: PolyForm-Noncommercial-1.0.0 -->
 
@@ -11,7 +11,7 @@ CLOCK is a 10 HP, eight-output Eurorack master clock, rhythm generator, and gate
 - **Independent** — each output independently runs Clock, Euclid, Sequencer, or Off.
 - **Divider Bank** — one shared source produces eight fixed divisions from a selectable family.
 
-![Diagram showing the three CLOCK output topologies: One Clock, Independent, and Divider Bank.](https://github.com/napolitano/eurorack-clock-firmware/raw/124b7c05f3657d3a552267dc0c9fac7f3a074e4f/docs/manual-source/assets/operating-modes.svg)
+![Diagram showing the three CLOCK output topologies: One Clock, Independent, and Divider Bank.](https://github.com/napolitano/eurorack-clock-firmware/raw/2107a8f4dddf4a0970d91a5aaa9e22e4c46a50a7/docs/manual-source/assets/operating-modes.svg)
 
 The important design choice is that Independent does **not** mean eight unrelated free-running clocks. Clock, Euclid, and Sequencer channels remain anchored to the same master timeline, so rate changes, resets, and mixed rhythmic functions can stay musically related.
 
