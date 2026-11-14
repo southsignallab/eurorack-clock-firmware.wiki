@@ -1,5 +1,5 @@
 > [!NOTE]
-> This Wiki page is generated from [docs/ROADMAP.md](https://github.com/napolitano/eurorack-clock-firmware/blob/479225d355ef3c512b4256ecefa7363807f2a8cb/docs/ROADMAP.md). Edit the repository source rather than the Wiki directly.
+> This Wiki page is generated from [docs/ROADMAP.md](https://github.com/southsignallab/eurorack-clock-firmware/blob/471c2a7045434519b90fd8224eee439307da1c27/docs/ROADMAP.md). Edit the repository source rather than the Wiki directly.
 
 <!-- Author: Axel Napolitano | License: PolyForm-Noncommercial-1.0.0 -->
 
@@ -96,7 +96,7 @@ Released scope:
 - Groove Amount to scale a stored pattern from straight through exaggerated timing;
 - pattern rotation/phase so related channels can share one groove with different starting positions;
 - **Stage 2 — Preset / Custom split (released in 1.1.0):** keep factory presets read-only and add user-defined signed Custom grooves. Editing uses a 128x64 graphical beat/step grid with movable diamond timing markers, bounded zoom and live runtime preview;
-- **Stage 2 — Tap Record (released in 1.1.0):** `RECORD >` is a second input mode over the same Custom Groove draft. PLAY starts/stops capture, TAP writes the nearest signed microtiming offset from high-resolution physical-button timing, PLAY+TURN controls zoom, the live engine phase drives the playhead, Count-In is independently configurable `OFF / 1-64`, and One-Shot/Endless determine stop-versus-wrap behavior. Recorded grooves use the same save/load/rename/delete slots and remain editable in `EDITOR >`;
+- **Stage 2 — Tap Record (released in 1.1.0):** `RECORD >` is a second input mode over the same Custom Groove draft. START starts/stops capture, TAP TEMPO writes the nearest signed microtiming offset from high-resolution physical-button timing, START+TURN controls zoom, the live engine phase drives the playhead, Count-In is independently configurable `OFF / 1-64`, and One-Shot/Endless determine stop-versus-wrap behavior. Recorded grooves use the same save/load/rename/delete slots and remain editable in `EDITOR >`;
 - The current 8-KiB persistence revision provides **10 named Custom Groove slots** using fixed records in bytes 3136-4095 without moving legacy score or Top-100 data. **Ten slots are the frozen 1.1.0 release scope.** The longer-term **99-slot** target remains conditional on a later compact/expanded persistence design and real target memory proof. Stage 2 now implements save/load/overwrite/rename/delete, generated editable two-word default names, direct `GROOVE → LOAD` recall, the actual stored Custom Groove name on the Performance screen, explicit destructive confirmations, and retry-safe rename semantics;
 - Humanize remains a separate stochastic layer and is never conflated with deterministic groove timing.
 

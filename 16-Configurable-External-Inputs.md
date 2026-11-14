@@ -1,5 +1,5 @@
 > [!NOTE]
-> This Wiki page is generated from [docs/user-guide/16-configurable-external-inputs.md](https://github.com/napolitano/eurorack-clock-firmware/blob/479225d355ef3c512b4256ecefa7363807f2a8cb/docs/user-guide/16-configurable-external-inputs.md). Edit the repository source rather than the Wiki directly.
+> This Wiki page is generated from [docs/user-guide/16-configurable-external-inputs.md](https://github.com/southsignallab/eurorack-clock-firmware/blob/471c2a7045434519b90fd8224eee439307da1c27/docs/user-guide/16-configurable-external-inputs.md). Edit the repository source rather than the Wiki directly.
 
 <!-- Author: Axel Napolitano | License: PolyForm-Noncommercial-1.0.0 -->
 
@@ -24,7 +24,7 @@ A jack assigned to **SYNC** does not by itself force external timing ownership. 
 | `OFF` | Ignore the conditioned input. `OFF` may be assigned to both inputs. |
 | `SYNC` | Use selected edges for external period measurement, lock and phase alignment. |
 | `RESET` | Apply global phase reset; `RESET INPUT` selects `TRIGGER` or `GATE` semantics. |
-| `RUN` | After arming, conditioned `HIGH = PLAY`, `LOW = STOP`. Assigning/restoring RUN first baselines the present level and waits for a later physical change. |
+| `RUN` | After arming, conditioned `HIGH = PLAY`, `LOW = STOP`. Assigning/restoring RUN first baselines the present level and waits for a later physical change. A front-panel START/PAUSE or STOP wins until the RUN level changes the next time. |
 | `START` | A positive edge requests PLAY. |
 | `STOP` | A positive edge requests STOP. |
 | `RESTART` | A positive edge performs deterministic STOP→PLAY from phase zero. |
@@ -34,8 +34,8 @@ A jack assigned to **SYNC** does not by itself force external timing ownership. 
 
 <table>
 <tr>
-<td align="center"><img src="https://github.com/napolitano/eurorack-clock-firmware/raw/479225d355ef3c512b4256ecefa7363807f2a8cb/docs/manual-source/assets/settings-inputs.png" alt="INPUTS settings page with INPUT 1 assigned to SYNC and INPUT 2 assigned to RESET." width="220"><br><sub>Input-role assignments</sub></td>
-<td align="center"><img src="https://github.com/napolitano/eurorack-clock-firmware/raw/479225d355ef3c512b4256ecefa7363807f2a8cb/docs/manual-source/assets/settings-input-config.png" alt="CONFIG page showing external timing and reset configuration." width="220"><br><sub>Shared clock/reset configuration</sub></td>
+<td align="center"><img src="https://github.com/southsignallab/eurorack-clock-firmware/raw/471c2a7045434519b90fd8224eee439307da1c27/docs/manual-source/assets/settings-inputs.png" alt="INPUTS settings page with INPUT 1 assigned to SYNC and INPUT 2 assigned to RESET." width="220"><br><sub>Input-role assignments</sub></td>
+<td align="center"><img src="https://github.com/southsignallab/eurorack-clock-firmware/raw/471c2a7045434519b90fd8224eee439307da1c27/docs/manual-source/assets/settings-input-config.png" alt="CONFIG page showing external timing and reset configuration." width="220"><br><sub>Shared clock/reset configuration</sub></td>
 </tr>
 </table>
 
@@ -51,7 +51,7 @@ A jack assigned to **SYNC** does not by itself force external timing ownership. 
 
 1. Without a valid external period, CLOCK runs at the internal/fallback BPM.
 2. The first accepted selected SYNC edge starts acquisition but cannot establish lock because there is no period yet.
-3. The second valid selected edge establishes period and external BPM, acquires lock and re-anchors external phase to zero. Transport may auto-start only while external auto-transport is armed.
+3. The second valid selected edge establishes period and external BPM, acquires lock and re-anchors external phase to zero. A lock starts transport only while external auto-transport is armed: after power-up only with `AUTOSTART = ON`; during a session after a front-panel START, and again after a sync-loss stop.
 4. If external edges later disappear for the effective timeout, lock is lost and `LOSS` decides what happens next.
 
 An explicit user STOP or PAUSE has priority; incoming clock cannot silently undo a manual transport decision.
@@ -64,7 +64,7 @@ An explicit user STOP or PAUSE has priority; incoming clock cannot silently undo
 | `FREE` | Continue at the last measured external tempo and keep that BPM as the effective/visible tempo after lock loss. |
 | `INTERNAL` | Continue using the configured internal/fallback BPM. |
 
-### PPQN, EDGE, FILTER, SMOOTHING and TIMEOUT
+### PPQN, EDGE, FILTER, SMOOTHING, TIMEOUT and AUTOSTART
 
 | Setting | Meaning |
 | --- | --- |
@@ -73,6 +73,7 @@ An explicit user STOP or PAUSE has priority; incoming clock cannot silently undo
 | **FILTER** | `0…5000 µs` minimum inter-edge rejection floor in 250 µs steps. Implausibly short selected-edge intervals are rejected as glitches and do not become the next period reference. |
 | **SMOOTHING** | `OFF = 100%` newest period; `LOW = 75% new / 25% previous`; `MEDIUM = 50/50`; `FULL = 25% new / 75% previous`. Factory default is `LOW`. |
 | **TIMEOUT** | `200…5000 ms` configured lock-loss floor. The effective timeout is never shorter than roughly two expected pulse periods, so a valid slow clock does not time out between pulses. |
+| **AUTOSTART** | `OFF / ON`, factory `OFF`. `OFF`: CLOCK never starts on its own after power-up, not even when an external clock is already running. `ON`: a SYNC lock may start transport, including the first lock after power-up. Switching it while stopped applies to the next lock. |
 
 `FILTER` and `SMOOTHING` solve different problems. FILTER rejects implausibly short edge spacing **before** it can become a new period reference. SMOOTHING decides how quickly **valid** period changes alter the measured tempo. A large FILTER can reject legitimate very-fast clock edges; heavy SMOOTHING deliberately follows real tempo moves more slowly.
 

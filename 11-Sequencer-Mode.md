@@ -1,5 +1,5 @@
 > [!NOTE]
-> This Wiki page is generated from [docs/user-guide/11-sequencer-mode.md](https://github.com/napolitano/eurorack-clock-firmware/blob/479225d355ef3c512b4256ecefa7363807f2a8cb/docs/user-guide/11-sequencer-mode.md). Edit the repository source rather than the Wiki directly.
+> This Wiki page is generated from [docs/user-guide/11-sequencer-mode.md](https://github.com/southsignallab/eurorack-clock-firmware/blob/471c2a7045434519b90fd8224eee439307da1c27/docs/user-guide/11-sequencer-mode.md). Edit the repository source rather than the Wiki directly.
 
 <!-- Author: Axel Napolitano | License: PolyForm-Noncommercial-1.0.0 -->
 
@@ -7,7 +7,7 @@
 
 The current post-1.1 development Sequencer stores **eight patterns (P1–P8) per channel**, each with an active length of **1–128 steps**. The selected pattern slot is persistent.
 
-![Sequencer 2.0 editor showing the eight-step viewport, timing grid, expression symbols, independent edit cursor and playback head.](https://github.com/napolitano/eurorack-clock-firmware/raw/479225d355ef3c512b4256ecefa7363807f2a8cb/docs/manual-source/assets/sequencer-editor.png)
+![Sequencer 2.0 editor showing the eight-step viewport, timing grid, expression symbols, independent edit cursor and playback head.](https://github.com/southsignallab/eurorack-clock-firmware/raw/471c2a7045434519b90fd8224eee439307da1c27/docs/manual-source/assets/sequencer-editor.png)
 
 `SEQUENCER` opens with **EDITOR** as the first item, followed by `PATTERN`, `LENGTH`, `ROTATE`, `MODE`, and `LOOP`.
 
@@ -19,9 +19,9 @@ Inside the editor:
 
 - encoder turn moves the edit cursor and scrolls across viewport boundaries;
 - encoder press toggles the selected gate;
-- PLAY/PAUSE controls transport without moving the edit cursor;
+- START/PAUSE controls transport without moving the edit cursor;
 - while PLAY is active, a small triangle at the bottom follows the real playback step when it is inside the visible viewport;
-- TAP moves to the previous eight-step viewport; TAP + encoder press opens the selected step's expression editor;
+- TAP TEMPO moves to the previous eight-step viewport; TAP TEMPO + encoder press opens the selected step's expression editor;
 - encoder long-press opens Pattern Operations;
 - STOP/BACK returns to Sequencer parameters.
 

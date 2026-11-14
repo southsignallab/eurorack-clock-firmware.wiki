@@ -1,5 +1,5 @@
 > [!NOTE]
-> This Wiki page is generated from [docs/user-guide/04-control-language.md](https://github.com/napolitano/eurorack-clock-firmware/blob/479225d355ef3c512b4256ecefa7363807f2a8cb/docs/user-guide/04-control-language.md). Edit the repository source rather than the Wiki directly.
+> This Wiki page is generated from [docs/user-guide/04-control-language.md](https://github.com/southsignallab/eurorack-clock-firmware/blob/471c2a7045434519b90fd8224eee439307da1c27/docs/user-guide/04-control-language.md). Edit the repository source rather than the Wiki directly.
 
 <!-- Author: Axel Napolitano | License: PolyForm-Noncommercial-1.0.0 -->
 
@@ -19,10 +19,10 @@ Only the value currently being edited is inverted. Whole-row inversion is avoide
 | Encoder turn | Change master BPM | Move selection | Move/change value |
 | Encoder short press | Open overview | Confirm selection / return | Enter / confirm / toggle step |
 | Encoder long press | Open current channel/global settings | Open highlighted settings | Context-dependent |
-| TAP + encoder press | Open Settings tree | — | — |
-| Hold TAP + encoder turn | — | Open/scroll horizontal mode carousel | — |
-| PLAY/PAUSE | Play / pause | — | Sequencer editor: play / pause |
-| TAP short | Tap Tempo | Modifier | Sequencer editor: previous 8-step viewport |
+| TAP TEMPO + encoder press | Open Settings tree | — | — |
+| Hold TAP TEMPO + encoder turn | — | Open/scroll horizontal mode carousel | — |
+| START/PAUSE | Play / pause | — | Sequencer editor: play / pause |
+| TAP TEMPO short | Tap Tempo | Modifier | Sequencer editor: previous 8-step viewport |
 | STOP/BACK | Stop + global reset | Back / cancel | Back / cancel |
 
 <h6 align="center">From Munich with &#9829;</h6>

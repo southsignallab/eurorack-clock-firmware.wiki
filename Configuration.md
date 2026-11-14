@@ -1,5 +1,5 @@
 > [!NOTE]
-> This Wiki page is generated from [docs/CONFIGURATION.md](https://github.com/napolitano/eurorack-clock-firmware/blob/479225d355ef3c512b4256ecefa7363807f2a8cb/docs/CONFIGURATION.md). Edit the repository source rather than the Wiki directly.
+> This Wiki page is generated from [docs/CONFIGURATION.md](https://github.com/southsignallab/eurorack-clock-firmware/blob/471c2a7045434519b90fd8224eee439307da1c27/docs/CONFIGURATION.md). Edit the repository source rather than the Wiki directly.
 
 <!-- Author: Axel Napolitano -->
 <!-- License: PolyForm-Noncommercial-1.0.0 -->
@@ -23,10 +23,10 @@ Use this file for firmware policy and hardware-independent compile-time behavior
 
 The final CLOCK hardware supports **SSD1306** and **SSD1315** 128×64 controllers over 4-wire SPI. The legacy I2C transport remains in the HAL only for regression/reference builds; PB6/PB7 are now dedicated to the encoder.
 
-Current final-hardware/default build:
+Current final-hardware/default build (reference board: Waveshare 24102 OLED module):
 
 ```text
-controller  SSD1306
+controller  SSD1315
 transport   4-wire SPI
 CLK         PA5
 DIN         PA7  (SPI MOSI; labeled SDA on the earlier prototype module)
@@ -45,7 +45,7 @@ pio run -e blackpill_f401cc_spi_ssd1315
 pio run -e blackpill_f401cc_spi_ssd1306
 ```
 
-`blackpill_f401cc_spi` remains a compatibility alias for the SSD1306 SPI profile. `default_envs` selects the SPI SSD1306 reference build. The controller can also be selected directly with `CLOCK_DISPLAY_CONTROLLER=1306` or `1315`.
+`blackpill_f401cc_spi` remains a compatibility alias for the SSD1306 SPI profile. `default_envs` and all `release_*` environments select the SPI SSD1315 reference build. The controller can also be selected directly with `CLOCK_DISPLAY_CONTROLLER=1306` or `1315`.
 
 ### Boot Easter egg
 
@@ -57,9 +57,9 @@ pio run -e blackpill_f401cc_spi_ssd1306
 | `2` | Formula 1 | encoder steer; automatic speed/crash recovery; score + independent Top 100 |
 | `3` | Breakout | encoder paddle, TAP launch; variable angles/modifiers, three lives; score + independent Top 100 |
 | `4` | Egg Journey | auto-scrolling parallax terrain; encoder forward/backward, TAP jump/retry; three lives/progression; score + independent Top 100 |
-| `5` **(default)** | BEATKNECHT | PLAY/PAUSE controls rhythm transport; STOP resets to step 1; TAP cycles styles; encoder changes BPM; long encoder push opens a guarded NO/YES exit confirmation; eight curated 16-step gate patterns drive OUT 1–8; no leaderboard |
+| `5` **(default)** | BEATKNECHT | START/PAUSE controls rhythm transport; STOP resets to step 1; TAP TEMPO cycles styles; encoder changes BPM; long encoder push opens a guarded NO/YES exit confirmation; eight curated 16-step gate patterns drive OUT 1–8; no leaderboard |
 
-The boot chord is unchanged: hold encoder push throughout the boot screen. Every selection opens with an individual retro intro and there is no automatic timeout into gameplay. The four ranked games start with TAP or encoder PUSH; BEATKNECHT starts with PLAY so TAP remains exclusively its style control. Ranked arcade games route final scores through the shared initials/scrollable Top-100 flow; BACK from the ranking starts a new run and a long encoder hold exits. Existing single-score prerelease records are retained as migration fallbacks. All modes run before the normal clock scheduler starts. The arcade games keep all gate source GPIOs muted; BEATKNECHT intentionally allows gate output only after PLAY leaves its intro. PLAY/PAUSE then controls transport, STOP resets phase and mutes all gate sources, and a long encoder push opens a NO/YES confirmation. The prompt silences active gates; NO restores the previous transport state, while YES exits with every output LOW and gate output muted.
+The boot chord is unchanged: hold encoder push throughout the boot screen. Every selection opens with an individual retro intro and there is no automatic timeout into gameplay. The four ranked games start with TAP or encoder PUSH; BEATKNECHT starts with PLAY so TAP remains exclusively its style control. Ranked arcade games route final scores through the shared initials/scrollable Top-100 flow; BACK from the ranking starts a new run and a long encoder hold exits. Existing single-score prerelease records are retained as migration fallbacks. All modes run before the normal clock scheduler starts. The arcade games keep all gate source GPIOs muted; BEATKNECHT intentionally allows gate output only after PLAY leaves its intro. START/PAUSE then controls transport, STOP resets phase and mutes all gate sources, and a long encoder push opens a NO/YES confirmation. The prompt silences active gates; NO restores the previous transport state, while YES exits with every output LOW and gate output muted.
 
 ## `src/defaults.h`
 
@@ -100,7 +100,7 @@ Current mappings include. Gate/LED channels are also exposed as individually nam
 
 | Function | STM32 pin |
 | --- | --- |
-| PLAY/PAUSE button | PA1 |
+| START/PAUSE button | PA1 |
 | RESET/BACK button | PA2 |
 | TAP TEMPO button | PA3 |
 | OLED SPI CS | PA4 |
@@ -163,7 +163,7 @@ This arrangement means adding another language does not require changes to scree
 
 ## Persistent configuration
 
-Persistent user state is not configured by scattered constants. `PersistentStateService` stores one autosaved `CURRENT` state plus eight named user preset slots. Each state includes master settings (including Pre-Count), configurable INPUT 1/2 roles and external-sync parameters, display/screensaver preferences, every channel's common settings including Groove selection, CLOCK meter data, Euclid parameters, complete 64-bit Sequencer patterns, and the active Custom Groove slot reference. Firmware 1.1.0 writes **schema v12**. Schema v11, v10, v9, stable 1.0.x schema v8, schema v7, and earlier supported formats remain explicit migration sources; missing newer fields are injected with their documented factory-safe defaults.
+Persistent user state is not configured by scattered constants. `PersistentStateService` stores one autosaved `CURRENT` state plus eight named user preset slots. Each state includes master settings (including Pre-Count), configurable INPUT 1/2 roles and external-sync parameters, display/screensaver preferences, every channel's common settings including Groove selection, CLOCK meter data, Euclid parameters, complete 64-bit Sequencer patterns, and the active Custom Groove slot reference. Firmware 1.1.0 writes **schema v12**; the post-1.1 development firmware writes **schema v13**, which appends the SYNC `AUTOSTART` setting and migrates v12 records with `AUTOSTART = OFF`. Schema v11, v10, v9, stable 1.0.x schema v8, schema v7, and earlier supported formats remain explicit migration sources; missing newer fields are injected with their documented factory-safe defaults.
 
 Firmware 1.1.0 uses an **8192-byte** logical persistence image. The lower 4096 bytes preserve the established settings/preset and legacy-score layout while using bytes **3136–4095** for ten fixed 96-byte named Custom Groove records; the upper half stores the four independent arcade Top-100 tables. A Custom Groove record carries a 16-character name, one signed 1–64-step microtiming pattern, metadata and its own CRC. Ten slots are the frozen 1.1.0 release scope.
 

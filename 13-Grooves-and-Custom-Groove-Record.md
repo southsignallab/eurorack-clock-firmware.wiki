@@ -1,5 +1,5 @@
 > [!NOTE]
-> This Wiki page is generated from [docs/user-guide/13-grooves-and-record.md](https://github.com/napolitano/eurorack-clock-firmware/blob/479225d355ef3c512b4256ecefa7363807f2a8cb/docs/user-guide/13-grooves-and-record.md). Edit the repository source rather than the Wiki directly.
+> This Wiki page is generated from [docs/user-guide/13-grooves-and-record.md](https://github.com/southsignallab/eurorack-clock-firmware/blob/471c2a7045434519b90fd8224eee439307da1c27/docs/user-guide/13-grooves-and-record.md). Edit the repository source rather than the Wiki directly.
 
 <!-- Author: Axel Napolitano | License: PolyForm-Noncommercial-1.0.0 -->
 
@@ -15,14 +15,14 @@ Groove is deterministic microtiming applied to the same master timeline as Clock
 
 `GROOVE → EDITOR` opens the graphical 128×64 Custom Groove editor. A Groove can contain **1–64 steps**. Solid beat guides and dotted step guides show the nominal grid; diamond markers show the actual timing position of each step. The selected diamond is filled. Marker positions may move early or late but are bounded so events remain monotonic and cannot overtake neighboring steps.
 
-<p align="center"><img src="https://github.com/napolitano/eurorack-clock-firmware/raw/479225d355ef3c512b4256ecefa7363807f2a8cb/docs/manual-source/assets/groove-editor-custom.png" alt="Custom Groove editor with beat and step guides plus diamond microtiming markers." width="360"><br><sub>Custom Groove editor — the grid is nominal time; diamonds are the stored microtiming positions.</sub></p>
+<p align="center"><img src="https://github.com/southsignallab/eurorack-clock-firmware/raw/471c2a7045434519b90fd8224eee439307da1c27/docs/manual-source/assets/groove-editor-custom.png" alt="Custom Groove editor with beat and step guides plus diamond microtiming markers." width="360"><br><sub>Custom Groove editor — the grid is nominal time; diamonds are the stored microtiming positions.</sub></p>
 
 Editor controls:
 
-- **TAP** — select the next marker;
+- **TAP TEMPO** — select the next marker;
 - **encoder turn** — move the selected marker finely;
-- **TAP + turn** — coarse marker movement;
-- **PLAY + turn** — quick zoom through `FIT / 32 / 16 / 8 / 4` without issuing a transport command;
+- **TAP TEMPO + turn** — coarse marker movement;
+- **START + turn** — quick zoom through `FIT / 32 / 16 / 8 / 4` without issuing a transport command;
 - **encoder long press** — open the Groove editor menu;
 - **BACK** — leave immediately when clean, or open `DISCARD CHANGES?` when the draft has changed.
 
@@ -32,13 +32,13 @@ Changes are previewed live while transport runs but remain temporary until saved
 
 `GROOVE → RECORD` is a second input mode over the **same Custom Groove draft**. It uses the same grid and recorded diamond markers, plus a moving playhead driven by the real engine phase. A recorded Groove can therefore be opened immediately in `EDITOR` for manual cleanup and is stored in exactly the same Custom Groove format.
 
-<p align="center"><img src="https://github.com/napolitano/eurorack-clock-firmware/raw/479225d355ef3c512b4256ecefa7363807f2a8cb/docs/manual-source/assets/groove-record-live.png" alt="Custom Groove recorder showing recorded diamond markers and the live playhead." width="360"><br><sub>Groove Record — TAP events become signed microtiming offsets on the running grid.</sub></p>
+<p align="center"><img src="https://github.com/southsignallab/eurorack-clock-firmware/raw/471c2a7045434519b90fd8224eee439307da1c27/docs/manual-source/assets/groove-record-live.png" alt="Custom Groove recorder showing recorded diamond markers and the live playhead." width="360"><br><sub>Groove Record — TAP events become signed microtiming offsets on the running grid.</sub></p>
 
 Recorder controls:
 
-- **PLAY** — start/stop capture; stopping rewinds the recorder to the beginning;
-- **TAP** — record one timing event; TAP does not run Tap Tempo while the recorder is active;
-- **PLAY + turn** — quick zoom;
+- **START** — start/stop capture; stopping rewinds the recorder to the beginning;
+- **TAP TEMPO** — record one timing event; the button does not run Tap Tempo while the recorder is active;
+- **START + turn** — quick zoom;
 - **encoder long press** — open the Record menu;
 - **BACK** — leave/confirm discard using the same shared-draft rules as the editor.
 
@@ -50,9 +50,9 @@ Front-panel TAP capture preserves the high-resolution physical press timestamp t
 
 1. Open `TIMING → GROOVE → RECORD`. RECORD and EDITOR work on the same temporary Custom Groove draft.
 2. Long-press the encoder and set **LENGTH** (`1–64`), recorder **COUNT IN** (`OFF / 1–64`, default `4`) and **MODE** (`ONE SHOT / ENDLESS`). Choose a useful **ZOOM** if needed.
-3. Press **PLAY**. If recorder Count-In is enabled, it runs first; capture begins only after that local count reaches zero.
-4. Tap the rhythm on **TAP**. Every press records one high-resolution timing event against the live Q32 engine position. Tap Tempo is disabled while the recorder is active.
-5. Press **PLAY** again to stop. The recorder rewinds to the beginning and the recorded draft stays available.
+3. Press **START**. If recorder Count-In is enabled, it runs first; capture begins only after that local count reaches zero.
+4. Tap the rhythm on **TAP TEMPO**. Every press records one high-resolution timing event against the live Q32 engine position. Tap Tempo is disabled while the recorder is active.
+5. Press **START** again to stop. The recorder rewinds to the beginning and the recorded draft stays available.
 6. Choose `EDITOR >` for precise marker cleanup, then **SAVE** to a named Custom Groove slot when the result is ready.
 
 `ENDLESS` is deliberately non-destructive to untouched steps: later passes replace only steps that receive a new TAP. `ONE SHOT` stops automatically after one pattern cycle.
