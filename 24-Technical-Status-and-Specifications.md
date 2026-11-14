@@ -1,5 +1,5 @@
 > [!NOTE]
-> This Wiki page is generated from [docs/user-guide/24-technical-status-and-specifications.md](https://github.com/southsignallab/eurorack-clock-firmware/blob/5a1dbb3a778da8b14b6a1a0261c9037056324333/docs/user-guide/24-technical-status-and-specifications.md). Edit the repository source rather than the Wiki directly.
+> This Wiki page is generated from [docs/user-guide/24-technical-status-and-specifications.md](https://github.com/southsignallab/eurorack-clock-firmware/blob/60f69492678bb4d39872236b09dd15c1eb6239ee/docs/user-guide/24-technical-status-and-specifications.md). Edit the repository source rather than the Wiki directly.
 
 <!-- Author: Axel Napolitano | License: PolyForm-Noncommercial-1.0.0 -->
 
@@ -13,4 +13,4 @@ These software safeguards do not replace physical validation. Representative har
 
 ### Licensing
 
-Firmware source is licensed under the **PolyForm Noncommercial License 1.0.0**. The Required Notice is `Required Notice: Copyright © 2026 Axel Napolitano.` See [`../LICENSE.md`](https://github.com/southsignallab/eurorack-clock-firmware/blob/5a1dbb3a778da8b14b6a1a0261c9037056324333/LICENSE.md), [`../NOTICE.txt`](https://github.com/southsignallab/eurorack-clock-firmware/blob/5a1dbb3a778da8b14b6a1a0261c9037056324333/NOTICE.txt), and [`LICENSING.md`](Licensing). The publication manual and documentation artwork use the documentation license described in [`manual-source/LICENSE.md`](https://github.com/southsignallab/eurorack-clock-firmware/blob/5a1dbb3a778da8b14b6a1a0261c9037056324333/docs/manual-source/LICENSE.md). Third-party components retain their upstream licenses and notices.
+Firmware source is licensed under the **PolyForm Noncommercial License 1.0.0**. The Required Notice is `Required Notice: Copyright © 2026 Axel Napolitano.` See [`../LICENSE.md`](https://github.com/southsignallab/eurorack-clock-firmware/blob/60f69492678bb4d39872236b09dd15c1eb6239ee/LICENSE.md), [`../NOTICE.txt`](https://github.com/southsignallab/eurorack-clock-firmware/blob/60f69492678bb4d39872236b09dd15c1eb6239ee/NOTICE.txt), and [`LICENSING.md`](Licensing). The publication manual and documentation artwork use the documentation license described in [`manual-source/LICENSE.md`](https://github.com/southsignallab/eurorack-clock-firmware/blob/60f69492678bb4d39872236b09dd15c1eb6239ee/docs/manual-source/LICENSE.md). Third-party components retain their upstream licenses and notices.

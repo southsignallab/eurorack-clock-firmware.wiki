@@ -1,5 +1,5 @@
 > [!NOTE]
-> This Wiki page is generated from [docs/VCV_DEVELOPMENT.md](https://github.com/southsignallab/eurorack-clock-firmware/blob/5a1dbb3a778da8b14b6a1a0261c9037056324333/docs/VCV_DEVELOPMENT.md). Edit the repository source rather than the Wiki directly.
+> This Wiki page is generated from [docs/VCV_DEVELOPMENT.md](https://github.com/southsignallab/eurorack-clock-firmware/blob/60f69492678bb4d39872236b09dd15c1eb6239ee/docs/VCV_DEVELOPMENT.md). Edit the repository source rather than the Wiki directly.
 
 <!-- Author: Axel Napolitano | License: PolyForm-Noncommercial-1.0.0 -->
 
