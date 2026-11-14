@@ -1,5 +1,5 @@
 > [!NOTE]
-> This Wiki page is generated from [docs/DEVELOPMENT.md](https://github.com/southsignallab/eurorack-clock-firmware/blob/8d8ba1c14783e83129fab097be90a0e52d21f97b/docs/DEVELOPMENT.md). Edit the repository source rather than the Wiki directly.
+> This Wiki page is generated from [docs/DEVELOPMENT.md](https://github.com/southsignallab/eurorack-clock-firmware/blob/8da67afa3223e4185d71e39878133bdada07f7e9/docs/DEVELOPMENT.md). Edit the repository source rather than the Wiki directly.
 
 <!-- Author: Axel Napolitano | License: PolyForm-Noncommercial-1.0.0 -->
 
@@ -198,6 +198,8 @@ The stable repository-wide baseline is maintained by `run_host_tests.py` and mus
 Raw GCC compiler-branch coverage is reported separately because GCC also emits synthetic throw/exception edges. These are informational only; source decision branches are gated at 90%.
 
 Coverage artifacts are written to `coverage/full_coverage.txt` and `coverage/full_coverage.json`.
+
+Each run mode builds in its own tree below `build/host_tests/` (`coverage`, `sanitizers`, `focus_<area>`), so a coverage run and a sanitizer run can run at the same time. A second run of the same mode stops with a message instead of deleting the tree in use. On Windows the sanitizer run needs WSL2; the Windows prerequisites of the full local check suite and the manual build are listed in [`DEVELOPER_README.md`](Developer-Setup#15b-windows-prerequisites-for-the-full-local-check-suite-and-the-manual-build).
 
 Production headers must not contain executable inline functions. Keeping executable logic in `.cpp` files makes every production function visible to coverage and is enforced by `scripts/check_architecture.py`.
 
