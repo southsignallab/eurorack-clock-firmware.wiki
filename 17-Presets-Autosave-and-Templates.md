@@ -1,5 +1,5 @@
 > [!NOTE]
-> This Wiki page is generated from [docs/user-guide/17-presets-autosave-templates.md](https://github.com/southsignallab/eurorack-clock-firmware/blob/d6713473e05720d6f3eae93a82873f406bd6163b/docs/user-guide/17-presets-autosave-templates.md). Edit the repository source rather than the Wiki directly.
+> This Wiki page is generated from [docs/user-guide/17-presets-autosave-templates.md](https://github.com/southsignallab/eurorack-clock-firmware/blob/5a1dbb3a778da8b14b6a1a0261c9037056324333/docs/user-guide/17-presets-autosave-templates.md). Edit the repository source rather than the Wiki directly.
 
 <!-- Author: Axel Napolitano | License: PolyForm-Noncommercial-1.0.0 -->
 
@@ -15,8 +15,8 @@ Preset names can contain up to 16 characters. Saving over an occupied slot requi
 
 <table>
 <tr>
-<td align="center"><img src="https://github.com/southsignallab/eurorack-clock-firmware/raw/d6713473e05720d6f3eae93a82873f406bd6163b/docs/manual-source/assets/preset-name-entry.png" alt="Preset-name editor showing the horizontal character band used to enter a name with the encoder." width="256"><br><sub>Preset name entry</sub></td>
-<td align="center"><img src="https://github.com/southsignallab/eurorack-clock-firmware/raw/d6713473e05720d6f3eae93a82873f406bd6163b/docs/manual-source/assets/preset-overwrite-confirm.png" alt="Preset overwrite confirmation dialog with NO selected as the safe default." width="256"><br><sub>Occupied-slot confirmation</sub></td>
+<td align="center"><img src="https://github.com/southsignallab/eurorack-clock-firmware/raw/5a1dbb3a778da8b14b6a1a0261c9037056324333/docs/manual-source/assets/preset-name-entry.png" alt="Preset-name editor showing the horizontal character band used to enter a name with the encoder." width="256"><br><sub>Preset name entry</sub></td>
+<td align="center"><img src="https://github.com/southsignallab/eurorack-clock-firmware/raw/5a1dbb3a778da8b14b6a1a0261c9037056324333/docs/manual-source/assets/preset-overwrite-confirm.png" alt="Preset overwrite confirmation dialog with NO selected as the safe default." width="256"><br><sub>Occupied-slot confirmation</sub></td>
 </tr>
 </table>
 

@@ -1,5 +1,5 @@
 > [!NOTE]
-> This Wiki page is generated from [docs/user-guide/16-configurable-external-inputs.md](https://github.com/southsignallab/eurorack-clock-firmware/blob/d6713473e05720d6f3eae93a82873f406bd6163b/docs/user-guide/16-configurable-external-inputs.md). Edit the repository source rather than the Wiki directly.
+> This Wiki page is generated from [docs/user-guide/16-configurable-external-inputs.md](https://github.com/southsignallab/eurorack-clock-firmware/blob/5a1dbb3a778da8b14b6a1a0261c9037056324333/docs/user-guide/16-configurable-external-inputs.md). Edit the repository source rather than the Wiki directly.
 
 <!-- Author: Axel Napolitano | License: PolyForm-Noncommercial-1.0.0 -->
 
@@ -34,8 +34,8 @@ A jack assigned to **SYNC** does not by itself force external timing ownership. 
 
 <table>
 <tr>
-<td align="center"><img src="https://github.com/southsignallab/eurorack-clock-firmware/raw/d6713473e05720d6f3eae93a82873f406bd6163b/docs/manual-source/assets/settings-inputs.png" alt="INPUTS settings page with INPUT 1 assigned to SYNC and INPUT 2 assigned to RESET." width="220"><br><sub>Input-role assignments</sub></td>
-<td align="center"><img src="https://github.com/southsignallab/eurorack-clock-firmware/raw/d6713473e05720d6f3eae93a82873f406bd6163b/docs/manual-source/assets/settings-input-config.png" alt="CONFIG page showing external timing and reset configuration." width="220"><br><sub>Shared clock/reset configuration</sub></td>
+<td align="center"><img src="https://github.com/southsignallab/eurorack-clock-firmware/raw/5a1dbb3a778da8b14b6a1a0261c9037056324333/docs/manual-source/assets/settings-inputs.png" alt="INPUTS settings page with INPUT 1 assigned to SYNC and INPUT 2 assigned to RESET." width="220"><br><sub>Input-role assignments</sub></td>
+<td align="center"><img src="https://github.com/southsignallab/eurorack-clock-firmware/raw/5a1dbb3a778da8b14b6a1a0261c9037056324333/docs/manual-source/assets/settings-input-config.png" alt="CONFIG page showing external timing and reset configuration." width="220"><br><sub>Shared clock/reset configuration</sub></td>
 </tr>
 </table>
 
