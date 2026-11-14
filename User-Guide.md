@@ -1,5 +1,5 @@
 > [!NOTE]
-> This Wiki page is generated from [docs/user-guide/README.md](https://github.com/southsignallab/eurorack-clock-firmware/blob/471c2a7045434519b90fd8224eee439307da1c27/docs/user-guide/README.md). Edit the repository source rather than the Wiki directly.
+> This Wiki page is generated from [docs/user-guide/README.md](https://github.com/southsignallab/eurorack-clock-firmware/blob/d6713473e05720d6f3eae93a82873f406bd6163b/docs/user-guide/README.md). Edit the repository source rather than the Wiki directly.
 
 <!-- Author: Axel Napolitano | License: PolyForm-Noncommercial-1.0.0 -->
 
@@ -31,5 +31,3 @@ The browser-readable guide is split along the same 24-chapter structure as the p
 - [22 Troubleshooting](22-Troubleshooting)
 - [23 Firmware installation and updates](23-Firmware-Installation-and-Updates)
 - [24 Technical status and specifications](24-Technical-Status-and-Specifications)
-
-<h6 align="center">From Munich with &#9829;</h6>

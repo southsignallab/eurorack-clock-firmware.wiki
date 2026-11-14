@@ -1,5 +1,5 @@
 > [!NOTE]
-> This Wiki page is generated from [docs/user-guide/22-troubleshooting.md](https://github.com/southsignallab/eurorack-clock-firmware/blob/471c2a7045434519b90fd8224eee439307da1c27/docs/user-guide/22-troubleshooting.md). Edit the repository source rather than the Wiki directly.
+> This Wiki page is generated from [docs/user-guide/22-troubleshooting.md](https://github.com/southsignallab/eurorack-clock-firmware/blob/d6713473e05720d6f3eae93a82873f406bd6163b/docs/user-guide/22-troubleshooting.md). Edit the repository source rather than the Wiki directly.
 
 <!-- Author: Axel Napolitano | License: PolyForm-Noncommercial-1.0.0 -->
 
@@ -21,5 +21,3 @@
 Work from the outside inward: **topology → transport → selected channel/mode → MUTE/OFF/PROBABILITY → rate → clock source**. This prevents chasing timing parameters when the real issue is simply that no event is eligible to reach the output.
 
 For external timing, separate the questions: first verify that a conditioned edge arrives, then verify that the correct input owns the SYNC role, then verify SOURCE/PPQN/EDGE, and only then tune FILTER, SMOOTHING or TIMEOUT.
-
-<h6 align="center">From Munich with &#9829;</h6>

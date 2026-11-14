@@ -1,5 +1,5 @@
 > [!NOTE]
-> This Wiki page is generated from [docs/user-guide/13-grooves-and-record.md](https://github.com/southsignallab/eurorack-clock-firmware/blob/471c2a7045434519b90fd8224eee439307da1c27/docs/user-guide/13-grooves-and-record.md). Edit the repository source rather than the Wiki directly.
+> This Wiki page is generated from [docs/user-guide/13-grooves-and-record.md](https://github.com/southsignallab/eurorack-clock-firmware/blob/d6713473e05720d6f3eae93a82873f406bd6163b/docs/user-guide/13-grooves-and-record.md). Edit the repository source rather than the Wiki directly.
 
 <!-- Author: Axel Napolitano | License: PolyForm-Noncommercial-1.0.0 -->
 
@@ -15,7 +15,7 @@ Groove is deterministic microtiming applied to the same master timeline as Clock
 
 `GROOVE → EDITOR` opens the graphical 128×64 Custom Groove editor. A Groove can contain **1–64 steps**. Solid beat guides and dotted step guides show the nominal grid; diamond markers show the actual timing position of each step. The selected diamond is filled. Marker positions may move early or late but are bounded so events remain monotonic and cannot overtake neighboring steps.
 
-<p align="center"><img src="https://github.com/southsignallab/eurorack-clock-firmware/raw/471c2a7045434519b90fd8224eee439307da1c27/docs/manual-source/assets/groove-editor-custom.png" alt="Custom Groove editor with beat and step guides plus diamond microtiming markers." width="360"><br><sub>Custom Groove editor — the grid is nominal time; diamonds are the stored microtiming positions.</sub></p>
+<p align="center"><img src="https://github.com/southsignallab/eurorack-clock-firmware/raw/d6713473e05720d6f3eae93a82873f406bd6163b/docs/manual-source/assets/groove-editor-custom.png" alt="Custom Groove editor with beat and step guides plus diamond microtiming markers." width="360"><br><sub>Custom Groove editor — the grid is nominal time; diamonds are the stored microtiming positions.</sub></p>
 
 Editor controls:
 
@@ -32,7 +32,7 @@ Changes are previewed live while transport runs but remain temporary until saved
 
 `GROOVE → RECORD` is a second input mode over the **same Custom Groove draft**. It uses the same grid and recorded diamond markers, plus a moving playhead driven by the real engine phase. A recorded Groove can therefore be opened immediately in `EDITOR` for manual cleanup and is stored in exactly the same Custom Groove format.
 
-<p align="center"><img src="https://github.com/southsignallab/eurorack-clock-firmware/raw/471c2a7045434519b90fd8224eee439307da1c27/docs/manual-source/assets/groove-record-live.png" alt="Custom Groove recorder showing recorded diamond markers and the live playhead." width="360"><br><sub>Groove Record — TAP events become signed microtiming offsets on the running grid.</sub></p>
+<p align="center"><img src="https://github.com/southsignallab/eurorack-clock-firmware/raw/d6713473e05720d6f3eae93a82873f406bd6163b/docs/manual-source/assets/groove-record-live.png" alt="Custom Groove recorder showing recorded diamond markers and the live playhead." width="360"><br><sub>Groove Record — TAP events become signed microtiming offsets on the running grid.</sub></p>
 
 Recorder controls:
 
@@ -60,5 +60,3 @@ Front-panel TAP capture preserves the high-resolution physical press timestamp t
 ### Custom Groove library
 
 The frozen 1.1.0 storage scope is **10 named Custom Groove slots**. The normal Groove page exposes `LOAD >`; saved Grooves can also be overwritten, renamed, or deleted with explicit safe confirmations. The Performance screen uses the stored name rather than a generic `CUSTOM` label. The earlier 99-slot idea remains a later storage target and is not part of the 1.1.0 release contract.
-
-<h6 align="center">From Munich with &#9829;</h6>

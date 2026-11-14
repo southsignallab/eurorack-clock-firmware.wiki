@@ -1,5 +1,5 @@
 > [!NOTE]
-> This Wiki page is generated from [docs/ARCHITECTURE.md](https://github.com/southsignallab/eurorack-clock-firmware/blob/471c2a7045434519b90fd8224eee439307da1c27/docs/ARCHITECTURE.md). Edit the repository source rather than the Wiki directly.
+> This Wiki page is generated from [docs/ARCHITECTURE.md](https://github.com/southsignallab/eurorack-clock-firmware/blob/d6713473e05720d6f3eae93a82873f406bd6163b/docs/ARCHITECTURE.md). Edit the repository source rather than the Wiki directly.
 
 <!-- Author: Axel Napolitano | License: PolyForm-Noncommercial-1.0.0 -->
 
@@ -343,5 +343,3 @@ Implementation files avoid repeating the same API prose. They document non-obvio
 - oversized `src/main.cpp` and implementation units.
 
 The architecture policy is a CI gate, not an advisory checklist.
-
-<h6 align="center">From Munich with &#9829;</h6>

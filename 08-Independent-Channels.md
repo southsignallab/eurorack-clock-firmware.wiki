@@ -1,5 +1,5 @@
 > [!NOTE]
-> This Wiki page is generated from [docs/user-guide/08-independent-channels.md](https://github.com/southsignallab/eurorack-clock-firmware/blob/471c2a7045434519b90fd8224eee439307da1c27/docs/user-guide/08-independent-channels.md). Edit the repository source rather than the Wiki directly.
+> This Wiki page is generated from [docs/user-guide/08-independent-channels.md](https://github.com/southsignallab/eurorack-clock-firmware/blob/d6713473e05720d6f3eae93a82873f406bd6163b/docs/user-guide/08-independent-channels.md). Edit the repository source rather than the Wiki directly.
 
 <!-- Author: Axel Napolitano | License: PolyForm-Noncommercial-1.0.0 -->
 
@@ -21,5 +21,3 @@ Use the channel overview to select an output, then open its settings. Generator 
 | `MUTE` | Suppresses output without discarding the generator state. |
 
 The dedicated [Clock](09-Clock-Mode), [Euclid](10-Euclid-Mode), and [Sequencer](11-Sequencer-Mode) chapters describe the generator-specific pages.
-
-<h6 align="center">From Munich with &#9829;</h6>

@@ -1,5 +1,5 @@
 > [!NOTE]
-> This Wiki page is generated from [CONTRIBUTING.md](https://github.com/southsignallab/eurorack-clock-firmware/blob/471c2a7045434519b90fd8224eee439307da1c27/CONTRIBUTING.md). Edit the repository source rather than the Wiki directly.
+> This Wiki page is generated from [CONTRIBUTING.md](https://github.com/southsignallab/eurorack-clock-firmware/blob/d6713473e05720d6f3eae93a82873f406bd6163b/CONTRIBUTING.md). Edit the repository source rather than the Wiki directly.
 
 <!-- Author: Axel Napolitano | License: PolyForm-Noncommercial-1.0.0 -->
 
@@ -60,5 +60,3 @@ Do not commit build directories, `.pio`, coverage output, simulator state, gener
 ## Generated Wiki
 
 The GitHub Wiki is generated from canonical repository Markdown by `scripts/build_wiki.py` and published by `.github/workflows/wiki.yml` after pushes to the default branch. Do not maintain duplicate Wiki-only documentation. When changing documentation structure, update the generator page manifest and run `python scripts/build_wiki.py --output build/wiki-preview` locally. The Wiki manual page must always expose the version-frozen ODT manual for the current firmware version.
-
-<h6 align="center">From Munich with &#9829;</h6>

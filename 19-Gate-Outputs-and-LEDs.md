@@ -1,5 +1,5 @@
 > [!NOTE]
-> This Wiki page is generated from [docs/user-guide/19-gate-outputs-and-leds.md](https://github.com/southsignallab/eurorack-clock-firmware/blob/471c2a7045434519b90fd8224eee439307da1c27/docs/user-guide/19-gate-outputs-and-leds.md). Edit the repository source rather than the Wiki directly.
+> This Wiki page is generated from [docs/user-guide/19-gate-outputs-and-leds.md](https://github.com/southsignallab/eurorack-clock-firmware/blob/d6713473e05720d6f3eae93a82873f406bd6163b/docs/user-guide/19-gate-outputs-and-leds.md). Edit the repository source rather than the Wiki directly.
 
 <!-- Author: Axel Napolitano | License: PolyForm-Noncommercial-1.0.0 -->
 
@@ -18,5 +18,3 @@ Gate length is selected in milliseconds: **1 / 2 / 5 / 10 / 20 / 50 / 100 ms**. 
 The front-panel LEDs are activity indicators for OUT 1–8. When troubleshooting, `GENERAL SETTINGS → DIAGNOSTICS → OUTPUTS` shows the eight logical gate-source states independently of the external patch. This helps distinguish a configuration/timing problem from wiring or downstream-module behavior.
 
 CLOCK always boots in STOP and keeps the eight gate-source GPIOs LOW through initialization. The final hardware has no MCU-controlled common output-enable line; safe startup is therefore enforced directly at the source GPIOs.
-
-<h6 align="center">From Munich with &#9829;</h6>

@@ -1,5 +1,5 @@
 > [!NOTE]
-> This Wiki page is generated from [.github/SECURITY.md](https://github.com/southsignallab/eurorack-clock-firmware/blob/471c2a7045434519b90fd8224eee439307da1c27/.github/SECURITY.md). Edit the repository source rather than the Wiki directly.
+> This Wiki page is generated from [.github/SECURITY.md](https://github.com/southsignallab/eurorack-clock-firmware/blob/d6713473e05720d6f3eae93a82873f406bd6163b/.github/SECURITY.md). Edit the repository source rather than the Wiki directly.
 
 <!-- Author: Axel Napolitano | License: PolyForm-Noncommercial-1.0.0 -->
 
@@ -26,5 +26,3 @@ Useful reports include:
 Relevant reports include software defects that can cause unsafe output state, persistence corruption, unintended firmware disclosure through release artifacts, malformed input handling, or simulator/build tooling that can produce materially misleading qualification results.
 
 Electrical design compliance and general Eurorack installation safety are engineering topics rather than software-security vulnerabilities, but defects that bypass CLOCK's explicit boot/output safety guarantees are in scope.
-
-<h6 align="center">From Munich with &#9829;</h6>

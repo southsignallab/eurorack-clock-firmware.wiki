@@ -1,5 +1,5 @@
 > [!NOTE]
-> This Wiki page is generated from [docs/VCV_DEVELOPMENT.md](https://github.com/southsignallab/eurorack-clock-firmware/blob/471c2a7045434519b90fd8224eee439307da1c27/docs/VCV_DEVELOPMENT.md). Edit the repository source rather than the Wiki directly.
+> This Wiki page is generated from [docs/VCV_DEVELOPMENT.md](https://github.com/southsignallab/eurorack-clock-firmware/blob/d6713473e05720d6f3eae93a82873f406bd6163b/docs/VCV_DEVELOPMENT.md). Edit the repository source rather than the Wiki directly.
 
 <!-- Author: Axel Napolitano | License: PolyForm-Noncommercial-1.0.0 -->
 
@@ -517,5 +517,3 @@ If the VCV plugin is ever sold rather than distributed free of charge, this lice
 - Rack user folder and command-line options: <https://vcvrack.com/manual/Installing>
 - Rack licensing and plugin exception: <https://github.com/VCVRack/Rack/blob/v2/LICENSE.md>
 - Rack SDK archive: <https://vcvrack.com/downloads/>
-
-<h6 align="center">From Munich with &#9829;</h6>

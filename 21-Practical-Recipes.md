@@ -1,5 +1,5 @@
 > [!NOTE]
-> This Wiki page is generated from [docs/user-guide/21-practical-recipes.md](https://github.com/southsignallab/eurorack-clock-firmware/blob/471c2a7045434519b90fd8224eee439307da1c27/docs/user-guide/21-practical-recipes.md). Edit the repository source rather than the Wiki directly.
+> This Wiki page is generated from [docs/user-guide/21-practical-recipes.md](https://github.com/southsignallab/eurorack-clock-firmware/blob/d6713473e05720d6f3eae93a82873f406bd6163b/docs/user-guide/21-practical-recipes.md). Edit the repository source rather than the Wiki directly.
 
 <!-- Author: Axel Napolitano | License: PolyForm-Noncommercial-1.0.0 -->
 
@@ -47,5 +47,3 @@ Use this short workflow when the musical feel matters more than drawing offsets 
 6. Open `EDITOR >` for precise marker correction and **SAVE** to a named Custom Groove slot.
 
 Recorder Count-In is local to Groove Record and is independent from the global transport Pre-Count. In `ENDLESS`, later passes overwrite only steps that receive a new TAP.
-
-<h6 align="center">From Munich with &#9829;</h6>

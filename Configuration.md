@@ -1,5 +1,5 @@
 > [!NOTE]
-> This Wiki page is generated from [docs/CONFIGURATION.md](https://github.com/southsignallab/eurorack-clock-firmware/blob/471c2a7045434519b90fd8224eee439307da1c27/docs/CONFIGURATION.md). Edit the repository source rather than the Wiki directly.
+> This Wiki page is generated from [docs/CONFIGURATION.md](https://github.com/southsignallab/eurorack-clock-firmware/blob/d6713473e05720d6f3eae93a82873f406bd6163b/docs/CONFIGURATION.md). Edit the repository source rather than the Wiki directly.
 
 <!-- Author: Axel Napolitano -->
 <!-- License: PolyForm-Noncommercial-1.0.0 -->
@@ -172,5 +172,3 @@ The post-1.1 Sequencer-2.0 development source raises the logical image to the ex
 Because the existing storage implementation keeps a complete staging image in static RAM, the 12-KiB development configuration adds 4 KiB of BSS versus 1.1.0. It remains **development-only until a real STM32F401 ELF passes the 90% RAM/Flash gate**; host persistence tests are not target-memory evidence. Firmware owns sector 0 plus sectors 3..5, for 224 KiB total Flash. `scripts/platformio_memory_gate.py` enforces the additional 90% Flash/RAM headroom policy after linking.
 
 Preset names are limited to 16 display-supported characters. Storage records are schema-versioned and CRC-32 protected; do not serialize raw C++ structs into Flash.
-
-<h6 align="center">From Munich with &#9829;</h6>

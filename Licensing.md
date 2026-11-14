@@ -1,5 +1,5 @@
 > [!NOTE]
-> This Wiki page is generated from [docs/LICENSING.md](https://github.com/southsignallab/eurorack-clock-firmware/blob/471c2a7045434519b90fd8224eee439307da1c27/docs/LICENSING.md). Edit the repository source rather than the Wiki directly.
+> This Wiki page is generated from [docs/LICENSING.md](https://github.com/southsignallab/eurorack-clock-firmware/blob/d6713473e05720d6f3eae93a82873f406bd6163b/docs/LICENSING.md). Edit the repository source rather than the Wiki directly.
 
 <!-- Author: Axel Napolitano | License: PolyForm-Noncommercial-1.0.0 -->
 
@@ -41,6 +41,10 @@ CI must fail if the embedded PlatformIO environment returns to `framework = ardu
 
 The firmware embeds only the native-resolution 1-bit numeral/dash raster data required by the OLED UI. The repository does not distribute a font file. Apache-2.0 attribution remains in `THIRD_PARTY_NOTICES.md`.
 
+## Ubuntu Sans fonts (documentation tooling)
+
+`third_party/fonts/ubuntu-sans/` holds Canonical's unmodified Ubuntu Sans and Ubuntu Sans Mono Latin web-font subsets with `LICENCE.txt` (Ubuntu Font Licence 1.0). `scripts/generate_readme_hero.py` uses them to render the README hero images; CI needs them to run `--check`. They are not part of the firmware, the simulator, the VCV plugin or release packages. File provenance and hashes are listed in `THIRD_PARTY_NOTICES.md`. The fonts must stay unmodified and must be distributed together with their licence; `scripts/check_embedded_dependencies.py` enforces both.
+
 ## Native simulator
 
 The optional desktop simulator links SDL3 under the zlib license. SDL is not linked into STM32 firmware and does not alter the embedded runtime license set.
@@ -62,5 +66,3 @@ The distribution boundary is therefore:
 | Rack/Core source and panel assets | no | no | no | deliberately not consumed |
 
 `scripts/check_architecture.py` rejects Rack API references outside `vcv/`, and the VCV workflow rejects packages containing SDK or Rack-runtime payloads. If CLOCK's Rack plugin is ever distributed for a fee, the licensing assumption must be reviewed before that distribution.
-
-<h6 align="center">From Munich with &#9829;</h6>

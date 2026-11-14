@@ -1,5 +1,5 @@
 > [!NOTE]
-> This Wiki page is generated from [docs/V1_FORWARD_COMPATIBILITY.md](https://github.com/southsignallab/eurorack-clock-firmware/blob/471c2a7045434519b90fd8224eee439307da1c27/docs/V1_FORWARD_COMPATIBILITY.md). Edit the repository source rather than the Wiki directly.
+> This Wiki page is generated from [docs/V1_FORWARD_COMPATIBILITY.md](https://github.com/southsignallab/eurorack-clock-firmware/blob/d6713473e05720d6f3eae93a82873f406bd6163b/docs/V1_FORWARD_COMPATIBILITY.md). Edit the repository source rather than the Wiki directly.
 
 <!-- Author: Axel Napolitano | License: PolyForm-Noncommercial-1.0.0 -->
 
@@ -129,5 +129,3 @@ The following remain physical qualification work and are not inferred from host 
 - SYNC/RST behavior with representative real Eurorack signal sources;
 - real target ELF Flash/RAM measurement before any persistence-capacity change;
 - decision on timer Input Capture only if HIL demonstrates that the existing EXTI path does not meet the V1 timing requirement.
-
-<h6 align="center">From Munich with &#9829;</h6>

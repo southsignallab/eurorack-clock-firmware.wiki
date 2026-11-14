@@ -1,5 +1,5 @@
 > [!NOTE]
-> This Wiki page is generated from [docs/DEVELOPMENT.md](https://github.com/southsignallab/eurorack-clock-firmware/blob/471c2a7045434519b90fd8224eee439307da1c27/docs/DEVELOPMENT.md). Edit the repository source rather than the Wiki directly.
+> This Wiki page is generated from [docs/DEVELOPMENT.md](https://github.com/southsignallab/eurorack-clock-firmware/blob/d6713473e05720d6f3eae93a82873f406bd6163b/docs/DEVELOPMENT.md). Edit the repository source rather than the Wiki directly.
 
 <!-- Author: Axel Napolitano | License: PolyForm-Noncommercial-1.0.0 -->
 
@@ -294,7 +294,7 @@ Do not hard-code a second firmware version in workflows or production code. The 
 
 ## Doxygen
 
-A repository `Doxyfile` is provided for generated API documentation. The documentation-quality checker validates repository-local links, README footers, fenced Markdown blocks, SVG accessibility metadata, and current-version identity before Doxygen generation.
+A repository `Doxyfile` is provided for generated API documentation. The documentation-quality checker validates repository-local links, the absence of the retired README footer, fenced Markdown blocks, SVG accessibility metadata, and current-version identity before Doxygen generation.
 
 ```bash
 python scripts/check_documentation.py
@@ -306,5 +306,3 @@ Generated HTML output goes to `build/doxygen/` and is ignored by Git. The Doxyfi
 ## License
 
 Project software is licensed under `PolyForm-Noncommercial-1.0.0`. See `LICENSE.md` and `NOTICE.txt`. Third-party components retain their upstream licenses; see `THIRD_PARTY_NOTICES.md` and `third_party/`.
-
-<h6 align="center">From Munich with &#9829;</h6>

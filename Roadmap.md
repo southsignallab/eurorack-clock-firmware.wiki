@@ -1,5 +1,5 @@
 > [!NOTE]
-> This Wiki page is generated from [docs/ROADMAP.md](https://github.com/southsignallab/eurorack-clock-firmware/blob/471c2a7045434519b90fd8224eee439307da1c27/docs/ROADMAP.md). Edit the repository source rather than the Wiki directly.
+> This Wiki page is generated from [docs/ROADMAP.md](https://github.com/southsignallab/eurorack-clock-firmware/blob/d6713473e05720d6f3eae93a82873f406bd6163b/docs/ROADMAP.md). Edit the repository source rather than the Wiki directly.
 
 <!-- Author: Axel Napolitano | License: PolyForm-Noncommercial-1.0.0 -->
 
@@ -308,5 +308,3 @@ These are not committed releases. They stay experimental until musical testing j
 - Development builds may use SemVer prerelease/build metadata; ordinary commits do not require a product-version bump.
 
 The roadmap is directional, not a promise that every listed feature will ship unchanged. A milestone may be narrowed, reordered, or dropped when measurement, usability testing, memory budgets, or musical testing show that the proposed behavior does not justify its cost.
-
-<h6 align="center">From Munich with &#9829;</h6>

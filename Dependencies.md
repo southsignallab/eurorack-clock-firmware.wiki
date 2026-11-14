@@ -1,5 +1,5 @@
 > [!NOTE]
-> This Wiki page is generated from [docs/DEPENDENCIES.md](https://github.com/southsignallab/eurorack-clock-firmware/blob/471c2a7045434519b90fd8224eee439307da1c27/docs/DEPENDENCIES.md). Edit the repository source rather than the Wiki directly.
+> This Wiki page is generated from [docs/DEPENDENCIES.md](https://github.com/southsignallab/eurorack-clock-firmware/blob/d6713473e05720d6f3eae93a82873f406bd6163b/docs/DEPENDENCIES.md). Edit the repository source rather than the Wiki directly.
 
 <!-- Author: Axel Napolitano -->
 <!-- License: PolyForm-Noncommercial-1.0.0 -->
@@ -53,5 +53,3 @@ Rack API references are architecture-confined to `vcv/`; production firmware, `c
 ## Architectural policy
 
 CI rejects new `lib_deps`, framework hardware access outside HAL/pin mapping, and any return of the Arduino framework to the embedded environment. New runtime dependencies require an explicit architecture and licensing review.
-
-<h6 align="center">From Munich with &#9829;</h6>

@@ -1,5 +1,5 @@
 > [!NOTE]
-> This Wiki page is generated from [docs/user-guide/03-two-minute-quick-start.md](https://github.com/southsignallab/eurorack-clock-firmware/blob/471c2a7045434519b90fd8224eee439307da1c27/docs/user-guide/03-two-minute-quick-start.md). Edit the repository source rather than the Wiki directly.
+> This Wiki page is generated from [docs/user-guide/03-two-minute-quick-start.md](https://github.com/southsignallab/eurorack-clock-firmware/blob/d6713473e05720d6f3eae93a82873f406bd6163b/docs/user-guide/03-two-minute-quick-start.md). Edit the repository source rather than the Wiki directly.
 
 <!-- Author: Axel Napolitano | License: PolyForm-Noncommercial-1.0.0 -->
 
@@ -18,5 +18,3 @@ For a first patch:
 
 > [!TIP]
 > Start with One Clock until the transport and navigation feel natural. Independent mode is where CLOCK becomes an eight-channel rhythm tool; Divider Bank is the fastest way to obtain conventional clock divisions.
-
-<h6 align="center">From Munich with &#9829;</h6>
