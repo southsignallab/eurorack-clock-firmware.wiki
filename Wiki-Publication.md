@@ -1,11 +1,11 @@
 > [!NOTE]
-> This Wiki page is generated from [docs/WIKI.md](https://github.com/southsignallab/eurorack-clock-firmware/blob/60f69492678bb4d39872236b09dd15c1eb6239ee/docs/WIKI.md). Edit the repository source rather than the Wiki directly.
+> This Wiki page is generated from [docs/WIKI.md](https://github.com/southsignallab/eurorack-clock-firmware/blob/8d8ba1c14783e83129fab097be90a0e52d21f97b/docs/WIKI.md). Edit the repository source rather than the Wiki directly.
 
 <!-- Author: Axel Napolitano | License: PolyForm-Noncommercial-1.0.0 -->
 
 # GitHub Wiki Publication
 
-The GitHub Wiki is a **generated publication surface**, not a second documentation source. Canonical content stays in the repository and is transformed by [`scripts/build_wiki.py`](https://github.com/southsignallab/eurorack-clock-firmware/blob/60f69492678bb4d39872236b09dd15c1eb6239ee/scripts/build_wiki.py). The [`Publish Wiki`](https://github.com/southsignallab/eurorack-clock-firmware/blob/60f69492678bb4d39872236b09dd15c1eb6239ee/.github/workflows/wiki.yml) workflow rebuilds the Wiki after every push that reaches the repository default branch and can also be run manually.
+The GitHub Wiki is a **generated publication surface**, not a second documentation source. Canonical content stays in the repository and is transformed by [`scripts/build_wiki.py`](https://github.com/southsignallab/eurorack-clock-firmware/blob/8d8ba1c14783e83129fab097be90a0e52d21f97b/scripts/build_wiki.py). The [`Publish Wiki`](https://github.com/southsignallab/eurorack-clock-firmware/blob/8d8ba1c14783e83129fab097be90a0e52d21f97b/.github/workflows/wiki.yml) workflow rebuilds the Wiki after every push that reaches the repository default branch and can also be run manually.
 
 ## Generated structure
 

@@ -1,5 +1,5 @@
 > [!NOTE]
-> This Wiki page is generated from [docs/DEVELOPMENT.md](https://github.com/southsignallab/eurorack-clock-firmware/blob/60f69492678bb4d39872236b09dd15c1eb6239ee/docs/DEVELOPMENT.md). Edit the repository source rather than the Wiki directly.
+> This Wiki page is generated from [docs/DEVELOPMENT.md](https://github.com/southsignallab/eurorack-clock-firmware/blob/8d8ba1c14783e83129fab097be90a0e52d21f97b/docs/DEVELOPMENT.md). Edit the repository source rather than the Wiki directly.
 
 <!-- Author: Axel Napolitano | License: PolyForm-Noncommercial-1.0.0 -->
 
@@ -290,7 +290,7 @@ The release source of truth is:
 src/version.h
 ```
 
-Do not hard-code a second firmware version in workflows or production code. The manual preparation tool reads the same value, stamps it into body text, metadata, and cover/back-cover artwork, and freezes the corresponding release ODT before tagging.
+Do not hard-code a second firmware version in workflows or production code. The manual preparation tool reads the same value, stamps it into body text (including the cover's version line) and metadata, and freezes the corresponding release ODT before tagging.
 
 ## Doxygen
 
