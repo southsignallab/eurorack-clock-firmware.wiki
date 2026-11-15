@@ -1,5 +1,5 @@
 > [!NOTE]
-> This Wiki page is generated from [docs/DEVELOPER_README.md](https://github.com/southsignallab/eurorack-clock-firmware/blob/d54594f86df6f64f0a4f71bc1c1b57c73c05dae5/docs/DEVELOPER_README.md). Edit the repository source rather than the Wiki directly.
+> This Wiki page is generated from [docs/DEVELOPER_README.md](https://github.com/southsignallab/eurorack-clock-firmware/blob/4976f3e01b3f4f8339b7f13ab180c03ce1c9b71b/docs/DEVELOPER_README.md). Edit the repository source rather than the Wiki directly.
 
 <!-- Author: Axel Napolitano | License: PolyForm-Noncommercial-1.0.0 -->
 
@@ -226,12 +226,12 @@ Two further environments build the SSD1315 profile with `-DCLOCK_RUNTIME_INSTRUM
 | `blackpill_f401cc_debug_instrumented` | PlatformIO debug default (`-Og -g2 -ggdb2`) |
 | `blackpill_f401cc_timing` | Release level `-Os` with debug symbols, for timing numbers that transfer to release images |
 
-The firmware enables the DWT cycle counter at boot and records the longest TIM3 scheduler ISR body, the longest foreground `InterruptLock` section (both in CPU cycles at 84 MHz) and the number of rising gate edges moved by one scheduler tick. Read them over SWD from the C symbol `gClockRuntimeCounters` (for example `print gClockRuntimeCounters` in GDB); `measurementOverheadCycles` holds the cost of two back-to-back counter reads, and `cycleCounterRunning` is zero if the counter did not start. Nothing is printed from an interrupt. Release environments contain none of this code: the flag stops the build unless `build_type = debug`.
+The firmware enables the DWT cycle counter at boot and records the longest TIM3 scheduler ISR body, the longest foreground `InterruptLock` section (both in CPU cycles at 84 MHz), the number of rising gate edges moved by one scheduler tick, the scheduler ticks caught up beyond one per interrupt (`caughtUpSchedulerTicks`) and the interrupts that reached the catch-up limit (`schedulerCatchUpLimitHits`). Read them over SWD from the C symbol `gClockRuntimeCounters` (for example `print gClockRuntimeCounters` in GDB); `measurementOverheadCycles` holds the cost of two back-to-back counter reads, and `cycleCounterRunning` is zero if the counter did not start. Nothing is printed from an interrupt. Release environments contain none of this code: the flag stops the build unless `build_type = debug`.
 
 ## 12. Windows: upload through DFU
 
 > [!CAUTION]
-> Before connecting the Black Pill USB port, switch the Eurorack system off and preferably unplug CLOCK's Eurorack ribbon cable. Do not power the module from USB and the Eurorack bus at the same time. The user-facing first-install/update/recovery procedure is maintained in [`FIRMWARE_UPDATE.md`](https://github.com/southsignallab/eurorack-clock-firmware/blob/d54594f86df6f64f0a4f71bc1c1b57c73c05dae5/docs/FIRMWARE_UPDATE.md).
+> Before connecting the Black Pill USB port, switch the Eurorack system off and preferably unplug CLOCK's Eurorack ribbon cable. Do not power the module from USB and the Eurorack bus at the same time. The user-facing first-install/update/recovery procedure is maintained in [`FIRMWARE_UPDATE.md`](https://github.com/southsignallab/eurorack-clock-firmware/blob/4976f3e01b3f4f8339b7f13ab180c03ce1c9b71b/docs/FIRMWARE_UPDATE.md).
 
 The project uses a persistence-preserving custom DFU upload command. The ELF is split into the sector-0 boot/vector image and the sectors-3..5 application image; Flash sectors 1 and 2 are never included in either transfer. Do not replace this with PlatformIO's default contiguous `firmware.bin` upload, because that raw image would span and overwrite the persistent A/B sectors.
 

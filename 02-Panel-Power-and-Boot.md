@@ -1,11 +1,11 @@
 > [!NOTE]
-> This Wiki page is generated from [docs/user-guide/02-panel-power-and-boot.md](https://github.com/southsignallab/eurorack-clock-firmware/blob/d54594f86df6f64f0a4f71bc1c1b57c73c05dae5/docs/user-guide/02-panel-power-and-boot.md). Edit the repository source rather than the Wiki directly.
+> This Wiki page is generated from [docs/user-guide/02-panel-power-and-boot.md](https://github.com/southsignallab/eurorack-clock-firmware/blob/4976f3e01b3f4f8339b7f13ab180c03ce1c9b71b/docs/user-guide/02-panel-power-and-boot.md). Edit the repository source rather than the Wiki directly.
 
 <!-- Author: Axel Napolitano | License: PolyForm-Noncommercial-1.0.0 -->
 
 # 2 Panel, power and boot
 
-![Numbered CLOCK front panel as engraved: the OLED window at the upper left, the DATA/ENTER encoder at the upper right, START/PAUSE, TAP TEMPO/SHIFT and STOP/BACK buttons below them, the IN 1 and IN 2 inputs in the middle, and eight numbered output jacks with activity LEDs in a 4×2 matrix.](https://github.com/southsignallab/eurorack-clock-firmware/raw/d54594f86df6f64f0a4f71bc1c1b57c73c05dae5/docs/manual-source/assets/front-panel-anatomy.svg)
+![Numbered CLOCK front panel as engraved: the OLED window at the upper left, the DATA/ENTER encoder at the upper right, START/PAUSE, TAP TEMPO/SHIFT and STOP/BACK buttons below them, the IN 1 and IN 2 inputs in the middle, and eight numbered output jacks with activity LEDs in a 4×2 matrix.](https://github.com/southsignallab/eurorack-clock-firmware/raw/4976f3e01b3f4f8339b7f13ab180c03ce1c9b71b/docs/manual-source/assets/front-panel-anatomy.svg)
 
 | No. | Element | Function |
 | ---: | --- | --- |
@@ -25,6 +25,6 @@ CLOCK always powers up in **STOP**. Stored configuration is restored, but a prev
 
 The boot sequence initializes the scheduler in STOP and keeps all eight gate source GPIOs LOW until startup is complete. Because the final pin map has no MCU-controlled shared `/OE`, firmware safety is enforced directly at the eight source GPIOs. This prevents a normal power-up from becoming eight accidental triggers in a patched rack.
 
-![Boot screen halfway through its one-second progress sequence, showing the CLOCK wordmark and the two-pixel progress bar at the bottom.](https://github.com/southsignallab/eurorack-clock-firmware/raw/d54594f86df6f64f0a4f71bc1c1b57c73c05dae5/docs/manual-source/assets/boot-500.png)
+![Boot screen halfway through its one-second progress sequence, showing the CLOCK wordmark and the two-pixel progress bar at the bottom.](https://github.com/southsignallab/eurorack-clock-firmware/raw/4976f3e01b3f4f8339b7f13ab180c03ce1c9b71b/docs/manual-source/assets/boot-500.png)
 
 The normal boot screen lasts about one second. Holding the encoder push continuously through the complete boot sequence enters the compile-time selected Easter egg; see [Section 21](#21-hidden-boot-easter-eggs).
