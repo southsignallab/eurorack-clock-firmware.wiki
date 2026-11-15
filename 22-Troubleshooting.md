@@ -1,5 +1,5 @@
 > [!NOTE]
-> This Wiki page is generated from [docs/user-guide/22-troubleshooting.md](https://github.com/southsignallab/eurorack-clock-firmware/blob/8da67afa3223e4185d71e39878133bdada07f7e9/docs/user-guide/22-troubleshooting.md). Edit the repository source rather than the Wiki directly.
+> This Wiki page is generated from [docs/user-guide/22-troubleshooting.md](https://github.com/southsignallab/eurorack-clock-firmware/blob/f55fb9eef4ed404f12a6f18e2b34dec4b176d8d1/docs/user-guide/22-troubleshooting.md). Edit the repository source rather than the Wiki directly.
 
 <!-- Author: Axel Napolitano | License: PolyForm-Noncommercial-1.0.0 -->
 
