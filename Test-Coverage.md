@@ -1,5 +1,5 @@
 > [!NOTE]
-> This Wiki page is generated from [docs/TEST_COVERAGE.md](https://github.com/southsignallab/eurorack-clock-firmware/blob/fe9be4e47b5b753689141503590f03f7cb4aac91/docs/TEST_COVERAGE.md). Edit the repository source rather than the Wiki directly.
+> This Wiki page is generated from [docs/TEST_COVERAGE.md](https://github.com/southsignallab/eurorack-clock-firmware/blob/c3741e88b2eec5c786e7d001a4a5a879307f9d56/docs/TEST_COVERAGE.md). Edit the repository source rather than the Wiki directly.
 
 <!-- Author: Axel Napolitano | License: PolyForm-Noncommercial-1.0.0 -->
 

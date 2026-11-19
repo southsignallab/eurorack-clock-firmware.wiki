@@ -1,5 +1,5 @@
 > [!NOTE]
-> This Wiki page is generated from [docs/DEVELOPER_README.md](https://github.com/southsignallab/eurorack-clock-firmware/blob/fe9be4e47b5b753689141503590f03f7cb4aac91/docs/DEVELOPER_README.md). Edit the repository source rather than the Wiki directly.
+> This Wiki page is generated from [docs/DEVELOPER_README.md](https://github.com/southsignallab/eurorack-clock-firmware/blob/c3741e88b2eec5c786e7d001a4a5a879307f9d56/docs/DEVELOPER_README.md). Edit the repository source rather than the Wiki directly.
 
 <!-- Author: Axel Napolitano | License: PolyForm-Noncommercial-1.0.0 -->
 
@@ -226,12 +226,12 @@ Two further environments build the SSD1315 profile with `-DCLOCK_RUNTIME_INSTRUM
 | `blackpill_f401cc_debug_instrumented` | PlatformIO debug default (`-Og -g2 -ggdb2`) |
 | `blackpill_f401cc_timing` | Release level `-Os` with debug symbols, for timing numbers that transfer to release images |
 
-The firmware enables the DWT cycle counter at boot and records the longest TIM3 scheduler ISR body, the longest foreground `InterruptLock` section (both in CPU cycles at 84 MHz), the number of rising gate edges moved by one scheduler tick, the scheduler ticks caught up beyond one per interrupt (`caughtUpSchedulerTicks`), the interrupts that reached the catch-up limit (`schedulerCatchUpLimitHits`) and the staged changes that had to compute under the lock after three stale preparations (`stagedSwapFallbacks`). Read them over SWD from the C symbol `gClockRuntimeCounters` (for example `print gClockRuntimeCounters` in GDB); `measurementOverheadCycles` holds the cost of two back-to-back counter reads, and `cycleCounterRunning` is zero if the counter did not start. Nothing is printed from an interrupt. Release environments contain none of this code: the flag stops the build unless `build_type = debug`.
+The firmware enables the DWT cycle counter at boot and records the longest TIM3 scheduler ISR body, the longest foreground `InterruptLock` section (both in CPU cycles at 84 MHz), the number of rising gate edges moved by one scheduler tick, the scheduler ticks caught up beyond one per interrupt (`caughtUpSchedulerTicks`), the interrupts that reached the catch-up limit (`schedulerCatchUpLimitHits`) the staged changes that had to compute under the lock after three stale preparations (`stagedSwapFallbacks`), the opposite edges queued for merged INPUT 1/2 interrupts (`synthesizedInputEdges`), the encoder anchors taken at rest (`encoderAnchors`), the A/B state at the last anchor request (`encoderAnchorRequestPhase`, bit 1 = A, bit 0 = B) and the partial encoder counts discarded in the detent state (`encoderDiscardedRemainders`). Read them over SWD from the C symbol `gClockRuntimeCounters` (for example `print gClockRuntimeCounters` in GDB); `measurementOverheadCycles` holds the cost of two back-to-back counter reads, and `cycleCounterRunning` is zero if the counter did not start. Nothing is printed from an interrupt. Release environments contain none of this code: the flag stops the build unless `build_type = debug`.
 
 ## 12. Windows: upload through DFU
 
 > [!CAUTION]
-> Before connecting the Black Pill USB port, switch the Eurorack system off and preferably unplug CLOCK's Eurorack ribbon cable. Do not power the module from USB and the Eurorack bus at the same time. The user-facing first-install/update/recovery procedure is maintained in [`FIRMWARE_UPDATE.md`](https://github.com/southsignallab/eurorack-clock-firmware/blob/fe9be4e47b5b753689141503590f03f7cb4aac91/docs/FIRMWARE_UPDATE.md).
+> Before connecting the Black Pill USB port, switch the Eurorack system off and preferably unplug CLOCK's Eurorack ribbon cable. Do not power the module from USB and the Eurorack bus at the same time. The user-facing first-install/update/recovery procedure is maintained in [`FIRMWARE_UPDATE.md`](https://github.com/southsignallab/eurorack-clock-firmware/blob/c3741e88b2eec5c786e7d001a4a5a879307f9d56/docs/FIRMWARE_UPDATE.md).
 
 The project uses a persistence-preserving custom DFU upload command. The ELF is split into the sector-0 boot/vector image and the sectors-3..5 application image; Flash sectors 1 and 2 are never included in either transfer. Do not replace this with PlatformIO's default contiguous `firmware.bin` upload, because that raw image would span and overwrite the persistent A/B sectors.
 
