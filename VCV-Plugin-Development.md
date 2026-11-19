@@ -1,5 +1,5 @@
 > [!NOTE]
-> This Wiki page is generated from [docs/VCV_DEVELOPMENT.md](https://github.com/southsignallab/eurorack-clock-firmware/blob/c3741e88b2eec5c786e7d001a4a5a879307f9d56/docs/VCV_DEVELOPMENT.md). Edit the repository source rather than the Wiki directly.
+> This Wiki page is generated from [docs/VCV_DEVELOPMENT.md](https://github.com/southsignallab/eurorack-clock-firmware/blob/ad19e42393454f76584da99017d510f0ac531152/docs/VCV_DEVELOPMENT.md). Edit the repository source rather than the Wiki directly.
 
 <!-- Author: Axel Napolitano | License: PolyForm-Noncommercial-1.0.0 -->
 
@@ -193,7 +193,7 @@ python -m unittest discover -s scripts/tests -p 'test_*.py' -v
 python scripts/check_vcv_runtime_coverage.py
 ```
 
-The CTest suite includes `vcv_runtime_adapter_tests`. These tests exercise the real CLOCK boot path, scheduler, controls, gate outputs, persistence image and external-input bridge without requiring Rack itself. `check_vcv_runtime_coverage.py` rebuilds that adapter with GCC coverage and enforces 95% line, 95% function and 90% non-throw decision-branch coverage.
+The CTest suite includes `vcv_runtime_adapter_tests`. These tests exercise the real CLOCK boot path, scheduler, controls, gate outputs, persistence image and external-input bridge without requiring Rack itself. `check_vcv_runtime_coverage.py` rebuilds that adapter with GCC coverage and enforces 95% line, 95% function and 90% non-throw decision-branch coverage. On Windows it uses MinGW-w64 `gcc`, `g++`, `gcov` and `ninja` from `PATH` (MSYS2 UCRT64, `C:\msys64\ucrt64\bin` first); MSVC writes no gcov data. Without them the check stops with exit code 2 and names the missing tools; WSL works as well.
 
 ### 1.7 Verify generated panel assets
 

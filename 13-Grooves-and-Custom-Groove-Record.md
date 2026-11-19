@@ -1,5 +1,5 @@
 > [!NOTE]
-> This Wiki page is generated from [docs/user-guide/13-grooves-and-record.md](https://github.com/southsignallab/eurorack-clock-firmware/blob/c3741e88b2eec5c786e7d001a4a5a879307f9d56/docs/user-guide/13-grooves-and-record.md). Edit the repository source rather than the Wiki directly.
+> This Wiki page is generated from [docs/user-guide/13-grooves-and-record.md](https://github.com/southsignallab/eurorack-clock-firmware/blob/ad19e42393454f76584da99017d510f0ac531152/docs/user-guide/13-grooves-and-record.md). Edit the repository source rather than the Wiki directly.
 
 <!-- Author: Axel Napolitano | License: PolyForm-Noncommercial-1.0.0 -->
 
@@ -9,13 +9,13 @@ Groove is deterministic microtiming applied to the same master timeline as Clock
 
 ### Factory Grooves
 
-`TIMING → GROOVE` offers `OFF`, `SWING 54`, `SWING 58`, `SWING 62`, `SWING 66`, and `POCKET A / B / C`. **AMOUNT** scales the selected pattern from straight (`0%`) through its stored shape (`100%`), while **ROTATE** changes where that pattern starts against the channel timeline. One Clock owns one global Groove; Independent stores Groove per channel and applies it equally to Clock, Euclid and Sequencer event timing.
+`TIMING → GROOVE` offers `OFF`, `SWING 54`, `SWING 58`, `SWING 62`, `SWING 66`, and `POCKET A / B / C`. `CUSTOM` follows at the end of the list only while at least one Custom Groove slot holds a groove; it then uses the slot already selected for the channel or, if that slot is empty, the first stored groove. **AMOUNT** scales the selected pattern from straight (`0%`) through its stored shape (`100%`), while **ROTATE** changes where that pattern starts against the channel timeline. One Clock owns one global Groove; Independent stores Groove per channel and applies it equally to Clock, Euclid and Sequencer event timing.
 
 ### Custom Groove Editor
 
 `GROOVE → EDITOR` opens the graphical 128×64 Custom Groove editor. A Groove can contain **1–64 steps**. Solid beat guides and dotted step guides show the nominal grid; diamond markers show the actual timing position of each step. The selected diamond is filled. Marker positions may move early or late but are bounded so events remain monotonic and cannot overtake neighboring steps.
 
-<p align="center"><img src="https://github.com/southsignallab/eurorack-clock-firmware/raw/c3741e88b2eec5c786e7d001a4a5a879307f9d56/docs/manual-source/assets/groove-editor-custom.png" alt="Custom Groove editor with beat and step guides plus diamond microtiming markers." width="360"><br><sub>Custom Groove editor — the grid is nominal time; diamonds are the stored microtiming positions.</sub></p>
+<p align="center"><img src="https://github.com/southsignallab/eurorack-clock-firmware/raw/ad19e42393454f76584da99017d510f0ac531152/docs/manual-source/assets/groove-editor-custom.png" alt="Custom Groove editor with beat and step guides plus diamond microtiming markers." width="360"><br><sub>Custom Groove editor — the grid is nominal time; diamonds are the stored microtiming positions.</sub></p>
 
 Editor controls:
 
@@ -32,7 +32,7 @@ Changes are previewed live while transport runs but remain temporary until saved
 
 `GROOVE → RECORD` is a second input mode over the **same Custom Groove draft**. It uses the same grid and recorded diamond markers, plus a moving playhead driven by the real engine phase. A recorded Groove can therefore be opened immediately in `EDITOR` for manual cleanup and is stored in exactly the same Custom Groove format.
 
-<p align="center"><img src="https://github.com/southsignallab/eurorack-clock-firmware/raw/c3741e88b2eec5c786e7d001a4a5a879307f9d56/docs/manual-source/assets/groove-record-live.png" alt="Custom Groove recorder showing recorded diamond markers and the live playhead." width="360"><br><sub>Groove Record — TAP events become signed microtiming offsets on the running grid.</sub></p>
+<p align="center"><img src="https://github.com/southsignallab/eurorack-clock-firmware/raw/ad19e42393454f76584da99017d510f0ac531152/docs/manual-source/assets/groove-record-live.png" alt="Custom Groove recorder showing recorded diamond markers and the live playhead." width="360"><br><sub>Groove Record — TAP events become signed microtiming offsets on the running grid.</sub></p>
 
 Recorder controls:
 
@@ -43,6 +43,8 @@ Recorder controls:
 - **BACK** — leave/confirm discard using the same shared-draft rules as the editor.
 
 The Record menu provides **MODE** (`ONE SHOT / ENDLESS`), recorder **COUNT IN** (`OFF / 1–64`, default `4`), **LENGTH** (`1–64`), **ZOOM**, **SAVE**, `EDITOR >`, and **CLEAR**. `ONE SHOT` stops at the end of one pattern pass. `ENDLESS` wraps and continues; only steps that receive a new TAP are overwritten, so an existing Groove can be refined over repeated passes.
+
+The recording grid is the grid of the channel that plays the Groove. When recording starts in the middle of a step, for example while the clock already runs, capture begins at the next step of that channel and numbers the steps as playback does, so a recorded Groove plays back exactly where it was tapped.
 
 Front-panel TAP capture preserves the high-resolution physical press timestamp through button debounce before converting it to a signed per-step offset. Host tests verify that software contract; absolute physical switch latency/jitter remains a HIL measurement.
 

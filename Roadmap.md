@@ -1,5 +1,5 @@
 > [!NOTE]
-> This Wiki page is generated from [docs/ROADMAP.md](https://github.com/southsignallab/eurorack-clock-firmware/blob/c3741e88b2eec5c786e7d001a4a5a879307f9d56/docs/ROADMAP.md). Edit the repository source rather than the Wiki directly.
+> This Wiki page is generated from [docs/ROADMAP.md](https://github.com/southsignallab/eurorack-clock-firmware/blob/ad19e42393454f76584da99017d510f0ac531152/docs/ROADMAP.md). Edit the repository source rather than the Wiki directly.
 
 <!-- Author: Axel Napolitano | License: PolyForm-Noncommercial-1.0.0 -->
 
@@ -11,8 +11,8 @@ This roadmap separates the first stable DIY release from later musical expansion
 
 ```mermaid
 flowchart LR
-    V1["1.0.1<br/>Stable baseline"] --> G["NOW<br/>1.1.0<br/>Grooves + Pre-Count"]
-    G --> S["1.2.x<br/>Sequencer 2.0"]
+    V1["1.0.1<br/>Stable baseline"] --> G["1.1.0<br/>Grooves + Pre-Count"]
+    G --> S["NOW<br/>1.2.0<br/>Sequencer 2.0"]
     S --> E["1.3.x<br/>Euclid Auto-Fill<br/>Conditions"]
     E --> R["1.4.x<br/>Ratchet / Burst"]
     R --> N["1.5.x<br/>Structured Random<br/>Hard HIL gate"]
@@ -28,9 +28,9 @@ flowchart LR
     classDef virtual fill:#EEE7F7,color:#221832,stroke:#74509A,stroke-width:1.5px;
     classDef research fill:#F2F2F2,color:#222222,stroke:#777777,stroke-dasharray: 4 3;
 
-    class G current;
-    class V1 stable;
-    class S,E,R,I,P music;
+    class S current;
+    class V1,G stable;
+    class E,R,I,P music;
     class N gate;
     class VCV virtual;
     class X research;

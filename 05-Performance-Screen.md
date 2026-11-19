@@ -1,5 +1,5 @@
 > [!NOTE]
-> This Wiki page is generated from [docs/user-guide/05-performance-screen.md](https://github.com/southsignallab/eurorack-clock-firmware/blob/c3741e88b2eec5c786e7d001a4a5a879307f9d56/docs/user-guide/05-performance-screen.md). Edit the repository source rather than the Wiki directly.
+> This Wiki page is generated from [docs/user-guide/05-performance-screen.md](https://github.com/southsignallab/eurorack-clock-firmware/blob/ad19e42393454f76584da99017d510f0ac531152/docs/user-guide/05-performance-screen.md). Edit the repository source rather than the Wiki directly.
 
 <!-- Author: Axel Napolitano | License: PolyForm-Noncommercial-1.0.0 -->
 
@@ -7,7 +7,7 @@
 
 The Performance screen is deliberately sparse. It keeps the information required while playing visible and moves configuration detail into contextual pages.
 
-![Independent Clock performance screen while playing: master badge, selected channel and Clock pictogram, 4/4 meter, PLAY state, centered BPM, and only relevant non-default timing modifiers.](https://github.com/southsignallab/eurorack-clock-firmware/raw/c3741e88b2eec5c786e7d001a4a5a879307f9d56/docs/manual-source/assets/performance-independent-clock-play.png)
+![Independent Clock performance screen while playing: master badge, selected channel and Clock pictogram, 4/4 meter, PLAY state, centered BPM, and only relevant non-default timing modifiers.](https://github.com/southsignallab/eurorack-clock-firmware/raw/ad19e42393454f76584da99017d510f0ac531152/docs/manual-source/assets/performance-independent-clock-play.png)
 
 The header shows:
 
@@ -24,18 +24,18 @@ Clock uses the larger BPM role. Euclid and Sequencer use a smaller tempo role be
 
 ### Euclid performance view
 
-![Independent Euclid performance screen while playing, with a live step strip along the bottom: filled cells are hits, outlined cells are rests, and the underline marks the current step.](https://github.com/southsignallab/eurorack-clock-firmware/raw/c3741e88b2eec5c786e7d001a4a5a879307f9d56/docs/manual-source/assets/performance-independent-euclid-play.png)
+![Independent Euclid performance screen while playing, with a live step strip along the bottom: filled cells are hits, outlined cells are rests, and the underline marks the current step.](https://github.com/southsignallab/eurorack-clock-firmware/raw/ad19e42393454f76584da99017d510f0ac531152/docs/manual-source/assets/performance-independent-euclid-play.png)
 
 The strip is rendered from the same Euclidean pattern data used by the scheduler, so the display is not a decorative approximation of the rhythm.
 
 ### Sequencer performance view
 
-![Independent Sequencer 2.0 performance screen while playing, with the active 16-step playback block and lower block indicator for the longer active pattern.](https://github.com/southsignallab/eurorack-clock-firmware/raw/c3741e88b2eec5c786e7d001a4a5a879307f9d56/docs/manual-source/assets/performance-independent-sequencer-play.png)
+![Independent Sequencer 2.0 performance screen while playing, with the active 16-step playback block and lower block indicator for the longer active pattern.](https://github.com/southsignallab/eurorack-clock-firmware/raw/ad19e42393454f76584da99017d510f0ac531152/docs/manual-source/assets/performance-independent-sequencer-play.png)
 
 For lengths above 16 steps, the Performance screen continues to show a compact 16-step playback block. Sequencer 2.0 patterns may extend to 128 steps, so the lower indicator can represent up to eight playback blocks independently from the editor's eight-step viewport indicator.
 
 ### STOP
 
-![Independent Clock performance screen in STOP, with transport stopped and no beat animation.](https://github.com/southsignallab/eurorack-clock-firmware/raw/c3741e88b2eec5c786e7d001a4a5a879307f9d56/docs/manual-source/assets/performance-independent-clock-stop.png)
+![Independent Clock performance screen in STOP, with transport stopped and no beat animation.](https://github.com/southsignallab/eurorack-clock-firmware/raw/ad19e42393454f76584da99017d510f0ac531152/docs/manual-source/assets/performance-independent-clock-stop.png)
 
-With factory display preferences, STOP-mode inactivity starts the configured screensaver after 2 minutes, dims the OLED after 5 minutes, and powers the OLED panel off after 10 minutes. Any front-panel interaction or conditioned SYNC/RST transition wakes it immediately.
+With factory display preferences, STOP-mode inactivity starts the configured screensaver after 2 minutes, dims the OLED after 5 minutes, and powers the OLED panel off after 10 minutes. Front-panel controls and START, STOP, RESTART or RUN commands at an input wake it; a clock at SYNC and RESET triggers do not. With the OLED switched off, the encoder and the menu keys only wake it, while START/PAUSE and STOP act at once (see section 18).

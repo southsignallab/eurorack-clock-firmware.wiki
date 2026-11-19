@@ -1,5 +1,5 @@
 > [!NOTE]
-> This Wiki page is generated from [docs/VCV_RACK.md](https://github.com/southsignallab/eurorack-clock-firmware/blob/c3741e88b2eec5c786e7d001a4a5a879307f9d56/docs/VCV_RACK.md). Edit the repository source rather than the Wiki directly.
+> This Wiki page is generated from [docs/VCV_RACK.md](https://github.com/southsignallab/eurorack-clock-firmware/blob/ad19e42393454f76584da99017d510f0ac531152/docs/VCV_RACK.md). Edit the repository source rather than the Wiki directly.
 
 <!-- Author: Axel Napolitano | License: PolyForm-Noncommercial-1.0.0 -->
 
@@ -9,7 +9,7 @@ Status: **EXPERIMENTAL / post-1.1.0**.
 
 The VCV Rack track exists so prospective builders can try CLOCK before committing to the hardware build. Its product requirement is therefore unusually strict: it should behave like CLOCK, not merely reproduce a similar feature list.
 
-The initial implementation lives in [`../vcv/`](https://github.com/southsignallab/eurorack-clock-firmware/blob/c3741e88b2eec5c786e7d001a4a5a879307f9d56/vcv). It builds the production CLOCK sources and uses the same host runtime boundary already exercised by the native simulator. The Rack-specific code is responsible for Rack sample-time adaptation, Rack ports/controls, framebuffer presentation and Rack patch serialization. Musical timing, Groove/Euclid/Sequencer behavior, transport, settings and rendering stay in the production code. Front-panel geometry is not Rack-specific: `sim/panel_layout.ini` is the shared millimetre source for the simulator, manual illustration and generated Rack panel.
+The initial implementation lives in [`../vcv/`](https://github.com/southsignallab/eurorack-clock-firmware/blob/ad19e42393454f76584da99017d510f0ac531152/vcv). It builds the production CLOCK sources and uses the same host runtime boundary already exercised by the native simulator. The Rack-specific code is responsible for Rack sample-time adaptation, Rack ports/controls, framebuffer presentation and Rack patch serialization. Musical timing, Groove/Euclid/Sequencer behavior, transport, settings and rendering stay in the production code. Front-panel geometry is not Rack-specific: `sim/panel_layout.ini` is the shared millimetre source for the simulator, manual illustration and generated Rack panel.
 
 ## Functional panel contract
 
@@ -19,7 +19,7 @@ The VCV plate shows the real engraving of the hardware panel: **CLOCK / DIGITAL 
 
 The encoder uses one Rack-specific endless interaction surface without changing physical geometry. On mouse-down the gesture starts in a neutral pending state. Early **vertical** movement locks that entire gesture to rotation and produces discrete hardware-style detents; horizontal jitter is ignored for classification. If the pointer remains stationary, a short click is emitted only on release, while a held gesture becomes encoder push after a short grace period so the production long-press path still works. Once a gesture is classified as rotate or push, it cannot change type until release. Mouse-wheel events remain direct relative detents.
 
-Rack keyboard input supplies the second hand needed for hardware chords: while the module is hovered, **Shift** holds TAP TEMPO/SHIFT, **Enter/E** holds encoder push, **Up/Down** generates encoder detents, **P** drives START/PAUSE, **T** drives TAP, and **S/Backspace** drives STOP/BACK. This makes `Shift+Enter` equivalent to TAP TEMPO/SHIFT + encoder push and `Shift+Up/Down` equivalent to TAP TEMPO/SHIFT + encoder turn without introducing a latch mode.
+Rack keyboard input supplies the second hand needed for hardware chords: while the module is hovered, **Shift** holds TAP TEMPO/SHIFT, **Enter/E** holds encoder push, **Up/Down** generates encoder detents, **P** drives START/PAUSE, **T** drives TAP, and **S/Backspace** drives STOP/BACK. This makes `Shift+Enter` equivalent to TAP TEMPO/SHIFT + encoder push and `Shift+Up/Down` equivalent to TAP TEMPO/SHIFT + encoder turn without introducing a latch mode. A control held through the keyboard is released when the pointer leaves the module, and when its key is released while the pointer is elsewhere, so no control stays held.
 
 The module context menu also exposes **General Settings...**. That command is marshalled onto the Rack audio/runtime thread and opens the production CLOCK `GENERAL SETTINGS` page through a simulator-only host navigation hook. It does not create a Rack-specific settings model; BACK returns through the normal CLOCK UI hierarchy.
 
@@ -62,4 +62,4 @@ production CLOCK code
         -> tagged CLOCK release artifact under dist/vcv/
 ```
 
-See [`VCV_DEVELOPMENT.md`](VCV-Plugin-Development) for the complete local SDK/build/package/install/smoke-test workflow and [`../vcv/README.md`](https://github.com/southsignallab/eurorack-clock-firmware/blob/c3741e88b2eec5c786e7d001a4a5a879307f9d56/vcv/README.md) for the adapter overview.
+See [`VCV_DEVELOPMENT.md`](VCV-Plugin-Development) for the complete local SDK/build/package/install/smoke-test workflow and [`../vcv/README.md`](https://github.com/southsignallab/eurorack-clock-firmware/blob/ad19e42393454f76584da99017d510f0ac531152/vcv/README.md) for the adapter overview.

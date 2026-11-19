@@ -1,5 +1,5 @@
 > [!NOTE]
-> This Wiki page is generated from [docs/CONFIGURATION.md](https://github.com/southsignallab/eurorack-clock-firmware/blob/c3741e88b2eec5c786e7d001a4a5a879307f9d56/docs/CONFIGURATION.md). Edit the repository source rather than the Wiki directly.
+> This Wiki page is generated from [docs/CONFIGURATION.md](https://github.com/southsignallab/eurorack-clock-firmware/blob/ad19e42393454f76584da99017d510f0ac531152/docs/CONFIGURATION.md). Edit the repository source rather than the Wiki directly.
 
 <!-- Author: Axel Napolitano -->
 <!-- License: PolyForm-Noncommercial-1.0.0 -->
@@ -33,7 +33,7 @@ DIN         PA7  (SPI MOSI; labeled SDA on the earlier prototype module)
 CS          PA4
 DC          PB9
 RES         PB15
-SPI clock   1 MHz
+SPI clock   1 MHz requested, 656.25 kHz actual (84 MHz / 128, calculated)
 ```
 
 The display-side labels are authoritative for wiring the target module: **GND, VCC, CLK, DIN, RES, DC, CS**. The earlier prototype OLED used **SCL/SDA/RES/DC/CS** silk-screen labels even in SPI mode; on that module SCL was the SPI clock and SDA was the SPI data input. This does not indicate I2C operation.

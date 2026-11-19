@@ -1,5 +1,5 @@
 > [!NOTE]
-> This Wiki page is generated from [docs/PROJECT_IDENTITY.md](https://github.com/southsignallab/eurorack-clock-firmware/blob/c3741e88b2eec5c786e7d001a4a5a879307f9d56/docs/PROJECT_IDENTITY.md). Edit the repository source rather than the Wiki directly.
+> This Wiki page is generated from [docs/PROJECT_IDENTITY.md](https://github.com/southsignallab/eurorack-clock-firmware/blob/ad19e42393454f76584da99017d510f0ac531152/docs/PROJECT_IDENTITY.md). Edit the repository source rather than the Wiki directly.
 
 <!-- Author: Axel Napolitano | License: PolyForm-Noncommercial-1.0.0 -->
 
@@ -32,8 +32,8 @@ This distinction should remain explicit in README, manual, release notes, and co
 
 Two root-level files are authoritative companions to `src/version.h`:
 
-- [`../CITATION.cff`](https://github.com/southsignallab/eurorack-clock-firmware/blob/c3741e88b2eec5c786e7d001a4a5a879307f9d56/CITATION.cff) supplies Citation File Format 1.2 metadata. GitHub recognizes it and exposes **Cite this repository** on the repository page. Zenodo can also consume supported CFF metadata when archiving GitHub releases.
-- [`../codemeta.json`](https://github.com/southsignallab/eurorack-clock-firmware/blob/c3741e88b2eec5c786e7d001a4a5a879307f9d56/codemeta.json) supplies CodeMeta 3.0 JSON-LD as `SoftwareSourceCode`, including author, publisher/brand, development status, target platform, programming languages, license, and discovery keywords.
+- [`../CITATION.cff`](https://github.com/southsignallab/eurorack-clock-firmware/blob/ad19e42393454f76584da99017d510f0ac531152/CITATION.cff) supplies Citation File Format 1.2 metadata. GitHub recognizes it and exposes **Cite this repository** on the repository page. Zenodo can also consume supported CFF metadata when archiving GitHub releases.
+- [`../codemeta.json`](https://github.com/southsignallab/eurorack-clock-firmware/blob/ad19e42393454f76584da99017d510f0ac531152/codemeta.json) supplies CodeMeta 3.0 JSON-LD as `SoftwareSourceCode`, including author, publisher/brand, development status, target platform, programming languages, license, and discovery keywords.
 
 CI documentation validation requires both files to carry the same current firmware version and canonical identity as the repository. This prevents release metadata from silently lagging behind firmware versioning.
 
@@ -65,7 +65,7 @@ A DOI should be introduced for a publication-quality beta or stable release rath
 
 The firmware update QR code (`INFO → UPDATES`) encodes the module address `https://southsignallab.com/clock/firmware`, which the South Signal Lab website forwards to the firmware releases page. The short address fits a version-3 QR code (29 modules, 58 px at 2 px per module) on the 64-pixel display; the releases URL itself would need version 4 and does not fit. The printed manual links the releases page directly.
 
-The canonical source repository is `https://github.com/southsignallab/eurorack-clock-firmware`. CFF and CodeMeta do not carry a `repository-code` / `codeRepository` entry yet; when one is added, both files must use exactly this repository URL.
+The canonical source repository is `https://github.com/southsignallab/eurorack-clock-firmware`. CFF (`repository-code`) and CodeMeta (`codeRepository`) name exactly this repository URL; `scripts/check_documentation.py` checks both.
 
 ## Discovery vocabulary
 
