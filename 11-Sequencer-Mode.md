@@ -1,5 +1,5 @@
 > [!NOTE]
-> This Wiki page is generated from [docs/user-guide/11-sequencer-mode.md](https://github.com/southsignallab/eurorack-clock-firmware/blob/5ef9776bee34c9bb5d8054d40feab045bd6d1ae7/docs/user-guide/11-sequencer-mode.md). Edit the repository source rather than the Wiki directly.
+> This Wiki page is generated from [docs/user-guide/11-sequencer-mode.md](https://github.com/southsignallab/eurorack-clock-firmware/blob/9e08c54e12869331c4821959720c2102d9ec7848/docs/user-guide/11-sequencer-mode.md). Edit the repository source rather than the Wiki directly.
 
 <!-- Author: Axel Napolitano | License: PolyForm-Noncommercial-1.0.0 -->
 
@@ -7,7 +7,7 @@
 
 Since firmware 1.2.0 the Sequencer stores **eight patterns (P1–P8) per channel**, each with an active length of **1–128 steps**. The selected pattern slot is persistent.
 
-![Sequencer 2.0 editor showing the eight-step viewport, timing grid, expression symbols, independent edit cursor and playback head.](https://github.com/southsignallab/eurorack-clock-firmware/raw/5ef9776bee34c9bb5d8054d40feab045bd6d1ae7/docs/manual-source/assets/sequencer-editor.png)
+![Sequencer 2.0 editor showing the eight-step viewport, timing grid, expression symbols, independent edit cursor and playback head.](https://github.com/southsignallab/eurorack-clock-firmware/raw/9e08c54e12869331c4821959720c2102d9ec7848/docs/manual-source/assets/sequencer-editor.png)
 
 `SEQUENCER` opens with **EDITOR** as the first item, followed by `PATTERN`, `LENGTH`, `ROTATE`, `MODE`, and `LOOP`.
 

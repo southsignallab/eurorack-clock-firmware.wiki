@@ -1,5 +1,5 @@
 > [!NOTE]
-> This Wiki page is generated from [docs/VCV_RACK.md](https://github.com/southsignallab/eurorack-clock-firmware/blob/5ef9776bee34c9bb5d8054d40feab045bd6d1ae7/docs/VCV_RACK.md). Edit the repository source rather than the Wiki directly.
+> This Wiki page is generated from [docs/VCV_RACK.md](https://github.com/southsignallab/eurorack-clock-firmware/blob/9e08c54e12869331c4821959720c2102d9ec7848/docs/VCV_RACK.md). Edit the repository source rather than the Wiki directly.
 
 <!-- Author: Axel Napolitano | License: PolyForm-Noncommercial-1.0.0 -->
 
@@ -9,7 +9,7 @@ Status: **EXPERIMENTAL**, built from the 1.2.0 source tree; not a release asset.
 
 The VCV Rack track exists so prospective builders can try CLOCK before committing to the hardware build. Its product requirement is therefore unusually strict: it should behave like CLOCK, not merely reproduce a similar feature list.
 
-The initial implementation lives in [`../vcv/`](https://github.com/southsignallab/eurorack-clock-firmware/blob/5ef9776bee34c9bb5d8054d40feab045bd6d1ae7/vcv). It builds the production CLOCK sources and uses the same host runtime boundary already exercised by the native simulator. The Rack-specific code is responsible for Rack sample-time adaptation, Rack ports/controls, framebuffer presentation and Rack patch serialization. Musical timing, Groove/Euclid/Sequencer behavior, transport, settings and rendering stay in the production code. Front-panel geometry is not Rack-specific: `sim/panel_layout.ini` is the shared millimetre source for the simulator, manual illustration and generated Rack panel.
+The initial implementation lives in [`../vcv/`](https://github.com/southsignallab/eurorack-clock-firmware/blob/9e08c54e12869331c4821959720c2102d9ec7848/vcv). It builds the production CLOCK sources and uses the same host runtime boundary already exercised by the native simulator. The Rack-specific code is responsible for Rack sample-time adaptation, Rack ports/controls, framebuffer presentation and Rack patch serialization. Musical timing, Groove/Euclid/Sequencer behavior, transport, settings and rendering stay in the production code. Front-panel geometry is not Rack-specific: `sim/panel_layout.ini` is the shared millimetre source for the simulator, manual illustration and generated Rack panel.
 
 ## Functional panel contract
 
@@ -62,4 +62,4 @@ production CLOCK code
         -> tagged CLOCK release artifact under dist/vcv/
 ```
 
-See [`VCV_DEVELOPMENT.md`](VCV-Plugin-Development) for the complete local SDK/build/package/install/smoke-test workflow and [`../vcv/README.md`](https://github.com/southsignallab/eurorack-clock-firmware/blob/5ef9776bee34c9bb5d8054d40feab045bd6d1ae7/vcv/README.md) for the adapter overview.
+See [`VCV_DEVELOPMENT.md`](VCV-Plugin-Development) for the complete local SDK/build/package/install/smoke-test workflow and [`../vcv/README.md`](https://github.com/southsignallab/eurorack-clock-firmware/blob/9e08c54e12869331c4821959720c2102d9ec7848/vcv/README.md) for the adapter overview.

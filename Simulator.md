@@ -1,5 +1,5 @@
 > [!NOTE]
-> This Wiki page is generated from [docs/SIMULATOR.md](https://github.com/southsignallab/eurorack-clock-firmware/blob/5ef9776bee34c9bb5d8054d40feab045bd6d1ae7/docs/SIMULATOR.md). Edit the repository source rather than the Wiki directly.
+> This Wiki page is generated from [docs/SIMULATOR.md](https://github.com/southsignallab/eurorack-clock-firmware/blob/9e08c54e12869331c4821959720c2102d9ec7848/docs/SIMULATOR.md). Edit the repository source rather than the Wiki directly.
 
 <!-- Author: Axel Napolitano | License: PolyForm-Noncommercial-1.0.0 -->
 
@@ -26,9 +26,9 @@ flowchart TB
 
 This makes the simulator useful for UI work, timing regression checks, persistence workflows, long-duration virtual-time tests, and general firmware integration without a connected module.
 
-![CLOCK simulator developer scope](https://github.com/southsignallab/eurorack-clock-firmware/raw/5ef9776bee34c9bb5d8054d40feab045bd6d1ae7/docs/manual-source/assets/simulator-scope.svg)
+![CLOCK simulator developer scope](https://github.com/southsignallab/eurorack-clock-firmware/raw/9e08c54e12869331c4821959720c2102d9ec7848/docs/manual-source/assets/simulator-scope.svg)
 
-![CLOCK simulator power, sync and reset model](https://github.com/southsignallab/eurorack-clock-firmware/raw/5ef9776bee34c9bb5d8054d40feab045bd6d1ae7/docs/manual-source/assets/power-sync-reset.svg)
+![CLOCK simulator power, sync and reset model](https://github.com/southsignallab/eurorack-clock-firmware/raw/9e08c54e12869331c4821959720c2102d9ec7848/docs/manual-source/assets/power-sync-reset.svg)
 
 ## What is simulated today
 
@@ -78,7 +78,7 @@ The simulator follows the intended **10 HP / 3U** physical hierarchy:
 - PLAY, TAP, STOP in one row above the inputs, with PAUSE / SHIFT / BACK as grey secondary labels;
 - OLED above the buttons, left aligned;
 - encoder beside the OLED;
-- one activity LED above and to the right of each output jack (hardware Rev C).
+- one activity LED above and to the right of each output jack (hardware Rev C, board revision C of hardware generation Rev 1).
 
 The committed layout uses the KiCad front-panel project as its panel image: `background_image = panel_background.png` is the F.SilkS engraving and Edge.Cuts cut-outs rendered by `scripts/import_kicad_front_panel.py`, and `draw_builtin_labels = false` suppresses the simulator's own debug lettering. Controls, LEDs and the OLED are drawn on top at the coordinates the same importer writes into `sim/panel_layout.ini`. The VCV shell and the manual illustration use the identical artwork and coordinates; visual styling does not alter firmware behavior. Custom layouts without an image can still enable the built-in labels.
 

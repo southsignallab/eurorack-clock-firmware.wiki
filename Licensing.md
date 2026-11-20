@@ -1,5 +1,5 @@
 > [!NOTE]
-> This Wiki page is generated from [docs/LICENSING.md](https://github.com/southsignallab/eurorack-clock-firmware/blob/5ef9776bee34c9bb5d8054d40feab045bd6d1ae7/docs/LICENSING.md). Edit the repository source rather than the Wiki directly.
+> This Wiki page is generated from [docs/LICENSING.md](https://github.com/southsignallab/eurorack-clock-firmware/blob/9e08c54e12869331c4821959720c2102d9ec7848/docs/LICENSING.md). Edit the repository source rather than the Wiki directly.
 
 <!-- Author: Axel Napolitano | License: PolyForm-Noncommercial-1.0.0 -->
 

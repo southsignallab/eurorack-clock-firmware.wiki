@@ -1,5 +1,5 @@
 > [!NOTE]
-> This Wiki page is generated from [docs/ARCHITECTURE.md](https://github.com/southsignallab/eurorack-clock-firmware/blob/5ef9776bee34c9bb5d8054d40feab045bd6d1ae7/docs/ARCHITECTURE.md). Edit the repository source rather than the Wiki directly.
+> This Wiki page is generated from [docs/ARCHITECTURE.md](https://github.com/southsignallab/eurorack-clock-firmware/blob/9e08c54e12869331c4821959720c2102d9ec7848/docs/ARCHITECTURE.md). Edit the repository source rather than the Wiki directly.
 
 <!-- Author: Axel Napolitano | License: PolyForm-Noncommercial-1.0.0 -->
 
@@ -23,7 +23,7 @@ flowchart LR
 
 ## Product-level I/O boundary
 
-CLOCK Hardware Rev 1 is architected as a digital event instrument, not as a mixed-signal modulation generator. The eight output channels are gate/trigger outputs; the only analog-conditioned inputs in scope are the two LM393 comparator paths physically/net-named SYNC and RST. The firmware (since 1.1.0) interprets them as configurable INPUT 1 / INPUT 2 digital roles with factory SYNC/RESET assignment. General parameter-CV inputs, analog modulation outputs, and an analog modulation matrix are intentionally outside the hardware contract.
+CLOCK Hardware Rev 1 (the first hardware generation; its current board revision is Rev C) is architected as a digital event instrument, not as a mixed-signal modulation generator. The eight output channels are gate/trigger outputs; the only analog-conditioned inputs in scope are the two LM393 comparator paths physically/net-named SYNC and RST. The firmware (since 1.1.0) interprets them as configurable INPUT 1 / INPUT 2 digital roles with factory SYNC/RESET assignment. General parameter-CV inputs, analog modulation outputs, and an analog modulation matrix are intentionally outside the hardware contract.
 
 This matters architecturally: the timing core should not acquire dependencies on a future DAC/ADC subsystem simply to mirror feature sets from modulation-centric clock products. Internal cross-channel behavior can evolve post-1.0 as deterministic event processing while the HAL boundary remains digital. The product rationale and cost/buildability trade-off are recorded in [`ROADMAP.md`](Roadmap).
 
@@ -294,7 +294,7 @@ Decoders for formats that only prereleases wrote are kept through 1.2.x; decoder
 | v8 | 1.0.x | until 2.0.0 |
 | v3–v7 | 0.x prereleases | through 1.2.x; removed in 1.3.0 |
 
-A device that still holds a prerelease format must run a 1.2.x release once before it is updated to 1.3.0 or later, so that 1.2.x rewrites its data in the current schema. Updates always go through `scripts/upload_preserving_persistence.py`; see [`FIRMWARE_UPDATE.md`](https://github.com/southsignallab/eurorack-clock-firmware/blob/5ef9776bee34c9bb5d8054d40feab045bd6d1ae7/docs/FIRMWARE_UPDATE.md).
+A device that still holds a prerelease format must run a 1.2.x release once before it is updated to 1.3.0 or later, so that 1.2.x rewrites its data in the current schema. Updates always go through `scripts/upload_preserving_persistence.py`; see [`FIRMWARE_UPDATE.md`](https://github.com/southsignallab/eurorack-clock-firmware/blob/9e08c54e12869331c4821959720c2102d9ec7848/docs/FIRMWARE_UPDATE.md).
 
 ### Slot validation and commits
 

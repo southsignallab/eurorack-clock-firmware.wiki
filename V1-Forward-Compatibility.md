@@ -1,5 +1,5 @@
 > [!NOTE]
-> This Wiki page is generated from [docs/V1_FORWARD_COMPATIBILITY.md](https://github.com/southsignallab/eurorack-clock-firmware/blob/5ef9776bee34c9bb5d8054d40feab045bd6d1ae7/docs/V1_FORWARD_COMPATIBILITY.md). Edit the repository source rather than the Wiki directly.
+> This Wiki page is generated from [docs/V1_FORWARD_COMPATIBILITY.md](https://github.com/southsignallab/eurorack-clock-firmware/blob/9e08c54e12869331c4821959720c2102d9ec7848/docs/V1_FORWARD_COMPATIBILITY.md). Edit the repository source rather than the Wiki directly.
 
 <!-- Author: Axel Napolitano | License: PolyForm-Noncommercial-1.0.0 -->
 
@@ -93,7 +93,7 @@ Post-1.0 storage-heavy rhythm data must therefore remain outside the small hot-p
 
 ## Public-contract decisions frozen for V1
 
-- Hardware Rev 1 remains gate/trigger focused; no analog CV subsystem is required for 1.0.
+- Hardware Rev 1 (the first hardware generation; its current board revision is Rev C) remains gate/trigger focused; no analog CV subsystem is required for 1.0.
 - Persistent schema v12 is the 1.1.0 write format; schema v13 is the 1.2.0 write format. The supported migration sources and how long each decoder stays are listed in [`ARCHITECTURE.md`](Architecture#schema-versions-and-decoder-lifetime).
 - Boot always enters STOP regardless of stored transport history.
 - CURRENT and eight named presets remain the user-facing persistence model.
