@@ -1,5 +1,5 @@
 > [!NOTE]
-> This Wiki page is generated from [docs/HIL_TEST_PLAN.md](https://github.com/southsignallab/eurorack-clock-firmware/blob/5f4c583bde4e8f0339a29a7a6e7b2ddcb3124735/docs/HIL_TEST_PLAN.md). Edit the repository source rather than the Wiki directly.
+> This Wiki page is generated from [docs/HIL_TEST_PLAN.md](https://github.com/southsignallab/eurorack-clock-firmware/blob/5ef9776bee34c9bb5d8054d40feab045bd6d1ae7/docs/HIL_TEST_PLAN.md). Edit the repository source rather than the Wiki directly.
 
 <!-- Author: Axel Napolitano | License: PolyForm-Noncommercial-1.0.0 -->
 
@@ -28,7 +28,7 @@ On every firmware boot, PA4 must be driven HIGH before PB15 is pulsed high -> lo
 
 Host verification currently executes every project-owned production function, executable line, and non-throw decision branch. That proves software-path execution, but it cannot prove analog thresholds, electrical output levels, physical jitter, bus integrity, or boot behavior at the Eurorack jacks.
 
-HIL therefore complements host coverage rather than replacing it. The machine-readable qualification status lives in [`qualification/v1_qualification.json`](https://github.com/southsignallab/eurorack-clock-firmware/blob/5f4c583bde4e8f0339a29a7a6e7b2ddcb3124735/docs/qualification/v1_qualification.json), and objective timing limits are defined in [`qualification/V1_ACCEPTANCE.md`](https://github.com/southsignallab/eurorack-clock-firmware/blob/5f4c583bde4e8f0339a29a7a6e7b2ddcb3124735/docs/qualification/V1_ACCEPTANCE.md). Raw timing captures should be normalized to the repository CSV format in [`qualification/HIL_CAPTURE_FORMAT.md`](https://github.com/southsignallab/eurorack-clock-firmware/blob/5f4c583bde4e8f0339a29a7a6e7b2ddcb3124735/docs/qualification/HIL_CAPTURE_FORMAT.md).
+HIL therefore complements host coverage rather than replacing it. The machine-readable qualification status lives in [`qualification/v1_qualification.json`](https://github.com/southsignallab/eurorack-clock-firmware/blob/5ef9776bee34c9bb5d8054d40feab045bd6d1ae7/docs/qualification/v1_qualification.json), and objective timing limits are defined in [`qualification/V1_ACCEPTANCE.md`](https://github.com/southsignallab/eurorack-clock-firmware/blob/5ef9776bee34c9bb5d8054d40feab045bd6d1ae7/docs/qualification/V1_ACCEPTANCE.md). Raw timing captures should be normalized to the repository CSV format in [`qualification/HIL_CAPTURE_FORMAT.md`](https://github.com/southsignallab/eurorack-clock-firmware/blob/5ef9776bee34c9bb5d8054d40feab045bd6d1ae7/docs/qualification/HIL_CAPTURE_FORMAT.md).
 
 ## 2. Required test equipment
 
@@ -281,6 +281,8 @@ Display qualification is a timing test, not only a visual test. Run the same mus
 
 ### HIL-DISP-001 — I2C bounded-refresh stress
 
+**Status: not applicable.** No firmware environment builds an I2C display profile; PB6/PB7 are reserved for the encoder. The ledger records this test as `NOT_APPLICABLE` with that reason. The procedure below is kept for reference should an I2C display build return.
+
 Build an SSD1306 or SSD1315 I2C profile at the configured 400 kHz rate. Exercise the densest changing screens/screensavers while all eight outputs run, including representative 20, 120, and 999 BPM cases plus mixed multipliers/dividers.
 
 **Pass criteria**
@@ -302,6 +304,8 @@ Repeat the identical workload with the reference SPI build.
 
 ### HIL-DISP-003 — A/B transport comparison
 
+**Status: not applicable.** No firmware environment builds an I2C display profile; PB6/PB7 are reserved for the encoder. The ledger records this test as `NOT_APPLICABLE` with that reason. The procedure below is kept for reference should an I2C display build return.
+
 Capture the same output channel simultaneously with a display-bus trace or display-service marker for both firmware variants. Compare idle-display and maximum-refresh runs.
 
 **Pass criteria**
@@ -311,6 +315,8 @@ Capture the same output channel simultaneously with a display-bus trace or displ
 - if I2C exceeds the 50-us V1 timing budget, the release is blocked and the next implementation step is interrupt/DMA display transport rather than relaxing the musical timing requirement
 
 ### HIL-DISP-004 — Faulted I2C bus
+
+**Status: not applicable.** No firmware environment builds an I2C display profile; PB6/PB7 are reserved for the encoder. The ledger records this test as `NOT_APPLICABLE` with that reason. The procedure below is kept for reference should an I2C display build return.
 
 Temporarily disconnect the OLED or hold the bus in an error condition that exercises the configured transfer timeout.
 

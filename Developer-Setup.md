@@ -1,5 +1,5 @@
 > [!NOTE]
-> This Wiki page is generated from [docs/DEVELOPER_README.md](https://github.com/southsignallab/eurorack-clock-firmware/blob/5f4c583bde4e8f0339a29a7a6e7b2ddcb3124735/docs/DEVELOPER_README.md). Edit the repository source rather than the Wiki directly.
+> This Wiki page is generated from [docs/DEVELOPER_README.md](https://github.com/southsignallab/eurorack-clock-firmware/blob/5ef9776bee34c9bb5d8054d40feab045bd6d1ae7/docs/DEVELOPER_README.md). Edit the repository source rather than the Wiki directly.
 
 <!-- Author: Axel Napolitano | License: PolyForm-Noncommercial-1.0.0 -->
 
@@ -215,7 +215,7 @@ pio run -e blackpill_f401cc_spi_ssd1315
 pio run -e blackpill_f401cc_spi_ssd1306
 ```
 
-Both profiles use PA5=OLED `CLK`, PA7=OLED `DIN` (SPI MOSI; `SDA` on the earlier prototype module), PA4=`CS`, PB9=`DC` and PB15=active-low `RES`; `blackpill_f401cc_spi_ssd1306` selects SSD1306 and `blackpill_f401cc_spi_ssd1315` selects SSD1315. The write-only OLED bus keeps SPI1 in the proven normal two-line master mode; only SCK and MOSI are configured as alternate-function pins, so PA6/MISO remains unconfigured and free. The legacy I2C transport remains host-regression code only because PB6/PB7 are dedicated to the encoder on final hardware.
+Both profiles use PA5=OLED `CLK`, PA7=OLED `DIN` (SPI MOSI; `SDA` on the earlier prototype module), PA4=`CS`, PB9=`DC` and PB15=active-low `RES`; `blackpill_f401cc_spi_ssd1306` selects SSD1306 and `blackpill_f401cc_spi_ssd1315` selects SSD1315. The write-only OLED bus keeps SPI1 in the proven normal two-line master mode; only SCK and MOSI are configured as alternate-function pins, so PA6/MISO remains unconfigured and free. The legacy I2C transport is exercised only by host regression variants because PB6/PB7 are dedicated to the encoder on final hardware; the target build compiles it, but no firmware image contains it.
 
 ### Runtime instrumentation (debug builds only)
 
@@ -231,7 +231,7 @@ The firmware enables the DWT cycle counter at boot and records the longest TIM3 
 ## 12. Windows: upload through DFU
 
 > [!CAUTION]
-> Before connecting the Black Pill USB port, switch the Eurorack system off and preferably unplug CLOCK's Eurorack ribbon cable. Do not power the module from USB and the Eurorack bus at the same time. The user-facing first-install/update/recovery procedure is maintained in [`FIRMWARE_UPDATE.md`](https://github.com/southsignallab/eurorack-clock-firmware/blob/5f4c583bde4e8f0339a29a7a6e7b2ddcb3124735/docs/FIRMWARE_UPDATE.md).
+> Before connecting the Black Pill USB port, switch the Eurorack system off and preferably unplug CLOCK's Eurorack ribbon cable. Do not power the module from USB and the Eurorack bus at the same time. The user-facing first-install/update/recovery procedure is maintained in [`FIRMWARE_UPDATE.md`](https://github.com/southsignallab/eurorack-clock-firmware/blob/5ef9776bee34c9bb5d8054d40feab045bd6d1ae7/docs/FIRMWARE_UPDATE.md).
 
 The project uses a persistence-preserving custom DFU upload command. The ELF is split into the sector-0 boot/vector image and the sectors-3..5 application image; Flash sectors 1 and 2 are never included in either transfer. Do not replace this with PlatformIO's default contiguous `firmware.bin` upload, because that raw image would span and overwrite the persistent A/B sectors.
 
@@ -613,25 +613,7 @@ pio run -e blackpill_f401cc_spi_ssd1315
 
 ## 26. Coverage policy
 
-The CI gates are intentionally strict without making normal maintenance brittle:
-
-```text
-Executable lines:        >= 95%
-Production functions:    >= 95%
-Decision branches:       >= 90%
-ASan:                    clean
-UBSan:                   clean
-Host compiler warnings:  zero (-Werror)
-```
-
-The gates are deliberately high but no longer absolute. The goal is meaningful behavioral coverage rather than artificial tests written solely to reach a percentage. Uncovered production functions are still reported explicitly by the coverage script and should normally be justified or tested before merge.
-
-Coverage reports are written to:
-
-```text
-coverage/full_coverage.txt
-coverage/full_coverage.json
-```
+The coverage and sanitizer gates, the current figures and the report location are defined in [`TEST_COVERAGE.md`](Test-Coverage#hard-ci-gates). Section 15 above shows how to run them on Windows.
 
 ## 27. Memory policy
 

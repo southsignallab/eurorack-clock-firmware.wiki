@@ -1,5 +1,5 @@
 > [!NOTE]
-> This Wiki page is generated from [docs/SIMULATOR.md](https://github.com/southsignallab/eurorack-clock-firmware/blob/5f4c583bde4e8f0339a29a7a6e7b2ddcb3124735/docs/SIMULATOR.md). Edit the repository source rather than the Wiki directly.
+> This Wiki page is generated from [docs/SIMULATOR.md](https://github.com/southsignallab/eurorack-clock-firmware/blob/5ef9776bee34c9bb5d8054d40feab045bd6d1ae7/docs/SIMULATOR.md). Edit the repository source rather than the Wiki directly.
 
 <!-- Author: Axel Napolitano | License: PolyForm-Noncommercial-1.0.0 -->
 
@@ -26,9 +26,9 @@ flowchart TB
 
 This makes the simulator useful for UI work, timing regression checks, persistence workflows, long-duration virtual-time tests, and general firmware integration without a connected module.
 
-![CLOCK simulator developer scope](https://github.com/southsignallab/eurorack-clock-firmware/raw/5f4c583bde4e8f0339a29a7a6e7b2ddcb3124735/docs/manual-source/assets/simulator-scope.svg)
+![CLOCK simulator developer scope](https://github.com/southsignallab/eurorack-clock-firmware/raw/5ef9776bee34c9bb5d8054d40feab045bd6d1ae7/docs/manual-source/assets/simulator-scope.svg)
 
-![CLOCK simulator power, sync and reset model](https://github.com/southsignallab/eurorack-clock-firmware/raw/5f4c583bde4e8f0339a29a7a6e7b2ddcb3124735/docs/manual-source/assets/power-sync-reset.svg)
+![CLOCK simulator power, sync and reset model](https://github.com/southsignallab/eurorack-clock-firmware/raw/5ef9776bee34c9bb5d8054d40feab045bd6d1ae7/docs/manual-source/assets/power-sync-reset.svg)
 
 ## What is simulated today
 

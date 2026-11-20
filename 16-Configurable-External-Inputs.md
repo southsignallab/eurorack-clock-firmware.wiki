@@ -1,5 +1,5 @@
 > [!NOTE]
-> This Wiki page is generated from [docs/user-guide/16-configurable-external-inputs.md](https://github.com/southsignallab/eurorack-clock-firmware/blob/5f4c583bde4e8f0339a29a7a6e7b2ddcb3124735/docs/user-guide/16-configurable-external-inputs.md). Edit the repository source rather than the Wiki directly.
+> This Wiki page is generated from [docs/user-guide/16-configurable-external-inputs.md](https://github.com/southsignallab/eurorack-clock-firmware/blob/5ef9776bee34c9bb5d8054d40feab045bd6d1ae7/docs/user-guide/16-configurable-external-inputs.md). Edit the repository source rather than the Wiki directly.
 
 <!-- Author: Axel Napolitano | License: PolyForm-Noncommercial-1.0.0 -->
 
@@ -30,14 +30,14 @@ A jack assigned to **SYNC** does not by itself force external timing ownership. 
 | `RESTART` | A positive edge performs deterministic STOP→PLAY from phase zero. |
 | `TAP` | A positive edge is passed to the normal Tap-Tempo estimator with its captured input timestamp. |
 
-`FILL` is reserved and is not selectable in 1.1.0. Active non-`OFF` roles are exclusive across the two inputs. Changing a role drains queued edges from the old meaning before the new role becomes active, so one electrical transition cannot later be reinterpreted as a different command.
+`FILL` is reserved and is not selectable yet. Active non-`OFF` roles are exclusive across the two inputs. Changing a role drains queued edges from the old meaning before the new role becomes active, so one electrical transition cannot later be reinterpreted as a different command.
 
 Short triggers count. A trigger that is already over when the input interrupt runs still fires START, STOP, RESTART, TAP and RESET (`TRIGGER`) exactly once; RUN and RESET (`GATE`) follow only the input level. Several triggers within one interrupt latency count as one; that can only happen while the processor is blocked, for example while a preset is written to Flash with the clock stopped. A START trigger during such a write arrives late, by up to the rest of the write, but is not lost.
 
 <table>
 <tr>
-<td align="center"><img src="https://github.com/southsignallab/eurorack-clock-firmware/raw/5f4c583bde4e8f0339a29a7a6e7b2ddcb3124735/docs/manual-source/assets/settings-inputs.png" alt="INPUTS settings page with INPUT 1 assigned to SYNC and INPUT 2 assigned to RESET." width="220"><br><sub>Input-role assignments</sub></td>
-<td align="center"><img src="https://github.com/southsignallab/eurorack-clock-firmware/raw/5f4c583bde4e8f0339a29a7a6e7b2ddcb3124735/docs/manual-source/assets/settings-input-config.png" alt="CONFIG page showing external timing and reset configuration." width="220"><br><sub>Shared clock/reset configuration</sub></td>
+<td align="center"><img src="https://github.com/southsignallab/eurorack-clock-firmware/raw/5ef9776bee34c9bb5d8054d40feab045bd6d1ae7/docs/manual-source/assets/settings-inputs.png" alt="INPUTS settings page with INPUT 1 assigned to SYNC and INPUT 2 assigned to RESET." width="220"><br><sub>Input-role assignments</sub></td>
+<td align="center"><img src="https://github.com/southsignallab/eurorack-clock-firmware/raw/5ef9776bee34c9bb5d8054d40feab045bd6d1ae7/docs/manual-source/assets/settings-input-config.png" alt="CONFIG page showing external timing and reset configuration." width="220"><br><sub>Shared clock/reset configuration</sub></td>
 </tr>
 </table>
 

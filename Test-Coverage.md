@@ -1,5 +1,5 @@
 > [!NOTE]
-> This Wiki page is generated from [docs/TEST_COVERAGE.md](https://github.com/southsignallab/eurorack-clock-firmware/blob/5f4c583bde4e8f0339a29a7a6e7b2ddcb3124735/docs/TEST_COVERAGE.md). Edit the repository source rather than the Wiki directly.
+> This Wiki page is generated from [docs/TEST_COVERAGE.md](https://github.com/southsignallab/eurorack-clock-firmware/blob/5ef9776bee34c9bb5d8054d40feab045bd6d1ae7/docs/TEST_COVERAGE.md). Edit the repository source rather than the Wiki directly.
 
 <!-- Author: Axel Napolitano | License: PolyForm-Noncommercial-1.0.0 -->
 
@@ -14,8 +14,10 @@ The following are mandatory:
 - **Executable lines: >=95%**
 - **Functions: >=95%**
 - **Non-throw decision branches: >=90%**
+- **AddressSanitizer and UndefinedBehaviorSanitizer: clean** (see [Sanitizer gate](#sanitizer-gate))
+- **Host compiler warnings: zero** (`-Werror`)
 
-The release gates remain stringent without requiring synthetic tests for every defensive/error path. The coverage report still lists every uncovered production function and source decision so regressions remain visible during review.
+The release gates remain stringent without requiring synthetic tests for every defensive/error path; the goal is meaningful behavioral coverage rather than tests written solely to reach a percentage. The coverage report still lists every uncovered production function and source decision so regressions remain visible during review; an uncovered production function should normally be justified or tested before merge. `python scripts/run_host_tests.py --skip-sanitizers` writes the report to `coverage/full_coverage.txt` and `coverage/full_coverage.json`.
 
 Historical reference — the last complete repository-wide baseline before the 1.0.1 maintenance patch (`1.0.0`) was:
 
