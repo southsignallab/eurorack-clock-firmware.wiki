@@ -1,11 +1,11 @@
 > [!NOTE]
-> This Wiki page is generated from [docs/VCV_DEVELOPMENT.md](https://github.com/southsignallab/eurorack-clock-firmware/blob/ad19e42393454f76584da99017d510f0ac531152/docs/VCV_DEVELOPMENT.md). Edit the repository source rather than the Wiki directly.
+> This Wiki page is generated from [docs/VCV_DEVELOPMENT.md](https://github.com/southsignallab/eurorack-clock-firmware/blob/5f4c583bde4e8f0339a29a7a6e7b2ddcb3124735/docs/VCV_DEVELOPMENT.md). Edit the repository source rather than the Wiki directly.
 
 <!-- Author: Axel Napolitano | License: PolyForm-Noncommercial-1.0.0 -->
 
 # CLOCK VCV Rack Developer Guide
 
-Status: **EXPERIMENTAL / post-1.1.0**.
+Status: **EXPERIMENTAL**, built from the 1.2.0 source tree; not a release asset.
 
 This guide describes how to build, install, package, inspect and smoke-test the CLOCK Trial-First plugin locally without vendoring the VCV Rack SDK into this repository.
 

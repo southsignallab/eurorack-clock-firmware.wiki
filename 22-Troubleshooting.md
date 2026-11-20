@@ -1,5 +1,5 @@
 > [!NOTE]
-> This Wiki page is generated from [docs/user-guide/22-troubleshooting.md](https://github.com/southsignallab/eurorack-clock-firmware/blob/ad19e42393454f76584da99017d510f0ac531152/docs/user-guide/22-troubleshooting.md). Edit the repository source rather than the Wiki directly.
+> This Wiki page is generated from [docs/user-guide/22-troubleshooting.md](https://github.com/southsignallab/eurorack-clock-firmware/blob/5f4c583bde4e8f0339a29a7a6e7b2ddcb3124735/docs/user-guide/22-troubleshooting.md). Edit the repository source rather than the Wiki directly.
 
 <!-- Author: Axel Napolitano | License: PolyForm-Noncommercial-1.0.0 -->
 
@@ -10,7 +10,7 @@
 | No gates after power-up | Normal until PLAY is pressed. Then check topology, `OFF`/Mute, Probability and routing. |
 | All eight outputs are identical | Factory topology is One Clock. Switch to an Independent channel function if outputs should differ. |
 | Tempo stops at a value | Check `GENERAL SETTINGS → CLOCK → MIN BPM / MAX BPM`. |
-| Tap Tempo did not become authoritative | Tap changes the internal/fallback BPM but preserves SOURCE. In AUTO/EXTERNAL, inspect external lock and LOSS behavior. |
+| Tap Tempo did not become authoritative | Tap changes the internal/fallback BPM but preserves SOURCE. In AUTO/EXT, inspect external lock and LOSS behavior. |
 | RESET did not restart one channel | That channel may use `RESET = FREE`. |
 | Screensaver does not start | Display-protection timers advance only in STOP, not PLAY or PAUSE. |
 | Preset save asks for confirmation | The slot is occupied; NO is the safe default. |
@@ -18,6 +18,6 @@
 
 ### Useful diagnostic order
 
-Work from the outside inward: **topology → transport → selected channel/mode → MUTE/OFF/PROBABILITY → rate → clock source**. This prevents chasing timing parameters when the real issue is simply that no event is eligible to reach the output.
+Work from the outside inward: **topology → transport → selected channel/mode → MUTE/OFF/PROB → rate → clock source**. This prevents chasing timing parameters when the real issue is simply that no event is eligible to reach the output.
 
 For external timing, separate the questions: first verify that a conditioned edge arrives, then verify that the correct input owns the SYNC role, then verify SOURCE/PPQN/EDGE, and only then tune FILTER, SMOOTHING or TIMEOUT.

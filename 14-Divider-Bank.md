@@ -1,5 +1,5 @@
 > [!NOTE]
-> This Wiki page is generated from [docs/user-guide/14-divider-bank.md](https://github.com/southsignallab/eurorack-clock-firmware/blob/ad19e42393454f76584da99017d510f0ac531152/docs/user-guide/14-divider-bank.md). Edit the repository source rather than the Wiki directly.
+> This Wiki page is generated from [docs/user-guide/14-divider-bank.md](https://github.com/southsignallab/eurorack-clock-firmware/blob/5f4c583bde4e8f0339a29a7a6e7b2ddcb3124735/docs/user-guide/14-divider-bank.md). Edit the repository source rather than the Wiki directly.
 
 <!-- Author: Axel Napolitano | License: PolyForm-Noncommercial-1.0.0 -->
 
@@ -7,7 +7,7 @@
 
 Divider Bank is intentionally simple: choose one divider family and one shared gate length, then patch the eight outputs.
 
-![Divider Bank performance screen in the PRIME family, showing eight compact output slots below the centered BPM with ×1 followed by the selected fixed prime divisions.](https://github.com/southsignallab/eurorack-clock-firmware/raw/ad19e42393454f76584da99017d510f0ac531152/docs/manual-source/assets/performance-divider-bank-play.png)
+![Divider Bank performance screen in the PRIME family, showing eight compact output slots below the centered BPM with ×1 followed by the selected fixed prime divisions.](https://github.com/southsignallab/eurorack-clock-firmware/raw/5f4c583bde4e8f0339a29a7a6e7b2ddcb3124735/docs/manual-source/assets/performance-divider-bank-play.png)
 
 | Family | OUT 1–8 |
 | --- | --- |

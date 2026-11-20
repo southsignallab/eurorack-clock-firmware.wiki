@@ -1,5 +1,5 @@
 > [!NOTE]
-> This Wiki page is generated from [docs/HIL_TEST_PLAN.md](https://github.com/southsignallab/eurorack-clock-firmware/blob/ad19e42393454f76584da99017d510f0ac531152/docs/HIL_TEST_PLAN.md). Edit the repository source rather than the Wiki directly.
+> This Wiki page is generated from [docs/HIL_TEST_PLAN.md](https://github.com/southsignallab/eurorack-clock-firmware/blob/5f4c583bde4e8f0339a29a7a6e7b2ddcb3124735/docs/HIL_TEST_PLAN.md). Edit the repository source rather than the Wiki directly.
 
 <!-- Author: Axel Napolitano | License: PolyForm-Noncommercial-1.0.0 -->
 
@@ -21,14 +21,14 @@ For the current SPI hardware, verify the physical pins before functional UI test
 - PB15 -> OLED RES (active low)
 - 3.3 V logic/power and common GND as required by the selected module
 
-On every firmware boot, PA4 must be driven HIGH before PB15 is pulsed high -> low -> high. After RESET returns HIGH, the firmware waits before the selected SSD1306/SSD1315 command stream. PA4 must then pulse LOW only for command/data transactions. The default SPI clock is held to 1 MHz during bring-up; remapped builds must verify the configured pins instead of assuming these defaults. A panel that only works with RESET hard-wired high or CS hard-wired low fails this bring-up check and indicates firmware-target, GPIO-routing, or wiring mismatch.
+On every firmware boot, PA4 must be driven HIGH before PB15 is pulsed high -> low -> high. After RESET returns HIGH, the firmware waits before the selected SSD1306/SSD1315 command stream. PA4 must then pulse LOW only for command/data transactions. The display SPI requests at most **1 MHz** (`CLOCK_DISPLAY_SPI_FREQUENCY_HZ`, a ceiling); on the DIY Blackpill build the SPI prescaler then gives an effective SCK of **656.25 kHz** (calculated, not measured; derivation in [`TIMING.md`](Timing#spi--reference-transport)); remapped builds must verify the configured pins instead of assuming these defaults. A panel that only works with RESET hard-wired high or CS hard-wired low fails this bring-up check and indicates firmware-target, GPIO-routing, or wiring mismatch.
 
 
 ## 1. Purpose
 
 Host verification currently executes every project-owned production function, executable line, and non-throw decision branch. That proves software-path execution, but it cannot prove analog thresholds, electrical output levels, physical jitter, bus integrity, or boot behavior at the Eurorack jacks.
 
-HIL therefore complements host coverage rather than replacing it. The machine-readable qualification status lives in [`qualification/v1_qualification.json`](https://github.com/southsignallab/eurorack-clock-firmware/blob/ad19e42393454f76584da99017d510f0ac531152/docs/qualification/v1_qualification.json), and objective timing limits are defined in [`qualification/V1_ACCEPTANCE.md`](https://github.com/southsignallab/eurorack-clock-firmware/blob/ad19e42393454f76584da99017d510f0ac531152/docs/qualification/V1_ACCEPTANCE.md). Raw timing captures should be normalized to the repository CSV format in [`qualification/HIL_CAPTURE_FORMAT.md`](https://github.com/southsignallab/eurorack-clock-firmware/blob/ad19e42393454f76584da99017d510f0ac531152/docs/qualification/HIL_CAPTURE_FORMAT.md).
+HIL therefore complements host coverage rather than replacing it. The machine-readable qualification status lives in [`qualification/v1_qualification.json`](https://github.com/southsignallab/eurorack-clock-firmware/blob/5f4c583bde4e8f0339a29a7a6e7b2ddcb3124735/docs/qualification/v1_qualification.json), and objective timing limits are defined in [`qualification/V1_ACCEPTANCE.md`](https://github.com/southsignallab/eurorack-clock-firmware/blob/5f4c583bde4e8f0339a29a7a6e7b2ddcb3124735/docs/qualification/V1_ACCEPTANCE.md). Raw timing captures should be normalized to the repository CSV format in [`qualification/HIL_CAPTURE_FORMAT.md`](https://github.com/southsignallab/eurorack-clock-firmware/blob/5f4c583bde4e8f0339a29a7a6e7b2ddcb3124735/docs/qualification/HIL_CAPTURE_FORMAT.md).
 
 ## 2. Required test equipment
 
