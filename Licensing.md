@@ -1,5 +1,5 @@
 > [!NOTE]
-> This Wiki page is generated from [docs/LICENSING.md](https://github.com/southsignallab/eurorack-clock-firmware/blob/9e08c54e12869331c4821959720c2102d9ec7848/docs/LICENSING.md). Edit the repository source rather than the Wiki directly.
+> This Wiki page is generated from [docs/LICENSING.md](https://github.com/southsignallab/eurorack-clock-firmware/blob/a387d73270b74f9b28c99c5391d4d6b7813cf735/docs/LICENSING.md). Edit the repository source rather than the Wiki directly.
 
 <!-- Author: Axel Napolitano | License: PolyForm-Noncommercial-1.0.0 -->
 
@@ -44,6 +44,10 @@ The firmware embeds only the native-resolution 1-bit numeral/dash raster data re
 ## Ubuntu Sans fonts (documentation tooling)
 
 `third_party/fonts/ubuntu-sans/` holds Canonical's unmodified Ubuntu Sans and Ubuntu Sans Mono Latin web-font subsets with `LICENCE.txt` (Ubuntu Font Licence 1.0). `scripts/generate_readme_hero.py` uses them to render the README hero images; CI needs them to run `--check`. They are not part of the firmware, the simulator, the VCV plugin or release packages. File provenance and hashes are listed in `THIRD_PARTY_NOTICES.md`. The fonts must stay unmodified and must be distributed together with their licence; `scripts/check_embedded_dependencies.py` enforces both.
+
+## Scheduler run-time report tools (development only)
+
+`scripts/emulate_scheduler_isr.py`, `scripts/emulate_scheduler_overload.py` and `scripts/prototype_two_level_scheduler.py` need the Python packages `unicorn` 2.1.4 and `pyelftools` 0.33 (`scripts/requirements-isr-emulation.txt`). They run on the developer machine or the CI runner (job `scheduler-isr-reports`) and read a built image; they are not vendored, not linked into firmware, simulator or VCV plugin and not shipped in release packages, so they do not change the embedded runtime license set. Their licenses as stated by the package sources are listed in `THIRD_PARTY_NOTICES.md`. `scripts/check_embedded_dependencies.py` checks that the embedded build stays on the reviewed runtime set.
 
 ## Native simulator
 

@@ -1,11 +1,11 @@
 > [!NOTE]
-> This Wiki page is generated from [docs/WIKI.md](https://github.com/southsignallab/eurorack-clock-firmware/blob/9e08c54e12869331c4821959720c2102d9ec7848/docs/WIKI.md). Edit the repository source rather than the Wiki directly.
+> This Wiki page is generated from [docs/WIKI.md](https://github.com/southsignallab/eurorack-clock-firmware/blob/a387d73270b74f9b28c99c5391d4d6b7813cf735/docs/WIKI.md). Edit the repository source rather than the Wiki directly.
 
 <!-- Author: Axel Napolitano | License: PolyForm-Noncommercial-1.0.0 -->
 
 # GitHub Wiki Publication
 
-The GitHub Wiki is a **generated publication surface**, not a second documentation source. Canonical content stays in the repository and is transformed by [`scripts/build_wiki.py`](https://github.com/southsignallab/eurorack-clock-firmware/blob/9e08c54e12869331c4821959720c2102d9ec7848/scripts/build_wiki.py). The [`Publish Wiki`](https://github.com/southsignallab/eurorack-clock-firmware/blob/9e08c54e12869331c4821959720c2102d9ec7848/.github/workflows/wiki.yml) workflow rebuilds the Wiki after every push that reaches the repository default branch and can also be run manually.
+The GitHub Wiki is a **generated publication surface**, not a second documentation source. Canonical content stays in the repository and is transformed by [`scripts/build_wiki.py`](https://github.com/southsignallab/eurorack-clock-firmware/blob/a387d73270b74f9b28c99c5391d4d6b7813cf735/scripts/build_wiki.py). The [`Publish Wiki`](https://github.com/southsignallab/eurorack-clock-firmware/blob/a387d73270b74f9b28c99c5391d4d6b7813cf735/.github/workflows/wiki.yml) workflow rebuilds the Wiki after every push that reaches the repository default branch and can also be run manually.
 
 ## Generated structure
 
@@ -20,7 +20,7 @@ The generator publishes a curated hierarchy instead of blindly copying every Mar
 
 The User Guide source is the chapter set in `docs/user-guide/`; `docs/USER_GUIDE.md` is only an index of those chapters. The generated Wiki uses the chapter set so its navigation follows the same mental model as the ODT/PDF manual instead of presenting one very long page.
 
-`_Sidebar.md` is generated from the same page manifest so navigation cannot silently drift away from the page set. Repository-relative Markdown links are rewritten either to the corresponding Wiki page or to the exact source commit in the main repository. Direct edits in the GitHub Wiki are intentionally overwritten on the next successful publication.
+`_Sidebar.md` is generated from the same page manifest so navigation cannot silently drift away from the page set. Every page whose source has a German translation under `docs/de/` also gets a German page with the suffix `-DE` (and the German glossary `Glossar-DE`), listed in the sidebar group *Deutsch*; links on German pages lead to German pages where one exists. Repository-relative Markdown links are rewritten either to the corresponding Wiki page or to the exact source commit in the main repository. Direct edits in the GitHub Wiki are intentionally overwritten on the next successful publication.
 
 Generated content pages end without a footer. Generation fails when a source document still carries the retired centered footer; it is not removed silently.
 

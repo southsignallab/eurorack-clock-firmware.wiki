@@ -1,5 +1,5 @@
 > [!NOTE]
-> This Wiki page is generated from [docs/VCV_RACK.md](https://github.com/southsignallab/eurorack-clock-firmware/blob/9e08c54e12869331c4821959720c2102d9ec7848/docs/VCV_RACK.md). Edit the repository source rather than the Wiki directly.
+> This Wiki page is generated from [docs/VCV_RACK.md](https://github.com/southsignallab/eurorack-clock-firmware/blob/a387d73270b74f9b28c99c5391d4d6b7813cf735/docs/VCV_RACK.md). Edit the repository source rather than the Wiki directly.
 
 <!-- Author: Axel Napolitano | License: PolyForm-Noncommercial-1.0.0 -->
 
@@ -9,7 +9,7 @@ Status: **EXPERIMENTAL**, built from the 1.2.0 source tree; not a release asset.
 
 The VCV Rack track exists so prospective builders can try CLOCK before committing to the hardware build. Its product requirement is therefore unusually strict: it should behave like CLOCK, not merely reproduce a similar feature list.
 
-The initial implementation lives in [`../vcv/`](https://github.com/southsignallab/eurorack-clock-firmware/blob/9e08c54e12869331c4821959720c2102d9ec7848/vcv). It builds the production CLOCK sources and uses the same host runtime boundary already exercised by the native simulator. The Rack-specific code is responsible for Rack sample-time adaptation, Rack ports/controls, framebuffer presentation and Rack patch serialization. Musical timing, Groove/Euclid/Sequencer behavior, transport, settings and rendering stay in the production code. Front-panel geometry is not Rack-specific: `sim/panel_layout.ini` is the shared millimetre source for the simulator, manual illustration and generated Rack panel.
+The initial implementation lives in [`../vcv/`](https://github.com/southsignallab/eurorack-clock-firmware/blob/a387d73270b74f9b28c99c5391d4d6b7813cf735/vcv). It builds the production CLOCK sources and uses the same host runtime boundary already exercised by the native simulator. The Rack-specific code is responsible for Rack sample-time adaptation, Rack ports/controls, framebuffer presentation and Rack patch serialization. Musical timing, Groove/Euclid/Sequencer behavior, transport, settings and rendering stay in the production code. Front-panel geometry is not Rack-specific: `sim/panel_layout.ini` is the shared millimetre source for the simulator, manual illustration and generated Rack panel.
 
 ## Functional panel contract
 
@@ -40,6 +40,10 @@ The Rack-independent adapter is built and exercised by normal CMake/CTest. It ha
 - raw CLOCK persistence-image export/import;
 - Rack-sample input transition capture before the 20 kHz firmware boundary, including one-sample SYNC/RST pulses.
 
+## Input thresholds
+
+IN 1 and IN 2 switch high at **1.5 V** and low again at **0.5 V** (`ClockVcvRuntime::kInputHighThresholdVolts` and `kInputLowThresholdVolts`); between the two the previous level holds. The hardware comparator switches at about **1.78 V** rising and **1.46 V** falling with a 5.0 V rail; its thresholds derive from that rail and move with it (calculated, not measured). The VCV module models no comparator circuit and uses fixed thresholds, so a signal that stays between 0.5 and 1.46 V, or between 1.5 and 1.78 V, can be read differently in Rack and on the hardware.
+
 This does **not** yet constitute a real Rack SDK build or in-Rack runtime test. The repository CI workflow `.github/workflows/vcv.yml` performs the first real SDK build using the pinned Rack SDK.
 
 ## Deliberate first-alpha limitation
@@ -62,4 +66,4 @@ production CLOCK code
         -> tagged CLOCK release artifact under dist/vcv/
 ```
 
-See [`VCV_DEVELOPMENT.md`](VCV-Plugin-Development) for the complete local SDK/build/package/install/smoke-test workflow and [`../vcv/README.md`](https://github.com/southsignallab/eurorack-clock-firmware/blob/9e08c54e12869331c4821959720c2102d9ec7848/vcv/README.md) for the adapter overview.
+See [`VCV_DEVELOPMENT.md`](VCV-Plugin-Development) for the complete local SDK/build/package/install/smoke-test workflow and [`../vcv/README.md`](https://github.com/southsignallab/eurorack-clock-firmware/blob/a387d73270b74f9b28c99c5391d4d6b7813cf735/vcv/README.md) for the adapter overview.

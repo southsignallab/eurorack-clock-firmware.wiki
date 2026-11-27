@@ -1,11 +1,15 @@
 > [!NOTE]
-> This Wiki page is generated from [CONTRIBUTING.md](https://github.com/southsignallab/eurorack-clock-firmware/blob/9e08c54e12869331c4821959720c2102d9ec7848/CONTRIBUTING.md). Edit the repository source rather than the Wiki directly.
+> This Wiki page is generated from [CONTRIBUTING.md](https://github.com/southsignallab/eurorack-clock-firmware/blob/a387d73270b74f9b28c99c5391d4d6b7813cf735/CONTRIBUTING.md). Edit the repository source rather than the Wiki directly.
 
 <!-- Author: Axel Napolitano | License: PolyForm-Noncommercial-1.0.0 -->
 
 # Contributing to CLOCK
 
-CLOCK is an embedded real-time project. Changes are welcome when they preserve the module's timing, safety, DIY maintainability, and documentation standards.
+CLOCK is an embedded real-time project. Every change must preserve the module's timing, safety, DIY maintainability, and documentation standards; this guide states the rules and the local check chain.
+
+## Contributions
+
+Code contributions from others are not accepted; pull requests with code are not merged. Issues and bug reports are welcome. Report suspected security or safety vulnerabilities privately as described in [`.github/SECURITY.md`](Security).
 
 ## Before changing code
 
@@ -28,12 +32,19 @@ Read:
 - Real electrical claims require HIL evidence; host mocks are not timing instruments.
 - Do not weaken coverage, warning, sanitizer, architecture, persistence, or boot-safety gates to make a change pass.
 
+## Persistence changes
+
+- A new schema or record format version keeps the [record header contract](V1-Forward-Compatibility#record-header-contract-d-26) of its record type; a different header needs a new slot format.
+- Every schema or format change adds a host test in which the decoder of the previous version, frozen as a copy in `test/test_host_firmware/cases/record_header_contract.inc`, recognizes the new record as newer and does not take it as its own. Frozen decoders are not edited afterwards.
+- A layout change brings a new schema version, its migration and tests for a failed commit, an interrupted commit and an empty, corrupt and newer slot.
+
 ## Local verification
 
 ```bash
 python scripts/check_architecture.py
 python scripts/check_documentation.py
 python scripts/check_doxygen.py
+python scripts/check_formatting.py --clang-format <clang-format 23.1.5>
 python -m unittest discover -s scripts/tests -p 'test_*.py' -v
 python scripts/check_static_analysis.py --clang-tidy <clang-tidy 23.1.4>  # Windows: add the two --extra-arg options below
 pio test -e native
@@ -53,7 +64,7 @@ pio run -e blackpill_f401cc_spi
 
 ### Formatting
 
-C and C++ sources in `src/`, `lib/`, `sim/` and `vcv/` follow `.clang-format`, formatted with **clang-format 23.1.5**; other versions can format differently. `sim/tutorial/.clang-format` inherits the repository style and packs call arguments. Format a file in place with `clang-format -i <file>` and keep its LF line endings. Generated sources listed in `.clang-format-ignore` keep the exact generator output. A formatting-only change must leave the firmware image unchanged (next section).
+C and C++ sources in `src/`, `lib/`, `sim/`, `test/` and `vcv/` follow `.clang-format`, formatted with **clang-format 23.1.5**; other versions can format differently. `python scripts/check_formatting.py` fails on a deviation in any of these directories and on a different formatter version; CI runs it with the same version (job `formatting`). `sim/tutorial/.clang-format` inherits the repository style and packs call arguments. `test/.clang-format` inherits it without include sorting, because the fake framework headers come first and the included case files depend on the cases before them. Format a file in place with `clang-format -i <file>` and keep its LF line endings. Generated sources listed in `.clang-format-ignore` keep the exact generator output. A formatting-only change must leave the firmware image unchanged (next section).
 
 ### Static analysis
 
@@ -79,11 +90,11 @@ Public C++ declarations carry concise Doxygen comments. The rules:
 - **Units:** every time, rate and frequency parameter, field and return value states its unit, in the name (`…Ms`, `…Us`, `…Hz`, `…Q32` for Q32 fixed point) and in the comment when the name does not carry it.
 - **Interrupt context:** a function that may run in an interrupt says so. APIs meant for interrupt context end in `FromIsr()`; their comment and the comment of every other function reachable from an interrupt entry point states the contract: bounded run time, non-blocking, no allocation, no output, no interrupt lock opened. Mark it with `@isr <contract>`; Doxygen collects every such function on the page *Interrupt-context functions*.
 - **File headers:** `@file`, `@brief`, `@author`, `@copyright` and `@license`; the Doxyfile renders `@license` as a paragraph.
-- **Check:** the tree has no Doxygen warning, and the Doxyfile sets `WARN_AS_ERROR = FAIL_ON_WARNINGS`, so `doxygen Doxyfile` (CI) and `python scripts/check_doxygen.py` (local chain; its baseline `scripts/doxygen_warning_baseline.json` is empty) fail on any new undocumented declaration or documentation error. CI uploads the generated HTML as the artifact `doxygen-api-<commit>`.
+- **Check:** the documentation is checked with Doxygen 1.17.0; CI installs the same release from its checksummed archive, because other versions report different warnings. The tree has no Doxygen warning, and the Doxyfile sets `WARN_AS_ERROR = FAIL_ON_WARNINGS`, so `doxygen Doxyfile` (CI) and `python scripts/check_doxygen.py` (local chain; its baseline `scripts/doxygen_warning_baseline.json` is empty) fail on any new undocumented declaration or documentation error. CI uploads the generated HTML as the artifact `doxygen-api-<commit>`.
 
 ## Documentation changes
 
-Update the documentation in the same change when behavior, wiring, settings, persistence schema, simulator controls, architecture, or build procedure changes. [`docs/DOCUMENTATION_MAP.md`](https://github.com/southsignallab/eurorack-clock-firmware/blob/9e08c54e12869331c4821959720c2102d9ec7848/docs/DOCUMENTATION_MAP.md) names the authoritative document for each topic and lists every documentation file; a new Markdown file needs a row there. The pin and display-macro tables in `docs/CONFIGURATION.md` are generated from `src/pin_map.h` and `src/config.h`: run `python scripts/generate_reference_tables.py` after changing them. Mermaid diagrams belong in Markdown; reusable publication artwork belongs in `docs/manual-source/assets/` as plain SVG.
+Update the documentation in the same change when behavior, wiring, settings, persistence schema, simulator controls, architecture, or build procedure changes. [`docs/DOCUMENTATION_MAP.md`](https://github.com/southsignallab/eurorack-clock-firmware/blob/a387d73270b74f9b28c99c5391d4d6b7813cf735/docs/DOCUMENTATION_MAP.md) names the authoritative document for each topic and lists every documentation file; a new Markdown file needs a row there. The pin and display-macro tables in `docs/CONFIGURATION.md` are generated from `src/pin_map.h` and `src/config.h`: run `python scripts/generate_reference_tables.py` after changing them. Mermaid diagrams belong in Markdown; reusable publication artwork belongs in `docs/manual-source/assets/` as plain SVG.
 
 ## Commit hygiene
 

@@ -1,5 +1,5 @@
 > [!NOTE]
-> This Wiki page is generated from [docs/user-guide/17-presets-autosave-templates.md](https://github.com/southsignallab/eurorack-clock-firmware/blob/9e08c54e12869331c4821959720c2102d9ec7848/docs/user-guide/17-presets-autosave-templates.md). Edit the repository source rather than the Wiki directly.
+> This Wiki page is generated from [docs/user-guide/17-presets-autosave-templates.md](https://github.com/southsignallab/eurorack-clock-firmware/blob/a387d73270b74f9b28c99c5391d4d6b7813cf735/docs/user-guide/17-presets-autosave-templates.md). Edit the repository source rather than the Wiki directly.
 
 <!-- Author: Axel Napolitano | License: PolyForm-Noncommercial-1.0.0 -->
 
@@ -15,8 +15,8 @@ Preset names can contain up to 16 characters. Saving over an occupied slot requi
 
 <table>
 <tr>
-<td align="center"><img src="https://github.com/southsignallab/eurorack-clock-firmware/raw/9e08c54e12869331c4821959720c2102d9ec7848/docs/manual-source/assets/preset-name-entry.png" alt="Preset-name editor showing the horizontal character band used to enter a name with the encoder." width="256"><br><sub>Preset name entry</sub></td>
-<td align="center"><img src="https://github.com/southsignallab/eurorack-clock-firmware/raw/9e08c54e12869331c4821959720c2102d9ec7848/docs/manual-source/assets/preset-overwrite-confirm.png" alt="Preset overwrite confirmation dialog with NO selected as the safe default." width="256"><br><sub>Occupied-slot confirmation</sub></td>
+<td align="center"><img src="https://github.com/southsignallab/eurorack-clock-firmware/raw/a387d73270b74f9b28c99c5391d4d6b7813cf735/docs/manual-source/assets/preset-name-entry.png" alt="Preset-name editor showing the horizontal character band used to enter a name with the encoder." width="256"><br><sub>Preset name entry</sub></td>
+<td align="center"><img src="https://github.com/southsignallab/eurorack-clock-firmware/raw/a387d73270b74f9b28c99c5391d4d6b7813cf735/docs/manual-source/assets/preset-overwrite-confirm.png" alt="Preset overwrite confirmation dialog with NO selected as the safe default." width="256"><br><sub>Occupied-slot confirmation</sub></td>
 </tr>
 </table>
 
@@ -34,11 +34,11 @@ If a RUN or START signal arrives during the short Flash write, playback starts r
 
 **SAVE ERROR** on the Performance screen means a Flash write failed. Your changes stay in memory and CLOCK retries automatically after 1, 2, 4, 8, 16 and 32 seconds, seven attempts in all. If the last retry fails too, CLOCK stops writing so that a worn Flash sector is not erased again and again; **SAVE ERROR** then appears again for 3 seconds after every front-panel action. The next change to your settings, presets, grooves or patterns starts a new series of attempts, and so does switching the module off and on. Changes made since the last successful write are lost when power is removed.
 
-**UPDATE FIRMWARE** means the Flash holds settings written by a newer firmware in a format this firmware does not know, typically after a downgrade. CLOCK still runs with the newest settings it can read but writes nothing, so the newer data stays intact for a later upgrade. Either install the newer firmware again or confirm **FACTORY RESET** (`INFO`), which replaces the stored data with factory settings. Only **FACTORY RESET** (`ERASE ALL DATA`) lifts the lock.
+**UPDATE FIRMWARE** means the Flash holds settings written by a newer firmware in a format this firmware does not know, typically after a downgrade. This applies to the whole Flash image and to a single stored item of a newer version: CURRENT, a preset, a Custom Groove, the Sequencer patterns or step expressions, a high score or a leaderboard. CLOCK still runs with the newest settings it can read, and with factory values for an item of a newer version, but writes nothing, so the newer data stays intact for a later upgrade. Either install the newer firmware again or confirm **FACTORY RESET** (`INFO`), which replaces the stored data with factory settings. Only **FACTORY RESET** (`ERASE ALL DATA`) lifts the lock.
 
 <table>
 <tr>
-<td align="center"><img src="https://github.com/southsignallab/eurorack-clock-firmware/raw/9e08c54e12869331c4821959720c2102d9ec7848/docs/manual-source/assets/performance-save-error.png" alt="Performance screen with the SAVE ERROR notice across the tempo area." width="220"><br><sub>SAVE ERROR</sub></td>
-<td align="center"><img src="https://github.com/southsignallab/eurorack-clock-firmware/raw/9e08c54e12869331c4821959720c2102d9ec7848/docs/manual-source/assets/performance-update-firmware.png" alt="Performance screen with the UPDATE FIRMWARE notice across the tempo area." width="220"><br><sub>UPDATE FIRMWARE</sub></td>
+<td align="center"><img src="https://github.com/southsignallab/eurorack-clock-firmware/raw/a387d73270b74f9b28c99c5391d4d6b7813cf735/docs/manual-source/assets/performance-save-error.png" alt="Performance screen with the SAVE ERROR notice across the tempo area." width="220"><br><sub>SAVE ERROR</sub></td>
+<td align="center"><img src="https://github.com/southsignallab/eurorack-clock-firmware/raw/a387d73270b74f9b28c99c5391d4d6b7813cf735/docs/manual-source/assets/performance-update-firmware.png" alt="Performance screen with the UPDATE FIRMWARE notice across the tempo area." width="220"><br><sub>UPDATE FIRMWARE</sub></td>
 </tr>
 </table>

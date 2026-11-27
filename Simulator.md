@@ -1,5 +1,5 @@
 > [!NOTE]
-> This Wiki page is generated from [docs/SIMULATOR.md](https://github.com/southsignallab/eurorack-clock-firmware/blob/9e08c54e12869331c4821959720c2102d9ec7848/docs/SIMULATOR.md). Edit the repository source rather than the Wiki directly.
+> This Wiki page is generated from [docs/SIMULATOR.md](https://github.com/southsignallab/eurorack-clock-firmware/blob/a387d73270b74f9b28c99c5391d4d6b7813cf735/docs/SIMULATOR.md). Edit the repository source rather than the Wiki directly.
 
 <!-- Author: Axel Napolitano | License: PolyForm-Noncommercial-1.0.0 -->
 
@@ -26,9 +26,9 @@ flowchart TB
 
 This makes the simulator useful for UI work, timing regression checks, persistence workflows, long-duration virtual-time tests, and general firmware integration without a connected module.
 
-![CLOCK simulator developer scope](https://github.com/southsignallab/eurorack-clock-firmware/raw/9e08c54e12869331c4821959720c2102d9ec7848/docs/manual-source/assets/simulator-scope.svg)
+![CLOCK simulator developer scope](https://github.com/southsignallab/eurorack-clock-firmware/raw/a387d73270b74f9b28c99c5391d4d6b7813cf735/docs/manual-source/assets/simulator-scope.svg)
 
-![CLOCK simulator power, sync and reset model](https://github.com/southsignallab/eurorack-clock-firmware/raw/9e08c54e12869331c4821959720c2102d9ec7848/docs/manual-source/assets/power-sync-reset.svg)
+![CLOCK simulator power, sync and reset model](https://github.com/southsignallab/eurorack-clock-firmware/raw/a387d73270b74f9b28c99c5391d4d6b7813cf735/docs/manual-source/assets/power-sync-reset.svg)
 
 ## What is simulated today
 
@@ -78,7 +78,7 @@ The simulator follows the intended **10 HP / 3U** physical hierarchy:
 - PLAY, TAP, STOP in one row above the inputs, with PAUSE / SHIFT / BACK as grey secondary labels;
 - OLED above the buttons, left aligned;
 - encoder beside the OLED;
-- one activity LED above and to the right of each output jack (hardware Rev C, board revision C of hardware generation Rev 1).
+- one activity LED above and to the right of each output jack (front panel Rev C, the HW_REV of the KiCad front-panel project).
 
 The committed layout uses the KiCad front-panel project as its panel image: `background_image = panel_background.png` is the F.SilkS engraving and Edge.Cuts cut-outs rendered by `scripts/import_kicad_front_panel.py`, and `draw_builtin_labels = false` suppresses the simulator's own debug lettering. Controls, LEDs and the OLED are drawn on top at the coordinates the same importer writes into `sim/panel_layout.ini`. The VCV shell and the manual illustration use the identical artwork and coordinates; visual styling does not alter firmware behavior. Custom layouts without an image can still enable the built-in labels.
 
@@ -293,6 +293,10 @@ This mode uses SDL surfaces/software rendering but **no window or video backend*
 
 Interactive `F12` captures the current rendered frame as `clock-simulator-screenshot.bmp`.
 
+## Monkey runs
+
+`clock-simulator --monkey-seed N` (with `--monkey-duration-s`, `--monkey-speed`, `--monkey-replay FILE`, `--monkey-telemetry FILE`, `--monkey-marker-at N`, `--monkey-exit-on-stop`) shows a seeded monkey run in the window; panel input is ignored, SPACE pauses, ESC quits, and the run stops at the first invariant violation. `clock-simulator-headless --monkey ...` runs the same without a window. [`MONKEY_TESTING.md`](https://github.com/southsignallab/eurorack-clock-firmware/blob/a387d73270b74f9b28c99c5391d4d6b7813cf735/docs/MONKEY_TESTING.md) describes both.
+
 ## Persistence
 
 The firmware still talks only to `hal::PersistentStorage`. In the simulator, the same bytes are mirrored to a normal host file. The firmware's own delayed/coalesced write policy remains active, including the rule that Flash-like commits are not initiated while PLAYING.
@@ -403,7 +407,7 @@ The Thonkiconn profiles distinguish TS (`WQP518MA` / `PJ398SM`) and TRS (`PJ366S
 
 The following physical elements are configurable without touching C++:
 
-- OLED position and rectangle (the panel window, 25.0 × 13.6 mm on hardware Rev C);
+- OLED position and rectangle (the panel window, 25.0 × 13.6 mm on front panel Rev C);
 - encoder centre and knob/cap diameter;
 - D6R button centres, visible actuator diameter, behind-panel body diameter, and individual color;
 - TS and TRS Thonkiconn bushing/opening diameters;

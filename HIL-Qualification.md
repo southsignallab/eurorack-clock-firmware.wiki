@@ -1,5 +1,5 @@
 > [!NOTE]
-> This Wiki page is generated from [docs/HIL_TEST_PLAN.md](https://github.com/southsignallab/eurorack-clock-firmware/blob/9e08c54e12869331c4821959720c2102d9ec7848/docs/HIL_TEST_PLAN.md). Edit the repository source rather than the Wiki directly.
+> This Wiki page is generated from [docs/HIL_TEST_PLAN.md](https://github.com/southsignallab/eurorack-clock-firmware/blob/a387d73270b74f9b28c99c5391d4d6b7813cf735/docs/HIL_TEST_PLAN.md). Edit the repository source rather than the Wiki directly.
 
 <!-- Author: Axel Napolitano | License: PolyForm-Noncommercial-1.0.0 -->
 
@@ -28,7 +28,7 @@ On every firmware boot, PA4 must be driven HIGH before PB15 is pulsed high -> lo
 
 Host verification currently executes every project-owned production function, executable line, and non-throw decision branch. That proves software-path execution, but it cannot prove analog thresholds, electrical output levels, physical jitter, bus integrity, or boot behavior at the Eurorack jacks.
 
-HIL therefore complements host coverage rather than replacing it. The machine-readable qualification status lives in [`qualification/v1_qualification.json`](https://github.com/southsignallab/eurorack-clock-firmware/blob/9e08c54e12869331c4821959720c2102d9ec7848/docs/qualification/v1_qualification.json), and objective timing limits are defined in [`qualification/V1_ACCEPTANCE.md`](https://github.com/southsignallab/eurorack-clock-firmware/blob/9e08c54e12869331c4821959720c2102d9ec7848/docs/qualification/V1_ACCEPTANCE.md). Raw timing captures should be normalized to the repository CSV format in [`qualification/HIL_CAPTURE_FORMAT.md`](https://github.com/southsignallab/eurorack-clock-firmware/blob/9e08c54e12869331c4821959720c2102d9ec7848/docs/qualification/HIL_CAPTURE_FORMAT.md).
+HIL therefore complements host coverage rather than replacing it. The machine-readable qualification status lives in [`qualification/v1_qualification.json`](https://github.com/southsignallab/eurorack-clock-firmware/blob/a387d73270b74f9b28c99c5391d4d6b7813cf735/docs/qualification/v1_qualification.json), and objective timing limits are defined in [`qualification/V1_ACCEPTANCE.md`](https://github.com/southsignallab/eurorack-clock-firmware/blob/a387d73270b74f9b28c99c5391d4d6b7813cf735/docs/qualification/V1_ACCEPTANCE.md). Raw timing captures should be normalized to the repository CSV format in [`qualification/HIL_CAPTURE_FORMAT.md`](https://github.com/southsignallab/eurorack-clock-firmware/blob/a387d73270b74f9b28c99c5391d4d6b7813cf735/docs/qualification/HIL_CAPTURE_FORMAT.md).
 
 ## 2. Required test equipment
 
@@ -226,7 +226,7 @@ Verify `STOP`, `FREE`, and `INT` loss modes.
 
 Insert and remove a patch cable with and without clock activity.
 
-> **Hardware Rev C** (board revision C of hardware generation Rev 1): the TN switch contacts of both input jacks are tied to GND and no jack-detect signal reaches the MCU (`CLOCK_EXTERNAL_*_JACK_DETECT_PIN` stay unassigned). A separate JACK state cannot be observed on this hardware; the scope of this item must be decided before it is executed.
+> **Hardware Rev D** (board revision D of hardware generation Rev 1): the TN switch contacts of both input jacks are tied to GND and no jack-detect signal reaches the MCU (`CLOCK_EXTERNAL_*_JACK_DETECT_PIN` stay unassigned). A separate JACK state cannot be observed on this hardware; the scope of this item must be decided before it is executed.
 
 **Pass criteria**
 
@@ -346,19 +346,34 @@ Run all eight channels simultaneously with mixed OFF/CLK/EUC/SEQ configurations 
 
 - no stalls, spurious gates, counter failures, or UI/timing coupling
 
+### HIL-LOAD-001 — Load shedding at the fastest permitted rate (M-12)
+
+Checks the transition protection against sustained scheduler overload (W-451, D-27). Setup: INDEPENDENT, internal tempo 999 BPM, OUT 1-3 (first run) and OUT 1-4 (second run) on CLOCK x32, POLY 14/3, note value 1/16 (interval 100.5 us, calculated), all other outputs OFF, factory gate length. A third and fourth run repeat both with source EXTERNAL and a 24 PPQN SYNC clock at 999 BPM on INPUT 1 and RESET triggers on INPUT 2. Record the active gate outputs and a marker of the front-panel STOP key and the encoder A track with an instrument of at least 1 us timing resolution on every channel; the instrument is not prescribed. Each run lasts at least 10 s of PLAY followed by STOP from the front panel.
+
+**Pass criteria**
+
+- RATE TOO FAST appears within 1 s of PLAY and returns while the load lasts; the outputs alternate between playing stretches and pauses in which every recorded output is LOW and no rising edge occurs
+- the first rising edge after a pause is a single edge per output, not a burst: no two rising edges of one output closer than 50 us in the first 1 ms after a pause
+- no output stays HIGH longer than its configured gate length plus 1 ms
+- STOP from the front panel ends all gate activity within 100 ms (draft value, D-27 O1) and the display shows STOP; one encoder detent during the run changes the selected value by exactly one step
+- in the SYNC runs the module stays locked or relocks within 1 s after each pause, and every RESET trigger restarts the pattern within 100 ms
+- with three or four outputs at half the rate (POLY 7/3) no pause and no RATE TOO FAST occur
+
+Evidence: capture files and the filled evidence template in `docs/qualification/evidence/HIL-LOAD-001/`, one subfolder per run. The SWD-readable counters (`ClockEngine::overloadCounters()`: dropped ticks, shed ticks, load-shedding episodes, dropped events) are recorded after each run where a debugger is attached.
+
 ## 10. Evidence and release policy
 
 For ordinary gate/period/skew tests, record at least 100 complete events. Display-stress comparisons use at least 1,000 complete events. Every PASS entry in the V1 qualification ledger must reference at least one evidence artifact. Timing evidence should include normalized CSV plus analyzer JSON where practical. Hardware-dependent criteria that cannot yet be stated from the frozen schematic/component specification remain BLOCKED rather than receiving guessed tolerances.
 
 
-HIL remains the preferred physical-quality evidence and the release checklist should record, at minimum, the following results. Through firmware 1.4.x these results are advisory to automated release builds; from 1.5.0 release candidates/stable releases the all-PASS ledger is enforced:
+HIL remains the preferred physical-quality evidence and the release checklist should record, at minimum, the following results. Through firmware 1.4.x these results are advisory to automated release builds; from 1.5.0 release candidates/stable releases every normative ledger item must be `PASS` with evidence, or `NOT_APPLICABLE` with a recorded reason (`scripts/check_hil_qualification.py --require-pass-from 1.5.0`):
 
 - host coverage gate: PASS
 - ASan: PASS
 - UBSan: PASS
-- I2C firmware build: PASS
 - SPI firmware build: PASS
-- I2C/SPI display-stress timing: PASS
+- SPI display-stress timing: PASS
+- I2C display items (HIL-DISP-001, HIL-DISP-003, HIL-DISP-004): NOT_APPLICABLE, because no firmware environment builds an I2C display profile
 - boot/reset output safety: PASS
 - gate timing/jitter: PASS
 - External Sync and RST HIL suites: PASS

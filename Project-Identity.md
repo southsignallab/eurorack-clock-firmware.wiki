@@ -1,5 +1,5 @@
 > [!NOTE]
-> This Wiki page is generated from [docs/PROJECT_IDENTITY.md](https://github.com/southsignallab/eurorack-clock-firmware/blob/9e08c54e12869331c4821959720c2102d9ec7848/docs/PROJECT_IDENTITY.md). Edit the repository source rather than the Wiki directly.
+> This Wiki page is generated from [docs/PROJECT_IDENTITY.md](https://github.com/southsignallab/eurorack-clock-firmware/blob/a387d73270b74f9b28c99c5391d4d6b7813cf735/docs/PROJECT_IDENTITY.md). Edit the repository source rather than the Wiki directly.
 
 <!-- Author: Axel Napolitano | License: PolyForm-Noncommercial-1.0.0 -->
 
@@ -24,7 +24,7 @@ The product name shown on the front panel and boot identity remains CLOCK. `Sout
 
 ## Product scope boundary
 
-The canonical product identity includes a deliberate functional boundary: **South Signal Lab CLOCK is a digital timing, gate, and trigger instrument.** Hardware Rev 1 (the first hardware generation; its current board revision is Rev C) is not positioned as a general CV/modulation generator. It has dedicated SYNC/RST inputs and eight digital outputs, but no general parameter-CV inputs or analog CV/modulation output subsystem.
+The canonical product identity includes a deliberate functional boundary: **South Signal Lab CLOCK is a digital timing, gate, and trigger instrument.** Hardware Rev 1 (the first hardware generation; its current board revision is Rev D) is not positioned as a general CV/modulation generator. It has dedicated SYNC/RST inputs and eight digital outputs, but no general parameter-CV inputs or analog CV/modulation output subsystem.
 
 This distinction should remain explicit in README, manual, release notes, and comparisons. Missing analog modulation is not a prerelease defect; it is a DIY cost/buildability and signal-quality decision. See [`ROADMAP.md`](Roadmap) for the product rationale and the separate post-1.0 feature path.
 
@@ -32,8 +32,8 @@ This distinction should remain explicit in README, manual, release notes, and co
 
 Two root-level files are authoritative companions to `src/version.h`:
 
-- [`../CITATION.cff`](https://github.com/southsignallab/eurorack-clock-firmware/blob/9e08c54e12869331c4821959720c2102d9ec7848/CITATION.cff) supplies Citation File Format 1.2 metadata. GitHub recognizes it and exposes **Cite this repository** on the repository page. Zenodo can also consume supported CFF metadata when archiving GitHub releases.
-- [`../codemeta.json`](https://github.com/southsignallab/eurorack-clock-firmware/blob/9e08c54e12869331c4821959720c2102d9ec7848/codemeta.json) supplies CodeMeta 3.0 JSON-LD as `SoftwareSourceCode`, including author, publisher/brand, development status, target platform, programming languages, license, and discovery keywords.
+- [`../CITATION.cff`](https://github.com/southsignallab/eurorack-clock-firmware/blob/a387d73270b74f9b28c99c5391d4d6b7813cf735/CITATION.cff) supplies Citation File Format 1.2 metadata. GitHub recognizes it and exposes **Cite this repository** on the repository page. Zenodo can also consume supported CFF metadata when archiving GitHub releases.
+- [`../codemeta.json`](https://github.com/southsignallab/eurorack-clock-firmware/blob/a387d73270b74f9b28c99c5391d4d6b7813cf735/codemeta.json) supplies CodeMeta 3.0 JSON-LD as `SoftwareSourceCode`, including author, publisher/brand, development status, target platform, programming languages, license, and discovery keywords.
 
 CI documentation validation requires both files to carry the same current firmware version and canonical identity as the repository. This prevents release metadata from silently lagging behind firmware versioning.
 

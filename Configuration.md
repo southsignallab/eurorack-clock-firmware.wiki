@@ -1,5 +1,5 @@
 > [!NOTE]
-> This Wiki page is generated from [docs/CONFIGURATION.md](https://github.com/southsignallab/eurorack-clock-firmware/blob/9e08c54e12869331c4821959720c2102d9ec7848/docs/CONFIGURATION.md). Edit the repository source rather than the Wiki directly.
+> This Wiki page is generated from [docs/CONFIGURATION.md](https://github.com/southsignallab/eurorack-clock-firmware/blob/a387d73270b74f9b28c99c5391d4d6b7813cf735/docs/CONFIGURATION.md). Edit the repository source rather than the Wiki directly.
 
 <!-- Author: Axel Napolitano -->
 <!-- License: PolyForm-Noncommercial-1.0.0 -->
@@ -86,7 +86,7 @@ The current hardware target is **0 V LOW / nominal +5 V HIGH** at OUT 1–8. The
 
 ## Analog/CV product boundary
 
-Hardware Rev 1 (the first hardware generation; its current board revision is Rev C) deliberately stops at digital timing I/O: eight 0/+5 V gate/trigger outputs plus two LM393-conditioned digital comparator inputs. Their current PCB/net names remain SYNC and RST, but the firmware (since 1.1.0) exposes them globally as configurable INPUT 1 / INPUT 2 roles. They are **not** general parameter-CV inputs; analog CV/modulation outputs and a general modulation matrix remain outside the hardware contract.
+Hardware Rev 1 (the first hardware generation; its current board revision is Rev D) deliberately stops at digital timing I/O: eight 0/+5 V gate/trigger outputs plus two LM393-conditioned digital comparator inputs. Their current PCB/net names remain SYNC and RST, but the firmware (since 1.1.0) exposes them globally as configurable INPUT 1 / INPUT 2 roles. They are **not** general parameter-CV inputs; analog CV/modulation outputs and a general modulation matrix remain outside the hardware contract.
 
 For analog modulation outputs, the project quality target would require an eight-channel 16-bit DAC-class path and two quad output-op-amp stages. A 12-bit MCP-class DAC is not accepted as a quality shortcut for this use. The current project estimate is roughly EUR 30-40 extra BOM cost before the additional fine-pitch SMD assembly, PCB routing, calibration, and validation effort. General CV inputs would add separate analog input-conditioning/routing and panel-I/O costs.
 
@@ -154,7 +154,9 @@ Use CLOCK's framework-independent encoded pin constants (`clockfw::mcu::PA7`, `c
 
 The display SPI requests at most **1 MHz** (`CLOCK_DISPLAY_SPI_FREQUENCY_HZ`, a ceiling); on the DIY Blackpill build the SPI prescaler then gives an effective SCK of **656.25 kHz** (calculated, not measured; derivation in [`TIMING.md`](Timing#spi--reference-transport)). The ceiling is deliberately low for prototype/first-PCB bring-up margin. Both supported controller families permit substantially faster serial operation, but the prototype wiring is not treated as a controlled-impedance PCB interconnect.
 
-The final comparator outputs are physically fixed at PA8 for the SYNC-net path and PA9 for the RST-net path. These are hardware/net identities, not fixed musical roles: the firmware (since 1.1.0) factory-assigns them as `INPUT 1 = SYNC` and `INPUT 2 = RESET`, and the global INPUTS page may reassign supported digital roles. Jack-detect contacts remain unassigned in firmware unless a later PCB revision routes dedicated detect signals.
+The comparator outputs depend on the hardware variant. On the DIY variant (BlackPill module, hardware Rev D) they are wired to PA8 for the SYNC-net path and PA9 for the RST-net path; every 1.2.0 firmware environment builds this variant. The planned SMD variant wires them to PA0 and PA6 and has no environment yet. The pin table above is the DIY variant. These are hardware/net identities, not fixed musical roles: the firmware (since 1.1.0) factory-assigns them as `INPUT 1 = SYNC` and `INPUT 2 = RESET`, and the global INPUTS page may reassign supported digital roles. Jack-detect contacts remain unassigned in firmware unless a later PCB revision routes dedicated detect signals.
+
+The crystal also depends on the variant: 25 MHz on the BlackPill module of the DIY variant, 8 MHz on the planned SMD variant. `HSE_VALUE` (set in `platformio.ini`) must equal the crystal given by `CLOCK_HSE_CRYSTAL_HZ` (default 25 MHz); `src/hal/clock_tree.h` derives the PLL from it and fails the build on a mismatch or on a PLL outside the limits of the reference manual.
 
 ## `src/ui_text.h`
 

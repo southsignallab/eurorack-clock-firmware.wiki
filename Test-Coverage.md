@@ -1,5 +1,5 @@
 > [!NOTE]
-> This Wiki page is generated from [docs/TEST_COVERAGE.md](https://github.com/southsignallab/eurorack-clock-firmware/blob/9e08c54e12869331c4821959720c2102d9ec7848/docs/TEST_COVERAGE.md). Edit the repository source rather than the Wiki directly.
+> This Wiki page is generated from [docs/TEST_COVERAGE.md](https://github.com/southsignallab/eurorack-clock-firmware/blob/a387d73270b74f9b28c99c5391d4d6b7813cf735/docs/TEST_COVERAGE.md). Edit the repository source rather than the Wiki directly.
 
 <!-- Author: Axel Napolitano | License: PolyForm-Noncommercial-1.0.0 -->
 
@@ -205,6 +205,10 @@ The host matrix is also compiled and executed with:
 ```
 
 ASan/UBSan runs cover every named Native suite plus the complete legacy-I2C, default/SSD1306 SPI, SSD1315 SPI and fixed-I2C/reset-pin firmware variants. Any memory-safety or undefined-behavior finding fails CI.
+
+## Optimized real-time build
+
+Some GCC warnings, for example `-Wdangling-pointer`, need the optimizer's lifetime analysis: they appear neither in the `-O0` coverage build nor in the sanitizer build. The coverage run (`run_host_tests.py` without `--sanitizers-only`) therefore also builds `test_realtime` with `-O1 -g`, the warning flags and `-Werror`, without coverage instrumentation and without sanitizers, in `build/host_tests/coverage/optimized_realtime/`, and runs it. A warning or a failing case fails the run.
 
 
 ## Native simulator integration

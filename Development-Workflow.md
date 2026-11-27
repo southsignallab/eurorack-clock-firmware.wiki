@@ -1,5 +1,5 @@
 > [!NOTE]
-> This Wiki page is generated from [docs/DEVELOPMENT.md](https://github.com/southsignallab/eurorack-clock-firmware/blob/9e08c54e12869331c4821959720c2102d9ec7848/docs/DEVELOPMENT.md). Edit the repository source rather than the Wiki directly.
+> This Wiki page is generated from [docs/DEVELOPMENT.md](https://github.com/southsignallab/eurorack-clock-firmware/blob/a387d73270b74f9b28c99c5391d4d6b7813cf735/docs/DEVELOPMENT.md). Edit the repository source rather than the Wiki directly.
 
 <!-- Author: Axel Napolitano | License: PolyForm-Noncommercial-1.0.0 -->
 
@@ -89,6 +89,7 @@ Code reachable from `ClockEngine::processSchedulerTick()` must remain:
 - non-blocking
 - independent from OLED/UI rendering
 - independent from serial/logging
+- free of 64-bit division and of anything that can be precomputed: event positions, gate length and its half-span cap come from the timing and tempo plans ([`TIMING.md`](Timing#planning-model-one-event-ahead-plans-change-classes))
 
 Do not introduce floating-point timeline accumulation. Rational timing uses integer/Q32 arithmetic with retained remainder.
 
@@ -124,7 +125,7 @@ The STM32 target remains pinned to `ststm32@19.7.1` and the project explicitly b
 pio test -e native
 ```
 
-The Native entry point contains **685 named test cases** in twelve separately reported PlatformIO suites: 46 `test_clock_core`, 94 `test_realtime`, 125 `test_sync_behavior`, 20 `test_sequencer2`, 45 `test_swing`, 14 `test_humanize`, 29 `test_tap_tempo`, 62 `test_controls`, 93 `test_settings`, 19 `test_screensavers`, 41 `test_easter_eggs`, and 97 `test_host_firmware`. Exhaustive mathematical loops remain in the core, while musical timing, configurable external-input roles, humanization, tap estimation, physical controls, settings and non-performance UI state machines are independently visible by name. The control suite locks down immediate first-detent response, direction changes, counter wraparound, missed/coalesced-transition recovery, menu-entry phase re-anchoring and Fast Turn behavior. Production STM32F401 builds use TIM4 encoder mode on PB6/PB7. The Settings/host suites additionally cover the global `INPUTS >` and `HARDWARE >` pages, role exclusivity, full-row inverted Settings selection, deterministic OLED 0°/180° rotation, Custom Groove editor/recorder workflows, One-Shot/Endless capture, recorder Count-In, high-resolution TAP timestamp preservation through debounce, shared RECORD→EDITOR drafts, schema-v11 to schema-v12 migration for Custom Groove slot references, schema-v10 to schema-v11 migration for configurable input assignments, schema-v9 to schema-v10 Groove migration, schema-v8 to schema-v9 Pre-Count migration, schema-v7 smoothing migration, and the earlier migration chain.
+The Native entry point contains **814 named test cases** in thirteen separately reported PlatformIO suites: 54 `test_clock_core`, 152 `test_realtime`, 131 `test_sync_behavior`, 21 `test_sequencer2`, 45 `test_swing`, 14 `test_humanize`, 29 `test_tap_tempo`, 71 `test_controls`, 99 `test_settings`, 19 `test_screensavers`, 41 `test_easter_eggs`, 122 `test_host_firmware`, and 16 `test_monkey`. Exhaustive mathematical loops remain in the core, while musical timing, configurable external-input roles, humanization, tap estimation, physical controls, settings and non-performance UI state machines are independently visible by name. The control suite locks down immediate first-detent response, direction changes from every A/B rest state, counter wraparound, missed/coalesced-transition recovery, menu-entry phase re-anchoring and Fast Turn behavior. Production STM32F401 builds use TIM4 encoder mode on PB6/PB7. The Settings/host suites additionally cover the global `INPUTS >` and `HARDWARE >` pages, role exclusivity, full-row inverted Settings selection, deterministic OLED 0°/180° rotation, Custom Groove editor/recorder workflows, One-Shot/Endless capture, recorder Count-In, high-resolution TAP timestamp preservation through debounce, shared RECORD→EDITOR drafts, schema-v11 to schema-v12 migration for Custom Groove slot references, schema-v10 to schema-v11 migration for configurable input assignments, schema-v9 to schema-v10 Groove migration, schema-v8 to schema-v9 Pre-Count migration, schema-v7 smoothing migration, and the earlier migration chain.
 
 Covered areas include:
 
@@ -142,6 +143,18 @@ Covered areas include:
 - complete firmware/UI/HAL/persistence scenarios against deterministic framework fakes.
 
 The nominal electrical model is a design-level check, not a substitute for bench measurements. Physical threshold tolerance, noise susceptibility, propagation delay and actual STM32 capture timing remain HIL.
+
+## Monkey tester
+
+Seeded random operation of the complete firmware with invariant checks, injected Flash commit failures, power loss during commits and scheduler overload. Host core (optionally with ASan/UBSan), headless simulator and the visible simulator run the same event list for the same seed; a failure replays from its telemetry file and shrinks to a short event list. [`MONKEY_TESTING.md`](https://github.com/southsignallab/eurorack-clock-firmware/blob/a387d73270b74f9b28c99c5391d4d6b7813cf735/docs/MONKEY_TESTING.md) lists the invariants and the telemetry format.
+
+```bash
+python scripts/run_monkey.py --seeds 1-5 --duration-s 600            # host core
+python scripts/run_monkey.py --ci                                     # CI smoke run, at most 60 s
+build/simulator-headless/clock-simulator-headless --monkey --seed 3   # headless simulator
+clock-simulator --monkey-seed 3 --monkey-speed 4                      # visible simulator
+python scripts/run_monkey.py --replay FILE.jsonl --shrink             # replay and shrink
+```
 
 ## Python tooling tests
 
@@ -170,7 +183,7 @@ python scripts/run_host_tests.py --skip-sanitizers
 python scripts/run_host_tests.py --sanitizers-only
 ```
 
-It compiles and executes the real project-owned firmware across the production SPI profile, legacy I2C regression variants, deterministic-core, and native-smoke variants using GCC coverage instrumentation.
+It compiles and executes the real project-owned firmware across the production SPI profile, legacy I2C regression variants, deterministic-core, and native-smoke variants using GCC coverage instrumentation. The coverage run also builds and runs `test_realtime` at `-O1` with `-Werror` and without sanitizers, so warnings that need the optimizer fail it ([details](Test-Coverage#optimized-real-time-build)).
 
 The gates (lines, functions, decision branches, sanitizers), the release baselines and the report location are defined in [`TEST_COVERAGE.md`](Test-Coverage#hard-ci-gates); raw GCC compiler branches are informational, as explained [there](Test-Coverage#decision-branches-versus-compiler-branches).
 
@@ -221,7 +234,7 @@ The STM32 firmware build only runs after host coverage and both native-simulator
 
 ### Releases
 
-`.github/workflows/release.yml` runs for Git tags and can also be manually dispatched for release-candidate builds. A release tag must exactly match `src/version.h` (`v1.2.0` for firmware `1.2.0`). The preparation steps, the tag-build sequence and the release payload are described in [`RELEASE_PROCESS.md`](https://github.com/southsignallab/eurorack-clock-firmware/blob/9e08c54e12869331c4821959720c2102d9ec7848/docs/RELEASE_PROCESS.md#preparing-a-release).
+`.github/workflows/release.yml` runs for Git tags and can also be manually dispatched for release-candidate builds. A release tag must exactly match `src/version.h` (`v1.2.0` for firmware `1.2.0`). The preparation steps, the tag-build sequence and the release payload are described in [`RELEASE_PROCESS.md`](https://github.com/southsignallab/eurorack-clock-firmware/blob/a387d73270b74f9b28c99c5391d4d6b7813cf735/docs/RELEASE_PROCESS.md#preparing-a-release).
 
 ## Versioning
 

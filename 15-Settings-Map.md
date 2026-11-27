@@ -1,5 +1,5 @@
 > [!NOTE]
-> This Wiki page is generated from [docs/user-guide/15-settings-map.md](https://github.com/southsignallab/eurorack-clock-firmware/blob/9e08c54e12869331c4821959720c2102d9ec7848/docs/user-guide/15-settings-map.md). Edit the repository source rather than the Wiki directly.
+> This Wiki page is generated from [docs/user-guide/15-settings-map.md](https://github.com/southsignallab/eurorack-clock-firmware/blob/a387d73270b74f9b28c99c5391d4d6b7813cf735/docs/user-guide/15-settings-map.md). Edit the repository source rather than the Wiki directly.
 
 <!-- Author: Axel Napolitano | License: PolyForm-Noncommercial-1.0.0 -->
 
@@ -7,7 +7,7 @@
 
 Hold **TAP TEMPO** and press the encoder from Performance to open the root Settings tree. The root is organized by scope rather than by implementation detail.
 
-<p align="center"><img src="https://github.com/southsignallab/eurorack-clock-firmware/raw/9e08c54e12869331c4821959720c2102d9ec7848/docs/manual-source/assets/settings-root.png" alt="CLOCK root Settings menu." width="360"></p>
+<p align="center"><img src="https://github.com/southsignallab/eurorack-clock-firmware/raw/a387d73270b74f9b28c99c5391d4d6b7813cf735/docs/manual-source/assets/settings-root.png" alt="CLOCK root Settings menu." width="360"></p>
 
 | Root item | Contains / does |
 | --- | --- |
@@ -23,11 +23,11 @@ Hold **TAP TEMPO** and press the encoder from Performance to open the root Setti
 
 GENERAL SETTINGS contains values shared by the whole device, not one output channel. `CLOCK` here means the **master clock configuration**, not the Independent channel mode named CLOCK.
 
-<p align="center"><img src="https://github.com/southsignallab/eurorack-clock-firmware/raw/9e08c54e12869331c4821959720c2102d9ec7848/docs/manual-source/assets/settings-general.png" alt="General Settings menu with Clock, Inputs, Screensaver, Diagnostics and Hardware." width="360"></p>
+<p align="center"><img src="https://github.com/southsignallab/eurorack-clock-firmware/raw/a387d73270b74f9b28c99c5391d4d6b7813cf735/docs/manual-source/assets/settings-general.png" alt="General Settings menu with Clock, Inputs, Screensaver, Diagnostics and Hardware." width="360"></p>
 
 | Page | Scope |
 | --- | --- |
-| **CLOCK** | Master BPM, user BPM limits, master meter, global Pre-Count. |
+| **CLOCK** | Master BPM, user BPM limits, master meter, global Pre-Count, switch point of grid changes. |
 | **INPUTS** | INPUT 1/2 role assignment plus shared external clock/reset configuration. |
 | **SCREENSAVER** | Screensaver and STOP-only display-protection timers. |
 | **DIAGNOSTICS** | Live conditioned input states and eight gate-driver output states. |
@@ -35,7 +35,7 @@ GENERAL SETTINGS contains values shared by the whole device, not one output chan
 
 ### CLOCK — tempo, meter and Pre-Count
 
-<p align="center"><img src="https://github.com/southsignallab/eurorack-clock-firmware/raw/9e08c54e12869331c4821959720c2102d9ec7848/docs/manual-source/assets/settings-master.png" alt="Master CLOCK settings page with BPM limits, meter and Pre-Count." width="360"></p>
+<p align="center"><img src="https://github.com/southsignallab/eurorack-clock-firmware/raw/a387d73270b74f9b28c99c5391d4d6b7813cf735/docs/manual-source/assets/settings-master.png" alt="Master CLOCK settings page with BPM limits, meter and Pre-Count." width="360"></p>
 
 | Setting | Meaning |
 | --- | --- |
@@ -44,6 +44,7 @@ GENERAL SETTINGS contains values shared by the whole device, not one output chan
 | **METER BEATS** | 1…16 beats per bar. Used by the bar/beat counter and Pre-Count beat cells. |
 | **METER UNIT** | 2 / 4 / 8 / 16. Selects the note value represented by one master beat. |
 | **PRE COUNT** | OFF or 1…64 silent beats before a fresh STOP→PLAY. All gates stay LOW and pattern phase remains zero until the count completes. |
+| **SWITCH AT** | EVENT (factory) / BEAT / BAR. When a change of rate, ratio, phase, reset mode or mode takes effect while the transport runs: at the next event of each output, at the next master beat or at the next bar. |
 
 The BPM number remains the quarter-note reference. `METER UNIT` chooses the note value represented by one master beat, and `METER BEATS` chooses how many of those beats form one bar. At 120 BPM this means, for example:
 
@@ -53,6 +54,8 @@ The BPM number remains the quarter-note reference. `METER UNIT` chooses the note
 | `3/4` | 500 ms quarter-note beat | 1.5 s |
 | `6/8` | 250 ms eighth-note beat | 1.5 s |
 | `2/2` | 1000 ms half-note beat | 2.0 s |
+
+`SWITCH AT` keeps rhythmic changes on the grid you choose. With EVENT each affected output follows the new setting from its next event, at the earliest about 3.2 ms after the change; with BEAT or BAR all affected outputs switch together at the first master beat or bar boundary after that point, counted from the last start or reset. Changes of swing, groove, humanize, gate length, probability, mute, pattern and tempo do not wait. While the transport is stopped or paused a change applies at once. The setting is global and stored with the state and in presets.
 
 The same meter definition drives the bar/beat counter and Pre-Count. With external SYNC, PPQN remains pulses per **quarter note**; CLOCK converts accepted pulses into the configured master-beat unit.
 
@@ -67,7 +70,7 @@ One Clock exposes shared **TIMING** (rate, Swing, Groove, Humanize) and **OUTPUT
 
 `SUPPORT CLOCK` is an informational page with the current project-support destination. It does not alter firmware behavior or licensing.
 
-<p align="center"><img src="https://github.com/southsignallab/eurorack-clock-firmware/raw/9e08c54e12869331c4821959720c2102d9ec7848/docs/manual-source/assets/settings-support.png" alt="Support CLOCK page with the Ko-fi entry." width="360"></p>
+<p align="center"><img src="https://github.com/southsignallab/eurorack-clock-firmware/raw/a387d73270b74f9b28c99c5391d4d6b7813cf735/docs/manual-source/assets/settings-support.png" alt="Support CLOCK page with the Ko-fi entry." width="360"></p>
 
 - **KO-FI** — `ko-fi.com/southsignallab`
 
@@ -87,9 +90,9 @@ Long read-only values use a separate overflow rule from editable Settings values
 
 <table>
 <tr>
-<td align="center"><img src="https://github.com/southsignallab/eurorack-clock-firmware/raw/9e08c54e12869331c4821959720c2102d9ec7848/docs/manual-source/assets/settings-info.png" alt="INFO page showing product, firmware and compact identity information." width="220"><br><sub>INFO</sub></td>
-<td align="center"><img src="https://github.com/southsignallab/eurorack-clock-firmware/raw/9e08c54e12869331c4821959720c2102d9ec7848/docs/manual-source/assets/settings-licenses.png" alt="Licenses page showing firmware and bundled framework/core license rows, including truncated CORE LIC." width="220"><br><sub>License identifiers and overflow</sub></td>
-<td align="center"><img src="https://github.com/southsignallab/eurorack-clock-firmware/raw/9e08c54e12869331c4821959720c2102d9ec7848/docs/manual-source/assets/settings-updates.png" alt="Updates page showing the full-screen QR code for the firmware project-update location." width="220"><br><sub>Updates</sub></td>
+<td align="center"><img src="https://github.com/southsignallab/eurorack-clock-firmware/raw/a387d73270b74f9b28c99c5391d4d6b7813cf735/docs/manual-source/assets/settings-info.png" alt="INFO page showing product, firmware and compact identity information." width="220"><br><sub>INFO</sub></td>
+<td align="center"><img src="https://github.com/southsignallab/eurorack-clock-firmware/raw/a387d73270b74f9b28c99c5391d4d6b7813cf735/docs/manual-source/assets/settings-licenses.png" alt="Licenses page showing firmware and bundled framework/core license rows, including truncated CORE LIC." width="220"><br><sub>License identifiers and overflow</sub></td>
+<td align="center"><img src="https://github.com/southsignallab/eurorack-clock-firmware/raw/a387d73270b74f9b28c99c5391d4d6b7813cf735/docs/manual-source/assets/settings-updates.png" alt="Updates page showing the full-screen QR code for the firmware project-update location." width="220"><br><sub>Updates</sub></td>
 </tr>
 </table>
 

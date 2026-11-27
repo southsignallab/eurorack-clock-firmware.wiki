@@ -1,14 +1,14 @@
 > [!NOTE]
-> This Wiki page is generated from [README.md](https://github.com/southsignallab/eurorack-clock-firmware/blob/9e08c54e12869331c4821959720c2102d9ec7848/README.md). Edit the repository source rather than the Wiki directly.
+> This Wiki page is generated from [README.md](https://github.com/southsignallab/eurorack-clock-firmware/blob/a387d73270b74f9b28c99c5391d4d6b7813cf735/README.md). Edit the repository source rather than the Wiki directly.
 
 > [!TIP]
-> **Download the current CLOCK 1.2.0 ODT manual:** [clock-user-manual.1.2.0.odt](https://github.com/southsignallab/eurorack-clock-firmware/raw/9e08c54e12869331c4821959720c2102d9ec7848/docs/manual/clock-user-manual.1.2.0.odt)
+> **Download the current CLOCK 1.2.0 ODT manual:** [clock-user-manual.1.2.0.odt](https://github.com/southsignallab/eurorack-clock-firmware/raw/a387d73270b74f9b28c99c5391d4d6b7813cf735/docs/manual/clock-user-manual.1.2.0.odt)
 
 <!-- Author: Axel Napolitano | License: PolyForm-Noncommercial-1.0.0 -->
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/clock-firmware-hero-dark.webp">
-  <img src="https://github.com/southsignallab/eurorack-clock-firmware/raw/9e08c54e12869331c4821959720c2102d9ec7848/docs/assets/readme/clock-firmware-hero-light.webp" width="100%" alt="CLOCK firmware by South Signal Lab, version 1.2.0, with a render of the Revision C hardware">
+  <img src="https://github.com/southsignallab/eurorack-clock-firmware/raw/a387d73270b74f9b28c99c5391d4d6b7813cf735/docs/assets/readme/clock-firmware-hero-light.webp" width="100%" alt="CLOCK firmware by South Signal Lab, version 1.2.0, with a render of the Revision C hardware">
 </picture>
 
 # CLOCK Firmware
@@ -27,17 +27,17 @@ Revision B is the assembled development module the firmware runs on today. It wa
 
 <table>
 <tr>
-<td align="center"><img src="https://github.com/southsignallab/eurorack-clock-firmware/raw/9e08c54e12869331c4821959720c2102d9ec7848/docs/assets/readme/clock-rev-b-front.webp" height="300" alt="Front bench photograph of the assembled CLOCK Revision B module"><br><sub>Front</sub></td>
-<td align="center"><img src="https://github.com/southsignallab/eurorack-clock-firmware/raw/9e08c54e12869331c4821959720c2102d9ec7848/docs/assets/readme/clock-rev-b-isometric.webp" height="300" alt="Isometric bench photograph of the assembled CLOCK Revision B module"><br><sub>Isometric</sub></td>
-<td align="center"><img src="https://github.com/southsignallab/eurorack-clock-firmware/raw/9e08c54e12869331c4821959720c2102d9ec7848/docs/assets/readme/clock-rev-b-side.webp" height="300" alt="Side bench photograph showing the stacked boards of the CLOCK Revision B module"><br><sub>Stacked boards</sub></td>
-<td align="center"><img src="https://github.com/southsignallab/eurorack-clock-firmware/raw/9e08c54e12869331c4821959720c2102d9ec7848/docs/assets/readme/clock-rev-b-rear.webp" height="300" alt="Rear bench photograph showing the CLOCK Revision B main board and controller"><br><sub>Main board</sub></td>
+<td align="center"><img src="https://github.com/southsignallab/eurorack-clock-firmware/raw/a387d73270b74f9b28c99c5391d4d6b7813cf735/docs/assets/readme/clock-rev-b-front.webp" height="300" alt="Front bench photograph of the assembled CLOCK Revision B module"><br><sub>Front</sub></td>
+<td align="center"><img src="https://github.com/southsignallab/eurorack-clock-firmware/raw/a387d73270b74f9b28c99c5391d4d6b7813cf735/docs/assets/readme/clock-rev-b-isometric.webp" height="300" alt="Isometric bench photograph of the assembled CLOCK Revision B module"><br><sub>Isometric</sub></td>
+<td align="center"><img src="https://github.com/southsignallab/eurorack-clock-firmware/raw/a387d73270b74f9b28c99c5391d4d6b7813cf735/docs/assets/readme/clock-rev-b-side.webp" height="300" alt="Side bench photograph showing the stacked boards of the CLOCK Revision B module"><br><sub>Stacked boards</sub></td>
+<td align="center"><img src="https://github.com/southsignallab/eurorack-clock-firmware/raw/a387d73270b74f9b28c99c5391d4d6b7813cf735/docs/assets/readme/clock-rev-b-rear.webp" height="300" alt="Rear bench photograph showing the CLOCK Revision B main board and controller"><br><sub>Main board</sub></td>
 </tr>
 </table>
 
 > [!IMPORTANT]
 > **Stable firmware: `1.2.0`.** This release adds Sequencer 2.0 (1–128-step patterns, eight pattern slots per channel, per-step Probability, Gate, Tie and Ratchet) and closes the known timing, input, persistence and UI defects of the 1.1 line. The Groove, Pre-Count and configurable-input features of `1.1.0` are unchanged.
 
-**HIL policy:** the physical HIL ledger remains fully visible and evidence-checked, but incomplete HIL status is advisory for release automation through `1.4.x`. The hard all-PASS release gate activates for release candidates and stable releases from `1.5.0` onward. Physical Groove/TAP-record captures are therefore tracked qualification evidence, not substituted by host tests. See [`docs/qualification/`](https://github.com/southsignallab/eurorack-clock-firmware/blob/9e08c54e12869331c4821959720c2102d9ec7848/docs/qualification/README.md) and [`docs/HIL_TEST_PLAN.md`](HIL-Qualification).
+**HIL policy:** the physical HIL ledger remains fully visible and evidence-checked, but incomplete HIL status is advisory for release automation through `1.4.x`. The hard all-PASS release gate activates for release candidates and stable releases from `1.5.0` onward. Physical Groove/TAP-record captures are therefore tracked qualification evidence, not substituted by host tests. See [`docs/qualification/`](https://github.com/southsignallab/eurorack-clock-firmware/blob/a387d73270b74f9b28c99c5391d4d6b7813cf735/docs/qualification/README.md) and [`docs/HIL_TEST_PLAN.md`](HIL-Qualification).
 
 ## 1.1.0 — Grooves become a first-class timing tool
 
@@ -49,8 +49,8 @@ Custom Grooves go further. A 1–64-step graphical editor uses movable diamond m
 
 <table>
 <tr>
-<td align="center"><img src="https://github.com/southsignallab/eurorack-clock-firmware/raw/9e08c54e12869331c4821959720c2102d9ec7848/docs/manual-source/assets/groove-editor-custom.png" alt="Custom Groove editor showing the beat and step grid with movable diamond timing markers." width="300"><br><sub><b>Editor:</b> shape deterministic microtiming directly on the 128×64 grid.</sub></td>
-<td align="center"><img src="https://github.com/southsignallab/eurorack-clock-firmware/raw/9e08c54e12869331c4821959720c2102d9ec7848/docs/manual-source/assets/groove-record-live.png" alt="Custom Groove recorder showing recorded diamond markers and the moving playhead." width="300"><br><sub><b>Record:</b> capture TAP timing with Count-In, One-Shot/Endless and a live playhead.</sub></td>
+<td align="center"><img src="https://github.com/southsignallab/eurorack-clock-firmware/raw/a387d73270b74f9b28c99c5391d4d6b7813cf735/docs/manual-source/assets/groove-editor-custom.png" alt="Custom Groove editor showing the beat and step grid with movable diamond timing markers." width="300"><br><sub><b>Editor:</b> shape deterministic microtiming directly on the 128×64 grid.</sub></td>
+<td align="center"><img src="https://github.com/southsignallab/eurorack-clock-firmware/raw/a387d73270b74f9b28c99c5391d4d6b7813cf735/docs/manual-source/assets/groove-record-live.png" alt="Custom Groove recorder showing recorded diamond markers and the moving playhead." width="300"><br><sub><b>Record:</b> capture TAP timing with Count-In, One-Shot/Endless and a live playhead.</sub></td>
 </tr>
 </table>
 
@@ -75,7 +75,7 @@ This is an independent South Signal Lab development. It is not a firmware port f
 
 ### Why no general CV modulation?
 
-CLOCK deliberately stays in the **digital timing, gate, and trigger** domain. Hardware Rev 1 (the first hardware generation; its current board revision is Rev C) has two LM393-conditioned digital comparator inputs, physically/net-named SYNC and RST on the current PCB, but no general parameter-CV inputs, analog modulation outputs, or CV modulation matrix. Since firmware 1.1.0 their roles are configurable globally; the factory assignment remains `INPUT 1 = SYNC`, `INPUT 2 = RESET`. This is a product boundary, not a general CV subsystem.
+CLOCK deliberately stays in the **digital timing, gate, and trigger** domain. Hardware Rev 1 (the first hardware generation; its current board revision is Rev D) has two LM393-conditioned digital comparator inputs, physically/net-named SYNC and RST on the current PCB, but no general parameter-CV inputs, analog modulation outputs, or CV modulation matrix. Since firmware 1.1.0 their roles are configurable globally; the factory assignment remains `INPUT 1 = SYNC`, `INPUT 2 = RESET`. This is a product boundary, not a general CV subsystem.
 
 A quality eight-channel analog modulation-output stage would move the module into a different cost and assembly class. Our quality target would require an eight-channel **16-bit DAC-class solution** plus two quad output-op-amp stages; a 12-bit MCP-class compromise is not considered good enough for this direction. The current project estimate is roughly **EUR 30-40 additional BOM cost**, before the wider impact of fine-pitch SMD assembly, PCB complexity, calibration, testing, and documentation. General CV parameter inputs would add their own analog front ends, routing, jacks, and validation scope.
 
@@ -95,10 +95,10 @@ The hard physical-HIL release gate deliberately starts at **1.5.0**; before then
 
 ### Try CLOCK in VCV Rack — experimental
 
-The 1.2.0 source tree contains an experimental **VCV Rack edition** under [`vcv/`](https://github.com/southsignallab/eurorack-clock-firmware/blob/9e08c54e12869331c4821959720c2102d9ec7848/vcv); it is not published as a release asset. It compiles the production CLOCK application/engine/UI rather than reimplementing the musical behavior, drives the same 20 kHz scheduler from Rack sample time, renders the real 128x64 framebuffer, exposes eight hardware-faithful 0/+5-V gates, and embeds CLOCK's logical persistence image in the Rack patch. The first alpha deliberately permits only one active CLOCK instance because the current host HAL/application callback boundary is process-global. See the **[VCV Rack end-user guide](https://github.com/southsignallab/eurorack-clock-firmware/blob/9e08c54e12869331c4821959720c2102d9ec7848/README_VCV.md)** and the engineering status in [`docs/VCV_RACK.md`](VCV-Rack-Trial-First).
+The 1.2.0 source tree contains an experimental **VCV Rack edition** under [`vcv/`](https://github.com/southsignallab/eurorack-clock-firmware/blob/a387d73270b74f9b28c99c5391d4d6b7813cf735/vcv); it is not published as a release asset. It compiles the production CLOCK application/engine/UI rather than reimplementing the musical behavior, drives the same 20 kHz scheduler from Rack sample time, renders the real 128x64 framebuffer, exposes eight hardware-faithful 0/+5-V gates, and embeds CLOCK's logical persistence image in the Rack patch. The first alpha deliberately permits only one active CLOCK instance because the current host HAL/application callback boundary is process-global. See the **[VCV Rack end-user guide](https://github.com/southsignallab/eurorack-clock-firmware/blob/a387d73270b74f9b28c99c5391d4d6b7813cf735/README_VCV.md)** and the engineering status in [`docs/VCV_RACK.md`](VCV-Rack-Trial-First).
 
 <p align="center">
-  <img src="https://github.com/southsignallab/eurorack-clock-firmware/raw/9e08c54e12869331c4821959720c2102d9ec7848/docs/assets/vcv-rack-clock.png" alt="South Signal Lab CLOCK running as a black 10 HP module in VCV Rack." width="360">
+  <img src="https://github.com/southsignallab/eurorack-clock-firmware/raw/a387d73270b74f9b28c99c5391d4d6b7813cf735/docs/assets/vcv-rack-clock.png" alt="South Signal Lab CLOCK running as a black 10 HP module in VCV Rack." width="360">
 </p>
 
 ## What CLOCK does
@@ -240,7 +240,7 @@ On Performance, the first TAP starts a tempo-measurement sequence without visual
 
 The performance screen stays intentionally sparse: timing authority/lock, selected context, meter, transport, BPM and only the non-default timing modifiers that matter at that moment. Euclid and Sequencer add a live pattern strip at the bottom.
 
-![One Clock performance screen showing master mode, 4/4, PLAY, 124 BPM, 9% Swing and x1 rate.](https://github.com/southsignallab/eurorack-clock-firmware/raw/9e08c54e12869331c4821959720c2102d9ec7848/docs/manual-source/assets/performance-one-clock-play.png)
+![One Clock performance screen showing master mode, 4/4, PLAY, 124 BPM, 9% Swing and x1 rate.](https://github.com/southsignallab/eurorack-clock-firmware/raw/a387d73270b74f9b28c99c5391d4d6b7813cf735/docs/manual-source/assets/performance-one-clock-play.png)
 
 For the complete interaction flow, mode-selection confirmation, presets, settings and screen reference, use the [User Manual](Manual-and-Downloads).
 
@@ -297,22 +297,23 @@ The public PlatformIO command exposes the complete native suite rather than a sm
 pio test -e native
 ```
 
-Current inventory: **685 explicitly named Native test cases**. PlatformIO exposes twelve behavioral suites rather than leaving the mathematical core as the dominant visible result:
+Current inventory: **814 explicitly named Native test cases**. PlatformIO exposes thirteen behavioral suites rather than leaving the mathematical core as the dominant visible result:
 
 | Native suite | Cases | Primary purpose |
 | --- | ---: | --- |
-| `test_clock_core` | 46 | deterministic rate, Q32, probability, Euclid and sequencer mathematics |
-| `test_realtime` | 94 | scheduler, physical gate driver and realtime input/timing integration, including bounded Sequencer Tie/Ratchet gate behavior |
-| `test_sync_behavior` | 125 | external clock acquisition plus configurable INPUT 1/2 role semantics, transport commands, reset/run levels, jitter/glitches/loss and nominal LM393-front-end modeling |
-| `test_sequencer2` | 20 | Sequencer 2.0 128-step pattern model, direction/loop contracts, deterministic RANDOM, bank migration and sparse step-expression persistence/defensive boundaries |
+| `test_clock_core` | 54 | deterministic rate, Q32, probability, Euclid and sequencer mathematics, exact division-free arithmetic |
+| `test_realtime` | 152 | scheduler, physical gate driver and realtime input/timing integration, including bounded Sequencer Tie/Ratchet gate behavior, reference tests of the closed-form event position and equivalence of the timing and tempo plans |
+| `test_sync_behavior` | 131 | external clock acquisition plus configurable INPUT 1/2 role semantics, transport commands, reset/run levels, jitter/glitches/loss and nominal LM393-front-end modeling |
+| `test_sequencer2` | 21 | Sequencer 2.0 128-step pattern model, direction/loop contracts, deterministic RANDOM, bank migration and sparse step-expression persistence/defensive boundaries |
 | `test_swing` | 45 | Swing/Groove mathematics, exhaustive Custom-Groove sweeps, Groove Record capture and engine timing invariants |
 | `test_humanize` | 14 | One Clock humanize bounds, deterministic repeatability, channel spread, swing interaction and mode isolation |
 | `test_tap_tempo` | 29 | tap acquisition, averaging, clamps, invalid intervals, reset behavior, jitter and timestamp wrap |
-| `test_controls` | 62 | TIM4 quadrature counting, detent recovery, fast-turn behavior, NORMAL/REVERSED direction and button debounce |
-| `test_settings` | 93 | settings boundaries, input-role exclusivity, INPUTS/HARDWARE navigation, device preferences, grouped channel settings and invalid-input behavior |
+| `test_controls` | 71 | TIM4 quadrature counting, detent recovery, fast-turn behavior, NORMAL/REVERSED direction and button debounce |
+| `test_settings` | 99 | settings boundaries, input-role exclusivity, INPUTS/HARDWARE navigation, device preferences, grouped channel settings and invalid-input behavior |
 | `test_screensavers` | 19 | all screensaver renderers, deterministic frames, rewind behavior and long frame sweeps |
 | `test_easter_eggs` | 41 | launch gating, reset state, host-safe output behavior and game-specific control/state contracts |
-| `test_host_firmware` | 97 | complete firmware/UI/HAL/persistence scenarios, Groove Editor/Record workflows, schema migration and framebuffer/navigation contracts against deterministic framework fakes |
+| `test_host_firmware` | 122 | complete firmware/UI/HAL/persistence scenarios, Groove Editor/Record workflows, schema migration and framebuffer/navigation contracts against deterministic framework fakes |
+| `test_monkey` | 16 | monkey tester: seeded generator, invariant checks, telemetry, replay and shrinking, seeded firmware runs with injected commit failures, power loss and overload ([`docs/MONKEY_TESTING.md`](https://github.com/southsignallab/eurorack-clock-firmware/blob/a387d73270b74f9b28c99c5391d4d6b7813cf735/docs/MONKEY_TESTING.md)) |
 
 Each suite reports its assertion count when `scripts/run_host_tests.py` runs it; the counts change with every test and are not repeated here. Exhaustive loops remain useful for mathematical invariants, but user-visible musical and control contracts now also have independently reported cases. The nominal front-end tests exercise 2.5 V, 3 V and 4 V clock amplitudes through the documented resistor/hysteresis model; they do **not** replace physical comparator HIL.
 
@@ -341,14 +342,14 @@ The current aggregate coverage figures are kept in one place, the release baseli
 | [GitHub Wiki publication](Wiki-Publication) | Generated Wiki structure, automatic sync and ODT manual download |
 | [V1 Forward-Compatibility Audit](V1-Forward-Compatibility) | Persistence/event-architecture constraints that protect later 1.x migration |
 | [Development](Development-Workflow) | Developer workflow and quality gates |
-| [Release Process](https://github.com/southsignallab/eurorack-clock-firmware/blob/9e08c54e12869331c4821959720c2102d9ec7848/docs/RELEASE_PROCESS.md) | Firmware flavor matrix, manual/licensing payload, provenance and GitHub publication contract |
-| [Doxygen](https://github.com/southsignallab/eurorack-clock-firmware/blob/9e08c54e12869331c4821959720c2102d9ec7848/Doxyfile) | Source-level API documentation |
+| [Release Process](https://github.com/southsignallab/eurorack-clock-firmware/blob/a387d73270b74f9b28c99c5391d4d6b7813cf735/docs/RELEASE_PROCESS.md) | Firmware flavor matrix, manual/licensing payload, provenance and GitHub publication contract |
+| [Doxygen](https://github.com/southsignallab/eurorack-clock-firmware/blob/a387d73270b74f9b28c99c5391d4d6b7813cf735/Doxyfile) | Source-level API documentation |
 
-The curated manual screenshots are generated from the **real production framebuffer**, not redrawn mockups. Their catalog and human-readable descriptions live in [`docs/manual-source/assets/manual-screenshots.tsv`](https://github.com/southsignallab/eurorack-clock-firmware/blob/9e08c54e12869331c4821959720c2102d9ec7848/docs/manual-source/assets/manual-screenshots.tsv). Each state has a screen variant (light on dark, as on the module) and a print variant for the manual (dark on light, framed by the display cut-out).
+The curated manual screenshots are generated from the **real production framebuffer**, not redrawn mockups. Their catalog and human-readable descriptions live in [`docs/manual-source/assets/manual-screenshots.tsv`](https://github.com/southsignallab/eurorack-clock-firmware/blob/a387d73270b74f9b28c99c5391d4d6b7813cf735/docs/manual-source/assets/manual-screenshots.tsv). Each state has a screen variant (light on dark, as on the module) and a print variant for the manual (dark on light, framed by the display cut-out).
 
 ## Hardware target
 
-The current reference design is hardware **Rev C** (board revision C of hardware generation Rev 1). Its KiCad project is the source of truth for every hardware statement in this repository; the list below follows it:
+The current reference design is hardware **Rev D** (board revision D of hardware generation Rev 1). Its KiCad project is the source of truth for every hardware statement in this repository; the list below follows it:
 
 - WeAct BlackPill V2.0 with STM32F401CCU6, plugged into socket strips;
 - 0.96-inch 128×64 OLED module on SPI — the reference board carries a Waveshare SSD1315 module; the firmware supports SSD1306 and SSD1315;
@@ -365,10 +366,10 @@ The current reference design is hardware **Rev C** (board revision C of hardware
 
 Every image of the front panel comes from the KiCad front-panel project (`Simple Frontpanel.kicad_pcb` in the CLOCK hardware repository). `scripts/import_kicad_front_panel.py` reads its Edge.Cuts outline and cut-outs and its F.SilkS engraving directly, without a KiCad installation, and writes:
 
-- [`docs/assets/front-panel/clock-front-panel.svg`](https://github.com/southsignallab/eurorack-clock-firmware/raw/9e08c54e12869331c4821959720c2102d9ec7848/docs/assets/front-panel/clock-front-panel.svg) — canonical vector artwork in millimetres;
-- [`docs/assets/front-panel/clock-front-panel.png`](https://github.com/southsignallab/eurorack-clock-firmware/raw/9e08c54e12869331c4821959720c2102d9ec7848/docs/assets/front-panel/clock-front-panel.png) — 20 px/mm raster with transparent cut-outs for web and print;
+- [`docs/assets/front-panel/clock-front-panel.svg`](https://github.com/southsignallab/eurorack-clock-firmware/raw/a387d73270b74f9b28c99c5391d4d6b7813cf735/docs/assets/front-panel/clock-front-panel.svg) — canonical vector artwork in millimetres;
+- [`docs/assets/front-panel/clock-front-panel.png`](https://github.com/southsignallab/eurorack-clock-firmware/raw/a387d73270b74f9b28c99c5391d4d6b7813cf735/docs/assets/front-panel/clock-front-panel.png) — 20 px/mm raster with transparent cut-outs for web and print;
 - `sim/panel_background.png` — the simulator panel image;
-- the panel size and all control coordinates in [`sim/panel_layout.ini`](https://github.com/southsignallab/eurorack-clock-firmware/blob/9e08c54e12869331c4821959720c2102d9ec7848/sim/panel_layout.ini).
+- the panel size and all control coordinates in [`sim/panel_layout.ini`](https://github.com/southsignallab/eurorack-clock-firmware/blob/a387d73270b74f9b28c99c5391d4d6b7813cf735/sim/panel_layout.ini).
 
 The manual illustrations (`scripts/generate_front_panel_illustration.py`: the numbered panel for the user guide and the black-on-white line drawings for the printed manual) and the VCV Rack panel (`scripts/generate_vcv_panel.py`) are generated from those committed files, so CI checks them without access to the private hardware repository. After a panel change:
 
@@ -382,7 +383,7 @@ python scripts/generate_vcv_panel.py
 
 ## Supporting the project
 
-CLOCK is developed independently by South Signal Lab. If the firmware, documentation or engineering work is useful to you, you can support ongoing development through **Ko-fi**. GitHub also shows this channel through [`.github/FUNDING.yml`](https://github.com/southsignallab/eurorack-clock-firmware/blob/9e08c54e12869331c4821959720c2102d9ec7848/.github/FUNDING.yml).
+CLOCK is developed independently by South Signal Lab. If the firmware, documentation or engineering work is useful to you, you can support ongoing development through **Ko-fi**. GitHub also shows this channel through [`.github/FUNDING.yml`](https://github.com/southsignallab/eurorack-clock-firmware/blob/a387d73270b74f9b28c99c5391d4d6b7813cf735/.github/FUNDING.yml).
 
 - [Ko-fi](https://ko-fi.com/southsignallab)
 
@@ -390,8 +391,8 @@ See [`docs/SUPPORT.md`](Support-CLOCK) for the canonical support information use
 
 ## Project identity, citation and license
 
-The canonical software identity is **South Signal Lab CLOCK**. Citation metadata is provided in [`CITATION.cff`](https://github.com/southsignallab/eurorack-clock-firmware/blob/9e08c54e12869331c4821959720c2102d9ec7848/CITATION.cff) and [`codemeta.json`](https://github.com/southsignallab/eurorack-clock-firmware/blob/9e08c54e12869331c4821959720c2102d9ec7848/codemeta.json).
+The canonical software identity is **South Signal Lab CLOCK**. Citation metadata is provided in [`CITATION.cff`](https://github.com/southsignallab/eurorack-clock-firmware/blob/a387d73270b74f9b28c99c5391d4d6b7813cf735/CITATION.cff) and [`codemeta.json`](https://github.com/southsignallab/eurorack-clock-firmware/blob/a387d73270b74f9b28c99c5391d4d6b7813cf735/codemeta.json).
 
-Firmware source is licensed under the **PolyForm Noncommercial License 1.0.0**; see [`LICENSE.md`](https://github.com/southsignallab/eurorack-clock-firmware/blob/9e08c54e12869331c4821959720c2102d9ec7848/LICENSE.md). The manual and its publication assets have their own documentation license described under [`docs/manual-source/LICENSE.md`](https://github.com/southsignallab/eurorack-clock-firmware/blob/9e08c54e12869331c4821959720c2102d9ec7848/docs/manual-source/LICENSE.md). Third-party components retain their respective upstream licenses.
+Firmware source is licensed under the **PolyForm Noncommercial License 1.0.0**; see [`LICENSE.md`](https://github.com/southsignallab/eurorack-clock-firmware/blob/a387d73270b74f9b28c99c5391d4d6b7813cf735/LICENSE.md). The manual and its publication assets have their own documentation license described under [`docs/manual-source/LICENSE.md`](https://github.com/southsignallab/eurorack-clock-firmware/blob/a387d73270b74f9b28c99c5391d4d6b7813cf735/docs/manual-source/LICENSE.md). Third-party components retain their respective upstream licenses.
 
 Because PolyForm Noncommercial restricts commercial use, this repository is **source-available**, not OSI open-source. That distinction is intentional and documented rather than hidden behind a generic "open source" label.

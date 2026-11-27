@@ -1,5 +1,5 @@
 > [!NOTE]
-> This Wiki page is generated from [docs/V1_FORWARD_COMPATIBILITY.md](https://github.com/southsignallab/eurorack-clock-firmware/blob/9e08c54e12869331c4821959720c2102d9ec7848/docs/V1_FORWARD_COMPATIBILITY.md). Edit the repository source rather than the Wiki directly.
+> This Wiki page is generated from [docs/V1_FORWARD_COMPATIBILITY.md](https://github.com/southsignallab/eurorack-clock-firmware/blob/a387d73270b74f9b28c99c5391d4d6b7813cf735/docs/V1_FORWARD_COMPATIBILITY.md). Edit the repository source rather than the Wiki directly.
 
 <!-- Author: Axel Napolitano | License: PolyForm-Noncommercial-1.0.0 -->
 
@@ -22,22 +22,22 @@ The V1 logical image was 8,192 bytes inside each power-loss-safe 16-KiB physical
 
 ## Exact V1 state budget
 
-Current development schema v13 (v12 plus the one-byte SYNC `AUTOSTART` setting) uses:
+Current development schema v14 (schema v13, which is v12 plus the one-byte SYNC `AUTOSTART` setting, plus the one-byte grid-change switch point) uses:
 
-- serialized `ClockState` payload: **295 bytes**;
-- CURRENT record: **307 bytes**;
-- one named preset record: **323 bytes**;
-- CURRENT + eight presets: **2,891 bytes**.
+- serialized `ClockState` payload: **296 bytes**;
+- CURRENT record: **308 bytes**;
+- one named preset record: **324 bytes**;
+- CURRENT + eight presets: **2,900 bytes**.
 
-The next fixed region begins at byte 3,072, so only **181 bytes** remain between the current preset area and the legacy-score compatibility region.
+The next fixed region begins at byte 3,072, so only **172 bytes** remain between the current preset area and the legacy-score compatibility region.
 
 Every byte added naively to the serialized ClockState payload is repeated once in CURRENT and once in each of eight presets. It therefore consumes **9 logical-image bytes**. The maximum safe in-place payload growth before colliding with the next region is only:
 
 ```text
-floor(181 / 9) = 20 bytes
+floor(172 / 9) = 19 bytes
 ```
 
-This is now a tested V1 contract (`kMaximumInPlaceStatePayloadGrowthBytes == 20`). It corrects the misleading assumption that all unused bytes in the 8-KiB image are available to grow the state record.
+This is now a tested V1 contract (`kMaximumInPlaceStatePayloadGrowthBytes == 19`; 20 before schema v14). It corrects the misleading assumption that all unused bytes in the 8-KiB image are available to grow the state record.
 
 ## Consequence for post-1.0 Sequencer/Groove work
 
@@ -75,7 +75,7 @@ If the final groove representation cannot satisfy that budget safely, the slot c
 
 Sequencer 2.0 implements option 4, released in 1.2.0: the source layout accepts/promotes prior 8-KiB generations to a 12-KiB logical image and places a 2-KiB global 8×8 pattern bank at offset 8192. It does **not** enlarge schema-v12 `ClockState`; legacy 64-bit channel sequences are copied into each channel's P1 slot on first initialization. The active P1-P8 slot is persisted per channel, the production engine consumes the selected 1-128-step pattern directly, and the production UI exposes pattern selection, length, rotation, direction, loop mode and an 8-step viewport editor. Sparse four-byte per-step expression records occupy the following extension area for Probability/Gate/Tie/Ratchet overrides while leaving the final 512 bytes reserved for later Song Mode data.
 
-The audit gate below was not waived. The host aggregate passes 95/95/90 coverage, migration/CRC/interrupted-commit contracts are tested, and the 12-KiB configuration passed the target memory proof before release: The release ELF passes the 90 % memory gate of `scripts/platformio_memory_gate.py`: Flash 116 212 of 229 376 B, RAM 37 836 of 65 536 B (`release_default`, 1.2.0).
+The audit gate below was not waived. The host aggregate passes 95/95/90 coverage, migration/CRC/interrupted-commit contracts are tested, and the 12-KiB configuration passed the target memory proof before release: The release ELF passes the 90 % memory gate of `scripts/platformio_memory_gate.py`: Flash 117 088 of 229 376 B, RAM 37 836 of 65 536 B (environment `release_default`, 1.2.0).
 
 ## RAM consequence of increasing the logical image
 
@@ -91,10 +91,34 @@ Post-1.0 storage-heavy rhythm data must therefore remain outside the small hot-p
 
 `ClockEngine::fireChannelEvent()` is also intentionally **not** refactored during the V1 freeze. Before Ratchets, Conditions, per-step Probability/Gate metadata, or cross-channel event processing are added, the implementation should introduce a staged event-decision pipeline rather than accumulating feature-specific branches in that function.
 
+## Record header contract (D-26)
+
+Older firmware keeps a record written by newer firmware only if it recognizes the record as newer ([`ARCHITECTURE.md`](Architecture#slot-validation-and-commits)); a record it does not recognize looks empty and is overwritten by the next save. The recognition reads nothing but the header, so the header of every record type is a contract for every later schema or format version:
+
+1. **CURRENT and presets** keep magic `C` `U` / `P` `R` followed by the two decimal digits of the schema, the schema byte at offset 4 equal to those digits, the kind byte at offset 5 (0 CURRENT, 1 preset), the little-endian payload size at offsets 6-7, the preset name in bytes 8-23 and the CRC-32 directly after the payload, over every byte before it. The payload of a newer schema stays within the limit of every older firmware that recognizes newer records: its own payload plus its in-place growth reserve (`kMaximumInPlaceStatePayloadGrowthBytes` in `src/services/persistent_state_service.h`), 296 + 19 = **315 bytes** for schema v14.
+2. **Every other record type**, and every future one, keeps its four magic bytes, the version byte at offset 4 and the position and range of its CRC-32.
+3. **Versions only grow.** A newer record has a larger schema or version byte; a number is never reset or reused.
+4. **A different header needs a new slot format.** If a header has to change, or the payload of CURRENT and presets has to exceed the limit, the change introduces a new slot format, which older firmware locks as a whole. The uploader and the linker script change only together with the slot logic and its Pytest cases.
+5. **Every schema or format change brings a host test** in which the decoder of the previous version, frozen as a copy in the test, recognizes the new record as newer and does not take it as its own ([`CONTRIBUTING.md`](Contributing#persistence-changes)).
+
+Sizes and offsets as written by the code (schema v14); the constants are checked at compile time against `hal::persistent_layout::record_header` in `src/hal/persistent_layout.h`, and `test_host_firmware` checks the written bytes (`testEveryRecordKeepsTheHeaderContract`):
+
+| Record | Image offset | Size (B) | Magic, bytes 0-3 | Version byte 4 | Other fixed header fields | CRC-32 at, over |
+|---|---|---:|---|---|---|---|
+| CURRENT | 0 | 308 | `C` `U` `1` `4` | schema 14 | kind 0 at 5, payload size 296 at 6-7, payload 8-303 | 304, bytes 0-303 |
+| preset *n* (0-7) | 308 + 324 *n* | 324 | `P` `R` `1` `4` | schema 14 | kind 1 at 5, payload size 296 at 6-7, name 8-23, payload 24-319 | 320, bytes 0-319 |
+| historical score *n* (0-3) | 3072 + 16 *n* | 16 | game byte, `R` `H` `S` | 1 | - | 12, bytes 0-11 |
+| Custom Groove slot *n* (0-9) | 3136 + 96 *n* | 96 | `C` `G` `R` `V` | 1 | - | 92, bytes 0-91 |
+| leaderboard *n* (0-3) | 4096 + 812 *n* | 812 | `A` `R`, game byte, `1` | 1 | - | 808, bytes 0-807 |
+| Sequencer pattern bank | 8192 | 2048 | `S` `Q` `2` `P` | 2 | geometry 5-7 | 8, bytes 16-2047 |
+| Sequencer step store | 10240 | 1536 | `S` `2` `Q` `S` | 1 | record count 5-6, steps 7 | 8, bytes 16-1535 |
+
+The previous-version tests exist where a previous version of the record exists: CURRENT and presets against a frozen schema-v13 decoder, the Sequencer pattern bank against a frozen format-1 decoder (`testPreviousSchemaDecoderKeepsTheCurrentRecord`, `testPreviousSchemaDecoderKeepsAPresetRecord`, `testPreviousFormatDecoderKeepsTheSequencerPatternBank`). The other record types are still at version 1. The schema-v13 decoder applies the newer-record search with the v13 constants (payload 295 bytes, growth reserve 20 bytes); no v13 build shipped that search, which arrived with schema v14. Firmware without the search treats any record it cannot decode as empty.
+
 ## Public-contract decisions frozen for V1
 
-- Hardware Rev 1 (the first hardware generation; its current board revision is Rev C) remains gate/trigger focused; no analog CV subsystem is required for 1.0.
-- Persistent schema v12 is the 1.1.0 write format; schema v13 is the 1.2.0 write format. The supported migration sources and how long each decoder stays are listed in [`ARCHITECTURE.md`](Architecture#schema-versions-and-decoder-lifetime).
+- Hardware Rev 1 (the first hardware generation; its current board revision is Rev D) remains gate/trigger focused; no analog CV subsystem is required for 1.0.
+- Persistent schema v12 is the 1.1.0 write format; schema v14 is the 1.2.0 write format (schema v13 was written only by 1.2.0 development builds). The supported migration sources and how long each decoder stays are listed in [`ARCHITECTURE.md`](Architecture#schema-versions-and-decoder-lifetime).
 - Boot always enters STOP regardless of stored transport history.
 - CURRENT and eight named presets remain the user-facing persistence model.
 - No future 1.x feature may silently invalidate V1 presets; migration or explicit compatibility handling is required.
@@ -106,6 +130,7 @@ Post-1.0 storage-heavy rhythm data must therefore remain outside the small hot-p
 - compile-time region-order and non-overlap checks;
 - explicit tested constants for V1 state/preset footprint and in-place growth ceiling;
 - documentation that distinguishes physical Flash headroom from actually usable schema-v12 repeated-record headroom;
+- a downgrade lock for a record of a newer version, which works only while every later version keeps the [record header contract](#record-header-contract-d-26);
 - a release roadmap that forbids new musical features during V1 qualification.
 
 ## Open qualification work - not architecture blockers

@@ -1,5 +1,5 @@
 > [!NOTE]
-> This Wiki page is generated from [docs/ARCHITECTURE.md](https://github.com/southsignallab/eurorack-clock-firmware/blob/9e08c54e12869331c4821959720c2102d9ec7848/docs/ARCHITECTURE.md). Edit the repository source rather than the Wiki directly.
+> This Wiki page is generated from [docs/ARCHITECTURE.md](https://github.com/southsignallab/eurorack-clock-firmware/blob/a387d73270b74f9b28c99c5391d4d6b7813cf735/docs/ARCHITECTURE.md). Edit the repository source rather than the Wiki directly.
 
 <!-- Author: Axel Napolitano | License: PolyForm-Noncommercial-1.0.0 -->
 
@@ -23,7 +23,7 @@ flowchart LR
 
 ## Product-level I/O boundary
 
-CLOCK Hardware Rev 1 (the first hardware generation; its current board revision is Rev C) is architected as a digital event instrument, not as a mixed-signal modulation generator. The eight output channels are gate/trigger outputs; the only analog-conditioned inputs in scope are the two LM393 comparator paths physically/net-named SYNC and RST. The firmware (since 1.1.0) interprets them as configurable INPUT 1 / INPUT 2 digital roles with factory SYNC/RESET assignment. General parameter-CV inputs, analog modulation outputs, and an analog modulation matrix are intentionally outside the hardware contract.
+CLOCK Hardware Rev 1 (the first hardware generation; its current board revision is Rev D) is architected as a digital event instrument, not as a mixed-signal modulation generator. The eight output channels are gate/trigger outputs; the only analog-conditioned inputs in scope are the two LM393 comparator paths physically/net-named SYNC and RST. The firmware (since 1.1.0) interprets them as configurable INPUT 1 / INPUT 2 digital roles with factory SYNC/RESET assignment. General parameter-CV inputs, analog modulation outputs, and an analog modulation matrix are intentionally outside the hardware contract.
 
 This matters architecturally: the timing core should not acquire dependencies on a future DAC/ADC subsystem simply to mirror feature sets from modulation-centric clock products. Internal cross-channel behavior can evolve post-1.0 as deterministic event processing while the HAL boundary remains digital. The product rationale and cost/buildability trade-off are recorded in [`ROADMAP.md`](Roadmap).
 
@@ -151,6 +151,10 @@ flowchart LR
     C8 --> Driver
 ```
 
+### Planning one event ahead
+
+The scheduler interrupt writes the edges of a tick first and plans afterwards: each output carries its next event, the event after it and the next hit decision, computed from per-output timing plans and a tempo plan that the foreground builds and installs by pointer swap. Shaping, tempo and meter changes apply from the next event; grid changes (rate, ratio, phase, reset mode, operating mode) are prepared in the foreground for a switch point and installed by the interrupt there. [`TIMING.md`](Timing#planning-model-one-event-ahead-plans-change-classes) describes the model, the change classes and the switch modes.
+
 ### ISR constraints
 
 Real-time scheduler code must remain:
@@ -161,9 +165,10 @@ Real-time scheduler code must remain:
 - integer/fixed-point for clock accumulation;
 - free of OLED/UI rendering;
 - free of persistence writes;
-- free of logging/formatting.
+- free of logging/formatting;
+- free of 64-bit division (`scripts/check_isr_division.py --enforce`).
 
-Configuration changes are copied across an interrupt-safe boundary.
+Configuration changes are prepared in the foreground and handed over by pointer swap under a short interrupt lock; the interrupt only reads precomputed plans.
 
 ### Shared epoch and event serial
 
@@ -253,7 +258,7 @@ Layout:
 0x08020000  Sector 5  128 KiB   firmware
 ```
 
-Firmware budget: **224 KiB**. Persistence: **2 × 16 KiB**. Released 1.1.0 used an 8-KiB logical image. Released 1.2.0 uses the already documented **12-KiB architectural ceiling** for Sequencer 2.0: bytes 8192–10239 hold the Sequencer pattern bank, followed by sparse step-expression records and a final region reserved for Song Mode (map below). Valid 8-KiB and older 4-KiB generations remain readable and are promoted only on a later durable write. The release ELF passes the 90 % memory gate of `scripts/platformio_memory_gate.py`: Flash 116 212 of 229 376 B, RAM 37 836 of 65 536 B (`release_default`, 1.2.0). The lower 8 KiB retain the released settings, Custom Groove, score and leaderboard layout unchanged.
+Firmware budget: **224 KiB**. Persistence: **2 × 16 KiB**. Released 1.1.0 used an 8-KiB logical image. Released 1.2.0 uses the already documented **12-KiB architectural ceiling** for Sequencer 2.0: bytes 8192–10239 hold the Sequencer pattern bank, followed by sparse step-expression records and a final region reserved for Song Mode (map below). Valid 8-KiB and older 4-KiB generations remain readable and are promoted only on a later durable write. The release ELF passes the 90 % memory gate of `scripts/platformio_memory_gate.py`: Flash 117 088 of 229 376 B, RAM 37 836 of 65 536 B (environment `release_default`, 1.2.0). The lower 8 KiB retain the released settings, Custom Groove, score and leaderboard layout unchanged.
 
 ### Logical image map
 
@@ -262,7 +267,7 @@ The logical image is committed as a whole into the inactive 16-KiB A/B slot. The
 <!-- generated:persistence-map begin (scripts/generate_reference_tables.py) -->
 | Bytes | Size (B) | Content | Defined by |
 | --- | ---: | --- | --- |
-| 0–3071 | 3072 | CURRENT and 8 named presets (2891 B used: 307 + 8 × 323) | `persistent_layout::kClockStateRegionOffset` |
+| 0–3071 | 3072 | CURRENT and 8 named presets (2900 B used: 308 + 8 × 324) | `persistent_layout::kClockStateRegionOffset` |
 | 3072–3135 | 64 | historical single-score records | `persistent_layout::kLegacyScoreRegionOffset` |
 | 3136–4095 | 960 | 10 Custom Groove records of 96 B | `persistent_layout::kCustomGrooveRegionOffset` |
 | 4096–8191 | 4096 | four Top-100 leaderboard records | `persistent_layout::kLeaderboardRegionOffset` |
@@ -281,25 +286,28 @@ The bytes between the used CURRENT/preset records and byte 3072 are the only roo
 
 ### Schema versions and decoder lifetime
 
-Firmware 1.2.0 writes **schema v13**, which appends the SYNC `AUTOSTART` setting; v12 records (the 1.1.0 write format) migrate with `AUTOSTART = OFF`, and missing newer fields of older formats are injected with their documented factory-safe defaults. Schema v10 migrates with the factory input roles `SYNC / RESET`. A migrated boot image is written back in the current schema as soon as Flash writes are allowed.
+Firmware 1.2.0 writes **schema v14**, which appends the switch point of grid changes (`SWITCH AT`) to schema v13, which appended the SYNC `AUTOSTART` setting; v13 records (1.2.0 development builds) migrate with `SWITCH AT = EVENT`, v12 records (the 1.1.0 write format) with `AUTOSTART = OFF` and `SWITCH AT = EVENT`, and missing newer fields of older formats are injected with their documented factory-safe defaults. Schema v10 migrates with the factory input roles `SYNC / RESET`. A migrated boot image is written back in the current schema as soon as Flash writes are allowed.
 
 Decoders for formats that only prereleases wrote are kept through 1.2.x; decoders for the write formats of stable releases are kept until 2.0.0:
 
 | Schema | Written by | Decoder kept |
 | --- | --- | --- |
-| v13 | 1.2.0 | current write format |
+| v14 | 1.2.0 | current write format |
+| v13 | development builds before 1.2.0 | through 1.2.x; removed in 1.3.0 |
 | v12 | 1.1.0 | until 2.0.0 |
 | v10, v11 | development builds before 1.1.0 | through 1.2.x; removed in 1.3.0 |
 | v9 | no stable release | through 1.2.x; removed in 1.3.0 |
 | v8 | 1.0.x | until 2.0.0 |
 | v3–v7 | 0.x prereleases | through 1.2.x; removed in 1.3.0 |
 
-A device that still holds a prerelease format must run a 1.2.x release once before it is updated to 1.3.0 or later, so that 1.2.x rewrites its data in the current schema. Updates always go through `scripts/upload_preserving_persistence.py`; see [`FIRMWARE_UPDATE.md`](https://github.com/southsignallab/eurorack-clock-firmware/blob/9e08c54e12869331c4821959720c2102d9ec7848/docs/FIRMWARE_UPDATE.md).
+A device that still holds a prerelease format must run a 1.2.x release once before it is updated to 1.3.0 or later, so that 1.2.x rewrites its data in the current schema. Updates always go through `scripts/upload_preserving_persistence.py`; see [`FIRMWARE_UPDATE.md`](https://github.com/southsignallab/eurorack-clock-firmware/blob/a387d73270b74f9b28c99c5391d4d6b7813cf735/docs/FIRMWARE_UPDATE.md).
 
 ### Slot validation and commits
 
 
 Slot validation (one table-driven CRC-32 per slot) runs once per boot; the result is cached until the next commit, which re-validates only the slot it wrote. Every later read is a bounded copy. A committed slot with an intact header in an unknown format or size marks Flash as written by newer firmware: while such a slot holds the newest generation, every write is refused (`UPDATE FIRMWARE`) and only the guarded factory reset replaces it. Future slot formats must keep the first six header words and the COMMIT word at offset 28 so that this detection keeps working.
+
+The same lock applies to a single record of a newer version inside a known slot format (W-441). Before the first write of a boot, `ClockApplication` asks every store (`holdsNewerRecord()`): CURRENT and presets, Custom Grooves, both Sequencer banks, the four historical scores and the four leaderboards. A newer record has the store's own magic, a larger version byte and an intact CRC-32; CURRENT and presets also carry the schema digits in the magic, the kind byte and a payload of at most the in-place growth reserve, and are searched over the whole settings region because a newer schema may move the preset offsets. If one is found, `PersistentStorage::lockWritesForNewerRecord()` makes every write report `Locked` like a newer slot format, the store runs with factory values for that record, and only a committed full replacement (factory reset) lifts the lock; a reboot looks again. Future record versions must keep the magic, the version byte at offset 4 and the CRC position of their record type so that this detection keeps working; the binding form, with sizes and offsets per record type, is the [record header contract](V1-Forward-Compatibility#record-header-contract-d-26).
 
 `PersistenceCoordinator` is the only foreground commit path. It collects CURRENT, presets, Custom Grooves and both Sequencer banks into one A/B transaction (one sector erase), restarts a 3-s quiet period on every change with a 30-s ceiling from the first unsaved change, commits explicit saves immediately, and retries failures after 1, 2, 4, 8, 16 and 32 s (`SAVE ERROR`); after the last retry it stops until the stored data changes again or the module restarts, and every front-panel action shows `SAVE ERROR` again. Immediately before each erase, `PersistentStorage` asks its `FlashCommitGate` (`ExternalSyncController`): under one interrupt lock it refuses while the engine runs and otherwise opens a commit window in which RUN/START/RESTART and auto-start on lock are recorded rather than executed; the latest recorded start runs when the window closes.
 

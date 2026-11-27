@@ -1,5 +1,5 @@
 > [!NOTE]
-> This Wiki page is generated from [docs/ROADMAP.md](https://github.com/southsignallab/eurorack-clock-firmware/blob/9e08c54e12869331c4821959720c2102d9ec7848/docs/ROADMAP.md). Edit the repository source rather than the Wiki directly.
+> This Wiki page is generated from [docs/ROADMAP.md](https://github.com/southsignallab/eurorack-clock-firmware/blob/a387d73270b74f9b28c99c5391d4d6b7813cf735/docs/ROADMAP.md). Edit the repository source rather than the Wiki directly.
 
 <!-- Author: Axel Napolitano | License: PolyForm-Noncommercial-1.0.0 -->
 
@@ -40,7 +40,7 @@ flowchart LR
 
 ## Product boundary
 
-CLOCK is deliberately a **digital timing, gate, and trigger instrument**. Hardware Rev 1 (the first hardware generation; its current board revision is Rev C) does not add analog CV/modulation outputs or a general-purpose CV modulation matrix, and it does not add general parameter-CV inputs.
+CLOCK is deliberately a **digital timing, gate, and trigger instrument**. Hardware Rev 1 (the first hardware generation; its current board revision is Rev D) does not add analog CV/modulation outputs or a general-purpose CV modulation matrix, and it does not add general parameter-CV inputs.
 
 This is a deliberate DIY-quality decision, not a missing 1.0 requirement. A quality eight-channel analog modulation-output path would move the design into a different cost and assembly class: the project would require an eight-channel 16-bit DAC-class solution plus two quad output op-amp stages. A 12-bit MCP-class compromise is not considered adequate for this product direction. The present project estimate is roughly **EUR 30-40 additional BOM cost** before the wider consequences for fine-pitch SMD assembly, PCB complexity, calibration, testing, and documentation.
 
@@ -150,7 +150,7 @@ Design constraints:
 - Song arrangement persistence and final CONTINUE/RESTART transition semantics;
 - USB full-device backup/restore transport.
 
-The release ELF passes the 90 % memory gate of `scripts/platformio_memory_gate.py`: Flash 116 212 of 229 376 B, RAM 37 836 of 65 536 B (`release_default`, 1.2.0). Host tests do not substitute for that target proof.
+The release ELF passes the 90 % memory gate of `scripts/platformio_memory_gate.py`: Flash 117 088 of 229 376 B, RAM 37 836 of 65 536 B (environment `release_default`, 1.2.0). Host tests do not substitute for that target proof.
 
 ### 1.3.x — Euclid Auto-Fill and Trigger Conditions
 
@@ -212,14 +212,14 @@ Planned scope:
 
 Quality-policy change at this line:
 
-- `1.5.0-rc.*` and stable `1.5.0+` releases require every normative physical HIL item to be `PASS` with repository evidence;
+- `1.5.0-rc.*` and stable `1.5.0+` releases require every normative physical HIL item to be `PASS` with repository evidence, or `NOT_APPLICABLE` with a recorded reason;
 - alpha/beta development builds remain advisory.
 
 Definition of done:
 
 - same seed/state gives the same event sequence;
 - loop mode repeats bit-for-bit until mutation is requested;
-- HIL ledger is 24/24 PASS for a release candidate/stable build.
+- every normative item of the HIL ledger is `PASS` with evidence, or `NOT_APPLICABLE` with a recorded reason, for a release candidate/stable build.
 
 ### 1.6.x — Channel Interaction and Utility Events
 

@@ -1,5 +1,5 @@
 > [!NOTE]
-> This Wiki page is generated from [docs/user-guide/12-one-clock.md](https://github.com/southsignallab/eurorack-clock-firmware/blob/9e08c54e12869331c4821959720c2102d9ec7848/docs/user-guide/12-one-clock.md). Edit the repository source rather than the Wiki directly.
+> This Wiki page is generated from [docs/user-guide/12-one-clock.md](https://github.com/southsignallab/eurorack-clock-firmware/blob/a387d73270b74f9b28c99c5391d4d6b7813cf735/docs/user-guide/12-one-clock.md). Edit the repository source rather than the Wiki directly.
 
 <!-- Author: Axel Napolitano | License: PolyForm-Noncommercial-1.0.0 -->
 
@@ -7,11 +7,11 @@
 
 One Clock is the factory topology and the quickest way to use CLOCK as an eight-way master clock multiple.
 
-![One Clock performance screen while playing, showing the shared master tempo and Humanize indicator while all eight physical outputs are driven from one common clock configuration.](https://github.com/southsignallab/eurorack-clock-firmware/raw/9e08c54e12869331c4821959720c2102d9ec7848/docs/manual-source/assets/performance-one-clock-play.png)
+![One Clock performance screen while playing, showing the shared master tempo and Humanize indicator while all eight physical outputs are driven from one common clock configuration.](https://github.com/southsignallab/eurorack-clock-firmware/raw/a387d73270b74f9b28c99c5391d4d6b7813cf735/docs/manual-source/assets/performance-one-clock-play.png)
 
 One shared configuration controls all eight outputs:
 
-- rate and rational ratio;
+- rate and rational ratio (counted in master beats; with the master note value 8 or 16 the fastest combinations stop as described in [Independent channels](08-Independent-Channels#fastest-rates), and the master note value does not turn further towards shorter notes while the One Clock rate would then be too fast; each stop shows **RATE TOO FAST**);
 - Swing;
 - Groove;
 - gate length;

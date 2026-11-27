@@ -1,5 +1,5 @@
 > [!NOTE]
-> This Wiki page is generated from [docs/user-guide/09-clock-mode.md](https://github.com/southsignallab/eurorack-clock-firmware/blob/9e08c54e12869331c4821959720c2102d9ec7848/docs/user-guide/09-clock-mode.md). Edit the repository source rather than the Wiki directly.
+> This Wiki page is generated from [docs/user-guide/09-clock-mode.md](https://github.com/southsignallab/eurorack-clock-firmware/blob/a387d73270b74f9b28c99c5391d4d6b7813cf735/docs/user-guide/09-clock-mode.md). Edit the repository source rather than the Wiki directly.
 
 <!-- Author: Axel Napolitano | License: PolyForm-Noncommercial-1.0.0 -->
 
@@ -33,8 +33,8 @@ These parameters are shared by Clock, Euclid and Sequencer channels in Independe
 
 **Phase** offsets a channel relative to the common timeline without creating a separate free-running transport.
 
-**Gate length** selects a fixed HIGH duration of **1, 2, 5, 10, 20, 50, or 100 ms**. It is an absolute time value, not a duty-cycle percentage. At slow rates the selected duration can be emitted directly; on a fast multiplied channel the engine shortens an otherwise-too-long pulse before the next scheduled rising edge so one gate can never consume the following event. Gate scheduling uses the 20 kHz timing service, so edge requests are resolved on the 50 µs scheduler quantum.
+**Gate length** selects a fixed HIGH duration of **1, 2, 5, 10, 20, 50, or 100 ms**. It is an absolute time value, not a duty-cycle percentage. At slow rates the selected duration can be emitted directly; on a fast multiplied channel the engine ends an otherwise-too-long pulse at half the span to the next scheduled rising edge, measured in beats, so one gate can never consume the following event. Gate scheduling uses the 20 kHz timing service, so edge requests are resolved on the 50 µs scheduler quantum.
 
-![Timing reference diagram comparing the ideal grid with Swing and Phase offsets and showing One Clock Humanize as small per-output displacement around the common reference.](https://github.com/southsignallab/eurorack-clock-firmware/raw/9e08c54e12869331c4821959720c2102d9ec7848/docs/manual-source/assets/timing-swing-phase.svg)
+![Timing reference diagram comparing the ideal grid with Swing and Phase offsets and showing One Clock Humanize as small per-output displacement around the common reference.](https://github.com/southsignallab/eurorack-clock-firmware/raw/a387d73270b74f9b28c99c5391d4d6b7813cf735/docs/manual-source/assets/timing-swing-phase.svg)
 
 How Swing, Groove and One Clock Humanize differ is compared in [12 One Clock](12-One-Clock#shared-timing-layers).
